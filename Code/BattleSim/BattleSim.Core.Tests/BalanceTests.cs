@@ -64,8 +64,9 @@ public class BalanceTests
     [Fact]
     public void BattlesLastLongEnoughToPlay()
     {
-        // About four turns a fighter: long enough for cooldowns and guards to matter.
-        Assert.InRange(Result.AverageTurns, 15.0, 32.0);
+        // Long enough for cooldowns and guards to matter, short enough to play through. A tank and a
+        // healer (Bramble, Fennel) stretch battles, so the ceiling is 36 (it was 32 before them).
+        Assert.InRange(Result.AverageTurns, 15.0, 36.0);
         Assert.True(Result.QuickShare < 0.02, "battles over within six turns: " + Result.QuickShare);
     }
 }

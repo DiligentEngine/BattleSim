@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""units.py [import] [Pip|Slime|Golem|GolemFist|Bat|Bramble ...]: the animated fighters' models (made in Blender, exported as
+"""units.py [import] [Pip|Slime|Golem|GolemFist|Bat|Bramble|Fennel ...]: the animated fighters' models (made in Blender, exported as
 glTF), imported into Models/<Name>, and what an import leaves to do:
 
 - materials: the Toon shader (Sources/Shaders/Toon.hlsl, made here if missing) with each flat
@@ -139,6 +139,29 @@ MODELS = {
             "SpinAttack": (False, [("windup", 8), ("hit", 18), ("recovered", 36)]),
             "Die": (False, [("hit_ground", 18), ("settled", 40)]),
             "Celebrate": (True, [("jump", 4), ("land", 14)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
+    "Fennel": {
+        "toon": {
+            "Fennel_Fur": ((1.0, 0.361, 0.107), (0.745, 0.195, 0.042)),
+            "Fennel_Cream": ((1.0, 0.88, 0.716), (0.871, 0.624, 0.371)),
+            "Fennel_Leaf": ((0.202, 0.597, 0.147), (0.078, 0.342, 0.063)),
+            "Fennel_Vein": ((0.048, 0.212, 0.04), (0.027, 0.122, 0.022)),
+            "Fennel_EarIn": ((1.0, 0.451, 0.533), (0.807, 0.25, 0.332)),
+            "Fennel_Eye": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+        },
+        "textured": [],
+        "unlit": {"Fennel_Glint": (1.0, 1.0, 1.0, 1.0), "Fennel_Blush": (1.0, 0.328, 0.434, 1.0), "Fennel_Ink": (0.014, 0.01, 0.018, 1.0), "Fennel_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 18)]),
+            "LeafSwipe": (False, [("windup", 7), ("hit", 12), ("recovered", 22)]),
+            "Heal": (False, [("windup", 8), ("shell", 16), ("recovered", 32)]),
+            "PollenPuff": (False, [("windup", 8), ("hit", 14), ("recovered", 28)]),
+            "Die": (False, [("hit_ground", 20), ("settled", 36)]),
+            "Celebrate": (True, [("jump", 4), ("land", 16)]),
             "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },

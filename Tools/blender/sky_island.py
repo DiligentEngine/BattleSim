@@ -39,7 +39,8 @@ for v in o.data.vertices:
 cone("UndersideLobe", rock_dark, arena, 1.0, 0.0, 3.4, (2.4, 1.2, -3.0), (3.2, 2.4, 1), verts=10, rot=(math.pi, 0, 0.3))
 cone("UndersideLobe", rock_dark, arena, 1.0, 0.0, 2.6, (-3.0, 0.6, -2.5), (2.4, 1.8, 1), verts=10, rot=(math.pi, 0, -0.2))
 # The stone ring set in the grass: a pale floor of curved slabs, an edge band and a round heart.
-cyl("RingFloor", ring_edge, arena, 1.0, 0.04, (0, 0, -0.01), (FLOOR_RX * 0.94, FLOOR_RY * 0.94, 1), verts=72)
+cyl("RingFloor", ring_edge, arena, 1.0, 0.04, (0, 0, -0.005),  # its top 1.5 cm over the grass
+    (FLOOR_RX * 0.94, FLOOR_RY * 0.94, 1), verts=72)
 def slab(k0, k1, a0, a1, m, gap=0.06, steps=6):
     bm = bmesh.new()
     da = gap / (FLOOR_RX * (k0 + k1) / 2)

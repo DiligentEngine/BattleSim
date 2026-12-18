@@ -23,7 +23,9 @@ rnd = random.Random(11)
 cyl("Ground", ground, arena, 45.0, 0.1, (0, 0, -STUMP_H - 0.05), verts=48)
 # The stump: an oval drum, its side's vertices pushed in and out in columns (bark ridges), wider at
 # the foot where it meets the ground.
-o = cyl("StumpSide", bark, arena, 1.0, STUMP_H + 0.1, (0, 0, -STUMP_H / 2 - 0.05), (FLOOR_RX + 0.25, FLOOR_RY + 0.25, 1), verts=72)
+# Its top stops 2 cm under the wood (they were both at 0: the whole floor z-fought); the bark rim
+# covers the seam.
+o = cyl("StumpSide", bark, arena, 1.0, STUMP_H + 0.08, (0, 0, -STUMP_H / 2 - 0.06), (FLOOR_RX + 0.25, FLOOR_RY + 0.25, 1), verts=72)
 for v in o.data.vertices:
     a = math.atan2(v.co.y / (FLOOR_RY + 0.25), v.co.x / (FLOOR_RX + 0.25))
     ridge = 0.08 * math.sin(a * 36) + 0.05 * math.sin(a * 13 + 1.0)

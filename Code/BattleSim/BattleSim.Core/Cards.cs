@@ -112,6 +112,9 @@ public static class Effects
 
     public static readonly StatusEffect Shielded =
         new StatusEffect("shielded", "Shielded", Stat.Defense, 20, 2);
+
+    public static readonly StatusEffect Slowed =
+        new StatusEffect("slowed", "Slowed", Stat.Speed, -15, 2);
 }
 
 /// A fighter's card (the original's Card and its five subclasses in Cards/): base stats and up to
@@ -148,7 +151,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
 
     /// The Rune Golem: Ground Slam shakes every enemy, Rock Throw (its basic attack) flings a fist at
     /// one, Harden guards it: defense up for its next two turns.
-    public static readonly Card Golem = new Card("Golem", 220, 48, 52, 30,
+    public static readonly Card Golem = new Card("Golem", 220, 48, 52, 34,
     [
         new Skill("Ground Slam", "Hammers the ground: a quake under every enemy.", SkillTarget.AllEnemies, 1.2f, 5,
             cooldown: 3),
@@ -179,8 +182,20 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         new Skill("Spin Attack", "Spins in its shell into every enemy.", SkillTarget.AllEnemies, 1.2f, 24, cooldown: 3),
     ]);
 
+    /// Fennel, the leaf-tailed fox kit (the healer): Leaf Swipe its basic attack, Heal mends every
+    /// ally, Pollen Puff slows every enemy.
+    public static readonly Card Fennel = new Card("Fennel", 170, 44, 32, 52,
+    [
+        new Skill("Leaf Swipe", "Whips the enemy with its leaf tail.", SkillTarget.SingleEnemy, 1.6f, 25),
+        new Skill("Heal", "Sweeps its leaf over its friends: heals every ally.", SkillTarget.Self,
+            [new SkillAction(ActionKind.Heal, ActionTarget.AllAllies, 0.8f)], 26, Cooldown: 3),
+        new Skill("Pollen Puff", "Shakes a cloud of pollen over every enemy: their speed down for two turns.",
+            SkillTarget.AllEnemies, [SkillAction.Hit(0.7f), SkillAction.Apply(Effects.Slowed, ActionTarget.AllEnemies)], 27,
+            Cooldown: 4),
+    ]);
+
     /// The cards the roster has, for the simulator.
-    public static readonly Card[] Roster = [Pip, Thor, Slime, Golem, Bat, Bramble];
+    public static readonly Card[] Roster = [Pip, Thor, Slime, Golem, Bat, Bramble, Fennel];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -190,6 +205,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Golem" => Golem,
         "Bat" => Bat,
         "Bramble" => Bramble,
+        "Fennel" => Fennel,
         _ => Slime,
     };
 }

@@ -20,7 +20,7 @@ public static class BattleAi
         else
         {
             List<int> usable = Enumerable.Range(0, skills.Length)
-                .Where(i => actor.IsReady(i) && !AlreadyOn(actor, skills[i])).ToList();
+                .Where(i => actor.IsReady(i) && !AlreadyOn(actor, skills[i]) && !NoOneToHeal(battle, actor, skills[i])).ToList();
             if (usable.Count == 0)
             {
                 usable = Enumerable.Range(0, skills.Length).Where(i => skills[i].IsBasic).ToList();
@@ -41,4 +41,8 @@ public static class BattleAi
     // no use until it wears off.
     private static bool AlreadyOn(BattleUnit actor, Skill skill) =>
         (skill.Target == SkillTarget.Self) && (skill.Effect is StatusEffect e) && actor.Has(e.Id);
+
+    // A skill that only heals, while every living ally is at full health.
+    private static bool NoOneToHeal(Battle battle, BattleUnit actor, Skill skill) =>
+        skill.Actions.All(a => a.Kind == ActionKind.Heal) && battle.Living(actor.Team).All(u => u.Hp >= u.MaxHp);
 }

@@ -62,18 +62,18 @@ cyl("RuneFloor", shades[2], arena, 1.0, 0.06, (0, 0, -0.03), (FLOOR_RX * 0.34, F
 for i in range(10):
     a = rnd.uniform(0, 2 * math.pi); k = rnd.uniform(0.45, 0.9)
     x, y = on_oval(FLOOR_RX * k, FLOOR_RY * k, a)
-    box("Crack", stone_side, arena, (rnd.uniform(0.3, 0.7), 0.035, 0.012), (x, y, 0.012), (0, 0, rnd.uniform(0, 3.1)))
+    box("Crack", stone_side, arena, (rnd.uniform(0.3, 0.7), 0.035, 0.03), (x, y, 0.015), (0, 0, rnd.uniform(0, 3.1)))
 # The rune circle: an inlaid ring, a dashed glowing ring inside it, six glowing diamonds.
-ring_band("RuneInlay", rune_dim, arena, FLOOR_RX * 0.345, FLOOR_RY * 0.345, 0.16, -0.005, height=0.012)
+ring_band("RuneInlay", rune_dim, arena, FLOOR_RX * 0.345, FLOOR_RY * 0.345, 0.16, -0.005, height=0.035)  # top at 3 cm, clear of the flagstones (+-12 mm)
 for i in range(16):
     a = (i + 0.5) * 2 * math.pi / 16
     x, y = on_oval(FLOOR_RX * 0.3, FLOOR_RY * 0.3, a)
-    box("RuneDash", rune, arena, (0.42, 0.08, 0.02), (x, y, 0.005), (0, 0, a + math.pi / 2))
+    box("RuneDash", rune, arena, (0.42, 0.08, 0.03), (x, y, 0.02), (0, 0, a + math.pi / 2))
 for i in range(6):
     a = i * math.pi / 3
     x, y = on_oval(FLOOR_RX * 0.18, FLOOR_RY * 0.18, a)
-    o = cyl("RuneMark", rune, arena, 0.16, 0.02, (x, y, 0.005), verts=4)
-o = cyl("RuneHeart", rune, arena, 0.22, 0.02, (0, 0, 0.005), verts=6)
+    o = cyl("RuneMark", rune, arena, 0.16, 0.03, (x, y, 0.02), verts=4)
+o = cyl("RuneHeart", rune, arena, 0.22, 0.03, (0, 0, 0.02), verts=6)  # the rune pieces 2 cm or more over the flagstones
 # The rim: low kerb stones around the oval.
 for i in range(40):
     a = 2 * math.pi * i / 40

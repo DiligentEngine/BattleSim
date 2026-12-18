@@ -33,7 +33,7 @@ IDS = {
     # The skill and status icons (icons.py), as the GUI's Image and Button take a texture: "{id}".
     "Icons.cs": {"Icon" + n: ("TextureAsset", "Icon" + n) for n in (
         "Slash", "Bite", "DragonBeam", "Bounce", "GooSpit", "Ragnarok", "Crush", "GroundSlam", "RockThrow",
-        "Harden", "Swoop", "Screech", "Drain", "ShellBash", "Guard", "SpinAttack", "StatusDefenseUp", "StatusAttackDown")},
+        "Harden", "Swoop", "Screech", "Drain", "ShellBash", "Guard", "SpinAttack", "LeafSwipe", "Heal", "PollenPuff", "StatusSpeedDown", "StatusDefenseUp", "StatusAttackDown")},
     "Moves.cs": dict(
         [("Pip" + const, ("AnimationClipAsset", clip, "Models/Pip/Pip")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
@@ -50,8 +50,11 @@ IDS = {
         + [("Bramble" + const, ("AnimationClipAsset", clip, "Models/Bramble/Bramble")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
             ("Walk", "MoveForward"), ("ShellBash", "ShellBash"), ("Guard", "Guard"), ("SpinAttack", "SpinAttack"))]
+        + [("Fennel" + const, ("AnimationClipAsset", clip, "Models/Fennel/Fennel")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Walk", "MoveForward"), ("LeafSwipe", "LeafSwipe"), ("Heal", "Heal"), ("PollenPuff", "PollenPuff"))]
         + [(fx, ("PrefabDocument", fx, "Effects")) for fx in (
-            "FxLeafBurst", "FxScreech", "FxDrain", "FxSlam", "FxRockHit", "FxGolemFist", "FxHarden", "FxGuardAura", "FxCrumble", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
+            "FxHeal", "FxPollen", "FxLeafBurst", "FxScreech", "FxDrain", "FxSlam", "FxRockHit", "FxGolemFist", "FxHarden", "FxGuardAura", "FxCrumble", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
 }
 
 # An entry is (type, name) where the name is the project's alone, or (type, name, group) where it

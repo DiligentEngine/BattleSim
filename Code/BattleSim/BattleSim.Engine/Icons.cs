@@ -18,6 +18,10 @@ public static class Icons
     public const string IconShellBash = "{83c206d4-d5fc-420f-8df2-24f75557ebea}";
     public const string IconGuard = "{3742a5c3-4799-4292-83d3-5e31e1afd426}";
     public const string IconSpinAttack = "{873453e6-f527-4b0f-95ea-ff52657720e9}";
+    public const string IconLeafSwipe = "{7a2428c1-9c58-4f49-bd25-3191cb61afae}";
+    public const string IconHeal = "{39f1f55e-6d8d-4532-a551-eeb44b5e770b}";
+    public const string IconPollenPuff = "{97eaeb9c-bf26-4bd1-a476-a23b79679ca7}";
+    public const string IconStatusSpeedDown = "{f5899a90-5ea9-436b-98f6-da82634edc07}";
     public const string IconStatusDefenseUp = "{d933a629-39c8-415e-b50c-cc5f4740a64d}";
     public const string IconStatusAttackDown = "{a2479f7e-10fb-47af-972b-c2458f57fae1}";
 
@@ -40,6 +44,9 @@ public static class Icons
         "Shell Bash" => IconShellBash,
         "Guard" => IconGuard,
         "Spin Attack" => IconSpinAttack,
+        "Leaf Swipe" => IconLeafSwipe,
+        "Heal" => IconHeal,
+        "Pollen Puff" => IconPollenPuff,
         _ => "",
     };
 
@@ -49,6 +56,7 @@ public static class Icons
         "hardened" => IconStatusDefenseUp,
         "weakened" => IconStatusAttackDown,
         "shielded" => IconStatusDefenseUp,
+        "slowed" => IconStatusSpeedDown,
         _ => effect.IsDebuff ? IconStatusAttackDown : IconStatusDefenseUp,
     };
 }

@@ -8,6 +8,8 @@ that carry them), written through the editor's MCP (after Snowline's Tools/parti
 - GooBlob (prefab FxGooBlob): the Slime's Goo Spit in flight; GooSplat (prefab FxGooSplat): where
   it lands, and on a Bounce's target.
 - BrambleLeafBurst (prefab FxLeafBurst): Bramble's Shell Bash and Spin Attack where they land.
+- FennelHeal (prefab FxHeal): Fennel's Heal on each ally; FennelPollen (prefab FxPollen): its Pollen
+  Puff on each enemy.
 - BatScreech (prefab FxScreech): the Bat's Screech, on each enemy; BatDrain (prefab FxDrain): its
   Drain, on its target.
 No lights: every glow is a particle. The textures are drawn here, into fx_textures/, and imported.
@@ -516,6 +518,33 @@ def leaf_burst(t):
                [drag(2.0), size_over_life((0, 0.6), (1, 1.4)), alpha_over_life((0, 0), (0.15, 0.6), (1, 0))], texture=DOT, burst=8, space=WORLD, blend=ALPHA),
     ]
 
+HEAL = (0.55, 1.0, 0.55, 1.0); HEAL_GOLD = (1.0, 0.92, 0.5, 1.0); POLLEN = (1.0, 0.88, 0.35, 1.0); POLLEN_PALE = (1.0, 0.97, 0.75, 1.0)
+
+def heal_glow(t):
+    """Fennel's Heal on each ally: a soft green-gold glow welling up, a ring rising round it and
+    sparkles drifting up."""
+    return [
+        system(t, "Glow", 2, [position(), lifetime(0.9, 0.9), velocity((0, 0, 0), (0, 0, 0)), size((1.6, 1.6), (1.6, 1.6)), color((0.55, 1.0, 0.55, 0.5))],
+               [size_over_life((0, 0.4), (0.4, 1.0), (1, 1.1)), alpha_over_life((0, 0), (0.3, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Ring", 2, [position(), lifetime(0.7, 0.7), velocity((0, 0.9, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(HEAL)],
+               [size_over_life((0, 1.6), (1, 1.1)), alpha_over_life((0, 0), (0.2, 0.9), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Sparkles", 50, [position(kind=1, radius=0.45), lifetime(0.8, 1.3), velocity((0, 0.9, 0), (0.2, 0.3, 0.2)),
+                                   size((0.05, 0.05), (0.1, 0.1)), color(HEAL, HEAL_GOLD)],
+               [drag(0.6), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=40, space=WORLD),
+    ]
+
+def pollen(t):
+    """Fennel's Pollen Puff on each enemy: a yellow cloud billowing out (alpha blended) and motes
+    drifting slowly down through it."""
+    return [
+        system(t, "Cloud", 16, [position(kind=1, radius=0.3), lifetime(0.9, 1.3), velocity((0, 0.3, 0), (0.5, 0.2, 0.5), outward=0.8, kind=1, radius=0.3),
+                                size((0.5, 0.5), (0.8, 0.8)), color((1.0, 0.9, 0.45, 0.7))],
+               [drag(1.8), size_over_life((0, 0.5), (1, 1.6)), alpha_over_life((0, 0), (0.15, 1), (0.7, 0.6), (1, 0))], texture=DOT, burst=12, space=WORLD, blend=ALPHA),
+        system(t, "Motes", 60, [position(kind=1, radius=0.6), lifetime(1.0, 1.5), velocity((0, 0.2, 0), (0.4, 0.2, 0.4)),
+                                size((0.04, 0.04), (0.07, 0.07)), color(POLLEN, POLLEN_PALE)],
+               [gravity(0.15), drag(1.2), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=50, space=WORLD),
+    ]
+
 def looping_prefab(name, effect_guid):
     """An effect that plays until whoever made it removes it (no FxLifetime)."""
     from bsgen import Doc
@@ -587,6 +616,8 @@ def main():
     prefab("FxCrumble", effect("GolemCrumble", crumble), lifetime_class, 2.0)
     looping_prefab("FxGuardAura", effect("GuardAura", guard_aura))
     prefab("FxLeafBurst", effect("BrambleLeafBurst", leaf_burst), lifetime_class, 1.4)
+    prefab("FxHeal", effect("FennelHeal", heal_glow), lifetime_class, 1.6)
+    prefab("FxPollen", effect("FennelPollen", pollen), lifetime_class, 1.8)
     prefab("FxScreech", effect("BatScreech", screech), lifetime_class, 1.2)
     prefab("FxDrain", effect("BatDrain", drain), lifetime_class, 1.4)
     fist = [a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Models/GolemFist/GolemFist"]

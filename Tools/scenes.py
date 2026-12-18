@@ -39,7 +39,7 @@ import art, look, models
 # animated one's name (ANIMATED) or a placeholder prefab's (models.py).
 PLAYER = [
     ("Pip", "Pip", 0, (-2.8, 0.0, -2.2), "medium", 0.62, ""),
-    ("Thor", "Thor", 1, (-4.8, 0.0, 0.2), "medium", 0.66, ""),
+    ("Fennel", "Fennel", 1, (-4.8, 0.0, 0.2), "medium", 0.66, ""),
     ("Bramble", "Bramble", 2, (-2.6, 0.0, 2.4), "medium", 0.8, ""),
 ]
 ENEMY = [
@@ -56,6 +56,7 @@ ANIMATED = {
     "Golem": {"scale": 2.6, "socket": "cast", "placeholder": {"": "Golem"}},
     "Bat": {"scale": 1.4, "socket": "cast", "placeholder": {"": "Bat"}},
     "Bramble": {"scale": 1.6, "socket": "cast", "placeholder": {"": "SlimeBlue"}},
+    "Fennel": {"scale": 1.5, "socket": "cast", "placeholder": {"": "Thor"}},
 }
 FACING = {0: 62.0, 1: -62.0}  # the player's face +X (toward the enemy), turned a little to the camera
 # The rows zigzag (the middle fighter wider out), so a front fighter's plate does not hide the one

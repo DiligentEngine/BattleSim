@@ -264,7 +264,16 @@ public sealed partial class Fighter
                 if ((m_stage == Stage.Strike) && (m_move?.Kind == MoveKind.Guard))
                 {
                     Land();
-                    _ = Spawn(scene, m_move.Effect, HitPoint);
+                    // On each one it reached: itself (Harden), or every ally (Guard, Heal).
+                    if (m_targets.Count == 0)
+                    {
+                        _ = Spawn(scene, m_move.Effect, HitPoint);
+                    }
+
+                    foreach (Fighter t in m_targets)
+                    {
+                        SpawnOn(scene, m_move.Effect, t);
+                    }
                 }
 
                 break;

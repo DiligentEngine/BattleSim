@@ -17,8 +17,8 @@ public enum MoveKind
     /// Ground Slam).
     Slam,
 
-    /// On itself, where it stands: lands at its "shell" (a guard taking hold), its effect on it
-    /// (the Golem's Harden).
+    /// Where it stands: lands at its "shell" (a guard taking hold, a heal), its effect on each it
+    /// reached (the Golem's Harden on itself; Bramble's Guard and Fennel's Heal on every ally).
     Guard,
 }
 
@@ -79,6 +79,16 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid BrambleShellBash = new Guid("c1b5f6c8-1fa4-4d89-91a4-2588f388aba9");
     private static readonly Guid BrambleGuard = new Guid("7fdc4ede-c6bd-4b60-8a9e-fe5fc25e27ad");
     private static readonly Guid BrambleSpinAttack = new Guid("8610e479-5cf3-480a-96d8-0246cc57c2f3");
+    private static readonly Guid FennelIdle = new Guid("75961eb3-9f5c-479a-a469-8ed4ac1ca0ab");
+    private static readonly Guid FennelTakeHit = new Guid("6f3c113f-35f3-4b46-863f-2cf1fcb670fc");
+    private static readonly Guid FennelDie = new Guid("e902a54d-4c66-4e63-8580-a92965f7e1b1");
+    private static readonly Guid FennelCelebrate = new Guid("2acc41a4-044f-4709-901a-92b513ac7c7b");
+    private static readonly Guid FennelWalk = new Guid("95bc8e32-a4dd-45d6-a8a6-6810524ff3c4");
+    private static readonly Guid FennelLeafSwipe = new Guid("9ccb5a83-0d14-4a26-a48d-c27898de1657");
+    private static readonly Guid FennelHeal = new Guid("1c333309-da13-4653-ae41-0115c84a65cc");
+    private static readonly Guid FennelPollenPuff = new Guid("75dc7294-6852-4e70-bafa-2fc23adaf851");
+    private static readonly Guid FxHeal = new Guid("c958fa6b-3ed2-49fe-8ad7-b07a4af7e567");
+    private static readonly Guid FxPollen = new Guid("7c554330-5263-4f38-a11b-d26660f23470");
     private static readonly Guid FxLeafBurst = new Guid("48b1b99f-311d-4cb0-a443-ab2e62d91b7c");
     private static readonly Guid FxScreech = new Guid("4f063c57-2a46-438d-90b3-6db2038d69bb");
     private static readonly Guid FxDrain = new Guid("7f672ab3-cac0-4738-b227-96929d31210e");
@@ -107,6 +117,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_golem;
     private static Moveset? s_bat;
     private static Moveset? s_bramble;
+    private static Moveset? s_fennel;
 
     /// The moveset of a card's model (its variant for the Slime: "Green" the enemy's), or none.
     public static Moveset? For(string card, string variant)
@@ -165,6 +176,15 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(BrambleGuard, MoveKind.Guard, FxHarden),
                         new Move(BrambleSpinAttack, MoveKind.Slam, FxLeafBurst, Shake: 0.5f),
                     ], 0.4f, 0.42f)) : null;
+
+            case "Fennel":
+                return Ready(FennelIdle) ? (s_fennel ??= new Moveset(FennelIdle, FennelTakeHit, FennelDie,
+                    FennelCelebrate, FennelWalk,
+                    [
+                        new Move(FennelLeafSwipe, MoveKind.Melee, FxLeafBurst),
+                        new Move(FennelHeal, MoveKind.Guard, FxHeal),
+                        new Move(FennelPollenPuff, MoveKind.Slam, FxPollen, Shake: 0.0f),
+                    ], 0.45f, 0.22f)) : null;
 
             default:
                 return null;

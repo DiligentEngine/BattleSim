@@ -309,7 +309,7 @@
 		<string name="parent">0eab1dc5-79dd-4010-944e-4b653ee4721d</string>
 		<object name="position">
 			<f32 name="x">0</f32>
-			<f32 name="y">-0.01</f32>
+			<f32 name="y">-0.005</f32>
 			<f32 name="z">0</f32>
 		</object>
 		<object name="rotation">
