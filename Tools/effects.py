@@ -545,6 +545,35 @@ def pollen(t):
                [gravity(0.15), drag(1.2), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=50, space=WORLD),
     ]
 
+# Ripple's water: Splash's ball (the goo blob's flight in water colours) and its splash; Soak's
+# geyser on the target (a column of water bursting up and raining back down, a puddle ring);
+# Tidal Wave's breaker on each enemy (a ring rolling out, spray thrown up, white foam).
+WATER = (0.5, 0.85, 1.0, 1.0); WATER_DARK = (0.27, 0.68, 0.88, 1.0); FOAM = (0.92, 0.98, 1.0, 0.85)
+
+def soak(t):
+    return [
+        system(t, "Column", 70, [position(kind=1, radius=0.1), lifetime(0.7, 1.0), velocity((0, 3.6, 0), (0.3, 0.7, 0.3)),
+                                 size((0.14, 0.14), (0.24, 0.24)), color(WATER, WATER_DARK)],
+               [gravity(0.7), alpha_over_life((0, 1), (0.8, 0.9), (1, 0))], texture=DOT, burst=55, space=WORLD, blend=ALPHA),
+        system(t, "Rain", 120, [position(kind=1, radius=0.3), lifetime(1.0, 1.4), velocity((0, 3.0, 0), (1.1, 0.8, 1.1), outward=0.7, kind=1, radius=0.3),
+                                size((0.05, 0.05), (0.09, 0.09)), color(WATER, FOAM)],
+               [gravity(0.8), alpha_over_life((0, 1), (0.85, 1), (1, 0))], texture=DOT, burst=100, space=WORLD, blend=ALPHA),
+        system(t, "Puddle", 2, [position(), lifetime(1.2, 1.2), velocity((0, 0, 0), (0, 0, 0)), size((1.1, 1.1), (1.1, 1.1)), color(WATER)],
+               [size_over_life((0, 0.4), (0.5, 1.2), (1, 1.4)), alpha_over_life((0, 0), (0.2, 0.9), (1, 0))], texture=RING, burst=1, space=WORLD),
+    ]
+
+def tidal_wave(t):
+    return [
+        system(t, "Ring", 2, [position(), lifetime(0.7, 0.7), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(WATER)],
+               [size_over_life((0, 0.4), (1, 2.6)), alpha_over_life((0, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Spray", 140, [position(kind=1, radius=0.35), lifetime(0.8, 1.2), velocity((0, 3.0, 0), (1.2, 0.8, 1.2), outward=2.0, kind=1, radius=0.35),
+                                 size((0.08, 0.08), (0.16, 0.16)), color(WATER, WATER_DARK)],
+               [gravity(0.8), drag(0.4), alpha_over_life((0, 1), (0.8, 0.9), (1, 0))], texture=DOT, burst=90, space=WORLD, blend=ALPHA),
+        system(t, "Foam", 16, [position(kind=1, radius=0.35), lifetime(0.7, 1.0), velocity((0, 0.8, 0), (0.6, 0.3, 0.6), outward=1.0, kind=1, radius=0.35),
+                               size((0.35, 0.35), (0.6, 0.6)), color(FOAM)],
+               [drag(1.5), size_over_life((0, 0.6), (1, 1.5)), alpha_over_life((0, 0), (0.15, 1), (1, 0))], texture=DOT, burst=12, space=WORLD, blend=ALPHA),
+    ]
+
 def looping_prefab(name, effect_guid):
     """An effect that plays until whoever made it removes it (no FxLifetime)."""
     from bsgen import Doc
@@ -618,6 +647,10 @@ def main():
     prefab("FxLeafBurst", effect("BrambleLeafBurst", leaf_burst), lifetime_class, 1.4)
     prefab("FxHeal", effect("FennelHeal", heal_glow), lifetime_class, 1.6)
     prefab("FxPollen", effect("FennelPollen", pollen), lifetime_class, 1.8)
+    prefab("FxWaterBall", effect("RippleWaterBall", goo_blob(WATER, WATER_DARK)), lifetime_class, 3.0)
+    prefab("FxWaterSplash", effect("RippleWaterSplash", goo_splat(WATER, WATER_DARK)), lifetime_class, 1.2)
+    prefab("FxSoak", effect("RippleSoak", soak), lifetime_class, 1.8)
+    prefab("FxTidalWave", effect("RippleTidalWave", tidal_wave), lifetime_class, 1.4)
     prefab("FxScreech", effect("BatScreech", screech), lifetime_class, 1.2)
     prefab("FxDrain", effect("BatDrain", drain), lifetime_class, 1.4)
     fist = [a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Models/GolemFist/GolemFist"]

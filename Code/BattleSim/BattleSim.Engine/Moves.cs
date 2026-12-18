@@ -87,6 +87,18 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid FennelLeafSwipe = new Guid("9ccb5a83-0d14-4a26-a48d-c27898de1657");
     private static readonly Guid FennelHeal = new Guid("1c333309-da13-4653-ae41-0115c84a65cc");
     private static readonly Guid FennelPollenPuff = new Guid("75dc7294-6852-4e70-bafa-2fc23adaf851");
+    private static readonly Guid RippleIdle = new Guid("0914304c-1d5c-4d9b-a878-5c48c80131c9");
+    private static readonly Guid RippleTakeHit = new Guid("71803159-d025-4ab2-a8ea-6a52afeaa12f");
+    private static readonly Guid RippleDie = new Guid("04c1a96e-9806-4f1b-a30b-871bb0e734fb");
+    private static readonly Guid RippleCelebrate = new Guid("de77b19e-da6b-4101-a8c8-de1217a4895b");
+    private static readonly Guid RippleWalk = new Guid("100502eb-89c3-4463-9b2a-85b394e11252");
+    private static readonly Guid RippleSplash = new Guid("f9579dc1-63b2-4842-b64a-c4a7f1f79f3c");
+    private static readonly Guid RippleSoak = new Guid("e2bf51e6-13c2-4899-b702-99b52e18758c");
+    private static readonly Guid RippleTidalWave = new Guid("f9005978-f078-4107-a955-e8bb162684b3");
+    private static readonly Guid FxWaterBall = new Guid("e7c1e160-4c4e-4983-8164-a2d512495f65");
+    private static readonly Guid FxWaterSplash = new Guid("fcc13250-5299-4b67-829a-46b2f4f16f32");
+    private static readonly Guid FxSoak = new Guid("5f285489-6f28-43e0-88d4-2e208ccc7695");
+    private static readonly Guid FxTidalWave = new Guid("dd9d55c9-7d16-4f71-922d-b0745c83cc66");
     private static readonly Guid FxHeal = new Guid("c958fa6b-3ed2-49fe-8ad7-b07a4af7e567");
     private static readonly Guid FxPollen = new Guid("7c554330-5263-4f38-a11b-d26660f23470");
     private static readonly Guid FxLeafBurst = new Guid("48b1b99f-311d-4cb0-a443-ab2e62d91b7c");
@@ -118,6 +130,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_bat;
     private static Moveset? s_bramble;
     private static Moveset? s_fennel;
+    private static Moveset? s_ripple;
 
     /// The moveset of a card's model (its variant for the Slime: "Green" the enemy's), or none.
     public static Moveset? For(string card, string variant)
@@ -185,6 +198,15 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(FennelHeal, MoveKind.Guard, FxHeal),
                         new Move(FennelPollenPuff, MoveKind.Slam, FxPollen, Shake: 0.0f),
                     ], 0.45f, 0.22f)) : null;
+
+            case "Ripple":
+                return Ready(RippleIdle) ? (s_ripple ??= new Moveset(RippleIdle, RippleTakeHit, RippleDie,
+                    RippleCelebrate, RippleWalk,
+                    [
+                        new Move(RippleSplash, MoveKind.Projectile, FxWaterBall, FxWaterSplash),
+                        new Move(RippleSoak, MoveKind.Slam, FxSoak, Shake: 0.0f),
+                        new Move(RippleTidalWave, MoveKind.Slam, FxTidalWave, Shake: 0.4f),
+                    ], 0.42f, 0.22f)) : null;
 
             default:
                 return null;

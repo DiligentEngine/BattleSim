@@ -166,6 +166,29 @@ MODELS = {
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },
     },
+    "Ripple": {
+        "toon": {
+            "Ripple_Skin": ((1.0, 0.451, 0.638), (0.807, 0.227, 0.423)),
+            "Ripple_Belly": ((1.0, 0.768, 0.855), (0.913, 0.539, 0.672)),
+            "Ripple_Gill": ((1.0, 0.212, 0.434), (0.745, 0.091, 0.266)),
+            "Ripple_Water": ((0.212, 0.687, 1.0), (0.06, 0.423, 0.745)),
+            "Ripple_Eye": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+            "Ripple_Bead": ((1.0, 0.922, 0.745), (0.807, 0.644, 0.392)),
+        },
+        "textured": [],
+        "unlit": {"Ripple_Glint": (1.0, 1.0, 1.0, 1.0), "Ripple_Blush": (1.0, 0.275, 0.434, 1.0), "Ripple_Ink": (0.014, 0.01, 0.018, 1.0), "Ripple_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 18)]),
+            "Splash": (False, [("windup", 8), ("projectile", 12), ("recovered", 24)]),
+            "Soak": (False, [("windup", 8), ("hit", 16), ("recovered", 26)]),
+            "TidalWave": (False, [("windup", 8), ("hit", 18), ("recovered", 30)]),
+            "Die": (False, [("hit_ground", 20), ("settled", 36)]),
+            "Celebrate": (True, [("jump", 4), ("land", 16)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
     # Rock Throw's projectile: the Golem's right fist on its own (exported beside the Golem).
     "GolemFist": {
         "dir": "Golem",

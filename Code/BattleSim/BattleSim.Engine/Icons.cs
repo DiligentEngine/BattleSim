@@ -21,6 +21,10 @@ public static class Icons
     public const string IconPollenPuff = "{97eaeb9c-bf26-4bd1-a476-a23b79679ca7}";
     public const string IconStatusSpeedDown = "{f5899a90-5ea9-436b-98f6-da82634edc07}";
     public const string IconStatusDefenseUp = "{d933a629-39c8-415e-b50c-cc5f4740a64d}";
+    public const string IconSplash = "{e7824d76-b8a9-44bd-a683-07088f5b7af9}";
+    public const string IconSoak = "{725e2cb3-8964-46ed-8595-abef959f0546}";
+    public const string IconTidalWave = "{1b9d196d-3ada-4821-ad4c-c2055e082007}";
+    public const string IconStatusDefenseDown = "{20417c26-5fc6-419a-a1ff-f5d8b8563c5d}";
     public const string IconStatusAttackDown = "{a2479f7e-10fb-47af-972b-c2458f57fae1}";
 
     /// A skill's icon, by its name ("" for one it has none for).
@@ -43,6 +47,9 @@ public static class Icons
         "Leaf Swipe" => IconLeafSwipe,
         "Heal" => IconHeal,
         "Pollen Puff" => IconPollenPuff,
+        "Splash" => IconSplash,
+        "Soak" => IconSoak,
+        "Tidal Wave" => IconTidalWave,
         _ => "",
     };
 
@@ -53,6 +60,7 @@ public static class Icons
         "weakened" => IconStatusAttackDown,
         "shielded" => IconStatusDefenseUp,
         "slowed" => IconStatusSpeedDown,
+        "soaked" => IconStatusDefenseDown,
         _ => effect.IsDebuff ? IconStatusAttackDown : IconStatusDefenseUp,
     };
 }

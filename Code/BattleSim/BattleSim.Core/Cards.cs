@@ -115,6 +115,8 @@ public static class Effects
 
     public static readonly StatusEffect Slowed =
         new StatusEffect("slowed", "Slowed", Stat.Speed, -15, 2);
+    public static readonly StatusEffect Soaked =
+        new StatusEffect("soaked", "Soaked", Stat.Defense, -15, 2);
 }
 
 /// A fighter's card (the original's Card and its five subclasses in Cards/): base stats and up to
@@ -187,7 +189,17 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
     ]);
 
     /// The cards the roster has, for the simulator.
-    public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel];
+    /// Ripple, the axolotl water mage (area damage): Splash its basic attack, Soak drenches one
+    /// enemy (its defense down), Tidal Wave hits every enemy.
+    public static readonly Card Ripple = new Card("Ripple", 175, 52, 32, 48,
+    [
+        new Skill("Splash", "Flings a ball of water at the enemy.", SkillTarget.SingleEnemy, 1.7f, 28),
+        new Skill("Soak", "Drenches the enemy: its defense down for two turns.", SkillTarget.SingleEnemy,
+            [SkillAction.Hit(1.7f), SkillAction.Apply(Effects.Soaked, ActionTarget.Aimed)], 29, Cooldown: 3),
+        new Skill("Tidal Wave", "Calls a wave over every enemy.", SkillTarget.AllEnemies, 1.4f, 30, cooldown: 4),
+    ]);
+
+    public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -197,6 +209,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Bat" => Bat,
         "Bramble" => Bramble,
         "Fennel" => Fennel,
+        "Ripple" => Ripple,
         _ => Slime,
     };
 }

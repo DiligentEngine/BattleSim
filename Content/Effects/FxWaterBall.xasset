@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">e7c1e160-4c4e-4983-8164-a2d512495f65</string>
+	<string name="typeName">Diligent.Scenes.Resource.PrefabDocument</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16808521968715413185</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="name">FxWaterBall</string>
+		</object>
+	</object>
+</root>

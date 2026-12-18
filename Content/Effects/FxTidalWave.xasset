@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">dd9d55c9-7d16-4f71-922d-b0745c83cc66</string>
+	<string name="typeName">Diligent.Scenes.Resource.PrefabDocument</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16808521968715413185</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="name">FxTidalWave</string>
+		</object>
+	</object>
+</root>

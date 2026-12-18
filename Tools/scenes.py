@@ -57,6 +57,7 @@ ANIMATED = {
     "Bat": {"scale": 1.4, "socket": "cast", "placeholder": {"": "Bat"}},
     "Bramble": {"scale": 1.6, "socket": "cast", "placeholder": {"": "SlimeBlue"}},
     "Fennel": {"scale": 1.5, "socket": "cast", "placeholder": {"": "Julius"}},
+    "Ripple": {"scale": 1.5, "socket": "cast", "placeholder": {"": "SlimeBlue"}},
 }
 FACING = {0: 62.0, 1: -62.0}  # the player's face +X (toward the enemy), turned a little to the camera
 # The rows zigzag (the middle fighter wider out), so a front fighter's plate does not hide the one
