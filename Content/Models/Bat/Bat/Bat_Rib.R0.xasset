@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">fcf9dbd3-e317-4701-b0ec-46b6ee753c8e</string>
+	<string name="typeName">Diligent.Geometry.Pipeline.SkinnedMeshAsset</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">12050155379703883438</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="fileName"/>
+		</object>
+	</object>
+</root>

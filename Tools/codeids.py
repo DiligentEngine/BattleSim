@@ -33,7 +33,7 @@ IDS = {
     # The skill and status icons (icons.py), as the GUI's Image and Button take a texture: "{id}".
     "Icons.cs": {"Icon" + n: ("TextureAsset", "Icon" + n) for n in (
         "Slash", "Bite", "DragonBeam", "Bounce", "GooSpit", "Ragnarok", "Crush", "GroundSlam", "RockThrow",
-        "Harden", "StatusDefenseUp", "StatusAttackDown")},
+        "Harden", "Swoop", "Screech", "Drain", "StatusDefenseUp", "StatusAttackDown")},
     "Moves.cs": dict(
         [("Pip" + const, ("AnimationClipAsset", clip, "Models/Pip/Pip")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
@@ -44,8 +44,11 @@ IDS = {
         + [("Golem" + const, ("AnimationClipAsset", clip, "Models/Golem/Golem")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
             ("Walk", "MoveForward"), ("GroundSlam", "GroundSlam"), ("RockThrow", "RockThrow"), ("Harden", "Harden"))]
+        + [("Bat" + const, ("AnimationClipAsset", clip, "Models/Bat/Bat")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Walk", "MoveForward"), ("Swoop", "Swoop"), ("Screech", "Screech"), ("Drain", "Drain"))]
         + [(fx, ("PrefabDocument", fx, "Effects")) for fx in (
-            "FxSlam", "FxRockHit", "FxGolemFist", "FxHarden", "FxGuardAura", "FxCrumble", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
+            "FxScreech", "FxDrain", "FxSlam", "FxRockHit", "FxGolemFist", "FxHarden", "FxGuardAura", "FxCrumble", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
 }
 
 # An entry is (type, name) where the name is the project's alone, or (type, name, group) where it

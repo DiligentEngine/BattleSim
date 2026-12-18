@@ -12,6 +12,9 @@ public static class Icons
     public const string IconGroundSlam = "{629a706f-1857-4e1e-8ca0-f066cb382fd2}";
     public const string IconRockThrow = "{b15d2da2-5317-4a09-a479-076992f8a73e}";
     public const string IconHarden = "{e1c15fda-3869-4420-a185-f6560ee74b39}";
+    public const string IconSwoop = "{ad705ee5-c910-4ef2-9483-8274ad53eb83}";
+    public const string IconScreech = "{949dbbd9-bd5b-42e2-ab7b-76a87600d7ea}";
+    public const string IconDrain = "{493cd219-e63a-40fe-93c9-b73450d9a498}";
     public const string IconStatusDefenseUp = "{d933a629-39c8-415e-b50c-cc5f4740a64d}";
     public const string IconStatusAttackDown = "{a2479f7e-10fb-47af-972b-c2458f57fae1}";
 
@@ -28,6 +31,9 @@ public static class Icons
         "Ground Slam" => IconGroundSlam,
         "Rock Throw" => IconRockThrow,
         "Harden" => IconHarden,
+        "Swoop" => IconSwoop,
+        "Screech" => IconScreech,
+        "Drain" => IconDrain,
         _ => "",
     };
 
@@ -35,6 +41,7 @@ public static class Icons
     public static string ForEffect(StatusEffect effect) => effect.Id switch
     {
         "hardened" => IconStatusDefenseUp,
+        "weakened" => IconStatusAttackDown,
         _ => effect.IsDebuff ? IconStatusAttackDown : IconStatusDefenseUp,
     };
 }

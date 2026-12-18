@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""units.py [import] [Pip|Slime|Golem|GolemFist ...]: the animated fighters' models (made in Blender, exported as
+"""units.py [import] [Pip|Slime|Golem|GolemFist|Bat ...]: the animated fighters' models (made in Blender, exported as
 glTF), imported into Models/<Name>, and what an import leaves to do:
 
 - materials: the Toon shader (Sources/Shaders/Toon.hlsl, made here if missing) with each flat
@@ -91,6 +91,30 @@ MODELS = {
             "Harden": (False, [("windup", 4), ("shell", 14), ("recovered", 30)]),
             "Die": (False, [("hit_ground", 22), ("settled", 42)]),
             "Celebrate": (True, [("jump", 6), ("land", 14)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
+    "Bat": {
+        "toon": {
+            "Bat_Fur": ((0.323, 0.238, 0.672), (0.156, 0.105, 0.434)),
+            "Bat_FurDark": ((0.156, 0.105, 0.434), (0.076, 0.048, 0.27)),
+            "Bat_Wing": ((0.565, 0.468, 0.871), (0.332, 0.246, 0.687)),
+            "Bat_Belly": ((0.807, 0.73, 1.0), (0.584, 0.497, 0.871)),
+            "Bat_EarIn": ((1.0, 0.451, 0.533), (0.807, 0.25, 0.332)),
+            "Bat_Fang": ((1.0, 1.0, 1.0), (0.716, 0.672, 0.791)),
+            "Bat_Eye": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+        },
+        "textured": [],
+        "unlit": {"Bat_Glint": (1.0, 1.0, 1.0, 1.0), "Bat_Blush": (1.0, 0.328, 0.434, 1.0), "Bat_Ink": (0.014, 0.01, 0.018, 1.0), "Bat_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 16)]),
+            "Swoop": (False, [("windup", 6), ("hit", 12), ("recovered", 24)]),
+            "Screech": (False, [("windup", 8), ("hit", 14), ("recovered", 30)]),
+            "Drain": (False, [("windup", 6), ("hit", 12), ("recovered", 32)]),
+            "Die": (False, [("hit_ground", 16), ("settled", 34)]),
+            "Celebrate": (True, [("jump", 10), ("land", 28)]),
             "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },

@@ -24,7 +24,8 @@ public enum MoveKind
 
 /// One skill's attack: its clip, how it reaches, and the one-shot effect (an Fx prefab) where it
 /// lands: on the target for a melee hit, the blob in flight for a projectile.
-public sealed record Move(Guid Clip, MoveKind Kind, Guid Effect, Guid Splat = default);
+/// Shake is how hard a Slam shakes the camera (1 the Golem's quake, 0 none).
+public sealed record Move(Guid Clip, MoveKind Kind, Guid Effect, Guid Splat = default, float Shake = 1.0f);
 
 /// An animated model's clips: its idle, its hit, its death and its celebration, its walk, and an
 /// attack for each of its card's skills (by index; a card with more skills than moves repeats the
@@ -62,6 +63,17 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid GolemRockThrow = new Guid("7cc81a46-7c03-4a42-9bf1-c2f4e8e59981");
     private static readonly Guid GolemHarden = new Guid("74f1c500-f1c5-4a5b-a49a-ce28c5b2793e");
 
+    private static readonly Guid BatIdle = new Guid("65cf672b-33a3-4df2-a36c-d4d4db08ab2b");
+    private static readonly Guid BatTakeHit = new Guid("c07f4f38-3379-48d2-9410-efc7d08e8f7f");
+    private static readonly Guid BatDie = new Guid("2095abcf-61cd-4f9e-bee0-8ed99075fc14");
+    private static readonly Guid BatCelebrate = new Guid("2c9bef7b-dffd-4205-9a0c-11672a35cae5");
+    private static readonly Guid BatWalk = new Guid("943f07ca-5327-4e21-88a3-25745b450cf5");
+    private static readonly Guid BatSwoop = new Guid("9d601b5f-077d-401f-8516-68263a285ae4");
+    private static readonly Guid BatScreech = new Guid("8577b557-d6a1-4c8f-9210-dd06b007b915");
+    private static readonly Guid BatDrain = new Guid("c24fe202-d7cf-4f6b-8932-1113bc4a3394");
+    private static readonly Guid FxScreech = new Guid("4f063c57-2a46-438d-90b3-6db2038d69bb");
+    private static readonly Guid FxDrain = new Guid("7f672ab3-cac0-4738-b227-96929d31210e");
+
     private static readonly Guid FxSlam = new Guid("86900949-64e7-482b-95ac-d7a2eb8edc15");
     private static readonly Guid FxRockHit = new Guid("04d8761e-7629-480a-babb-3b46d65774f9");
     private static readonly Guid FxGolemFist = new Guid("140bf3e2-7af2-4174-a0e5-bd4d4c3ef66a");
@@ -84,6 +96,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_slimeBlue;
     private static Moveset? s_slimeGreen;
     private static Moveset? s_golem;
+    private static Moveset? s_bat;
 
     /// The moveset of a card's model (its variant for the Slime: "Green" the enemy's), or none.
     public static Moveset? For(string card, string variant)
@@ -124,6 +137,15 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(GolemRockThrow, MoveKind.Projectile, FxGolemFist, FxRockHit),
                         new Move(GolemHarden, MoveKind.Guard, FxHarden),
                     ], 0.45f, 0.3f, FxCrumble)) : null; // in its own units: HitHeight, BodyRadius
+
+            case "Bat":
+                return Ready(BatIdle) ? (s_bat ??= new Moveset(BatIdle, BatTakeHit, BatDie,
+                    BatCelebrate, BatWalk,
+                    [
+                        new Move(BatSwoop, MoveKind.Melee, FxClaw),
+                        new Move(BatScreech, MoveKind.Slam, FxScreech, Shake: 0.3f),
+                        new Move(BatDrain, MoveKind.Melee, FxDrain),
+                    ], 0.62f, 0.25f)) : null;
 
             default:
                 return null;

@@ -47,6 +47,14 @@ ICONS = {
     "RockThrow": badge("#9B8FBF", "#6E6888") + inked("M18 46 L42 46 M12 64 L40 64 M18 82 L42 82", "#7CF7E4", 5) + fist(76, 66, 1.05),
     "Harden": badge("#9B8FBF", "#6E6888") + p("M64 16 L104 38 L104 84 L64 110 L24 84 L24 38 Z", "#7CF7E4")
             + p("M64 30 L92 46 L92 78 L64 96 L36 78 L36 46 Z", "#BDF9EF", 4) + p("M64 40 L78 64 L64 86 L50 64 Z", "#FFFFFF", 4),
+    # Bat
+    "Swoop": badge("#9A86D6", "#6E5BB0") + inked("M16 20 L40 44 M34 14 L52 32 M14 40 L30 56", "#E8DEFF", 5)
+            + '<g transform="rotate(30 70 74)">' + p("M24 62 Q44 46 58 62 Q62 54 70 54 Q78 54 82 62 Q96 46 116 62 Q106 68 104 80 Q96 72 88 82 Q82 74 78 84 L62 84 Q58 74 52 82 Q44 72 36 80 Q34 68 24 62 Z", "#C6B6F0")
+            + '<circle cx="70" cy="70" r="14" fill="#9A86D6" stroke="#1F1A24" stroke-width="5"/>' + p("M60 58 L62 46 L68 56 Z M80 58 L78 46 L72 56 Z", "#9A86D6", 4) + "</g>",
+    "Screech": badge("#9A86D6", "#6E5BB0") + p("M22 52 L40 52 L62 32 L62 96 L40 76 L22 76 Z", "#E8DEFF")
+            + inked("M76 48 Q84 64 76 80", "#FF9BB0", 5) + inked("M88 38 Q102 64 88 90", "#FF9BB0", 5) + inked("M100 28 Q120 64 100 100", "#FF9BB0", 5),
+    "Drain": badge("#6E5BB0", "#4E3E8E") + p("M64 22 Q92 58 92 76 Q92 104 64 104 Q36 104 36 76 Q36 58 64 22 Z", "#E8445E")
+            + p("M52 70 Q52 84 64 90", "none", 0) + inked("M50 74 Q50 88 62 92", "#FFB3C1", 4) + p("M44 30 L54 30 L49 46 Z", "#FFFFFF", 4) + p("M74 30 L84 30 L79 46 Z", "#FFFFFF", 4),
     # statuses
     "StatusDefenseUp": badge("#2E8C80", "#1F6B62") + p("M60 18 L96 30 Q96 76 60 104 Q24 76 24 30 Z", "#7CF7E4") + p("M92 70 L110 92 L100 92 L100 112 L84 112 L84 92 L74 92 Z", "#FFE070", 4),
     "StatusAttackDown": badge("#8E2418", "#6E1A10") + p("M30 92 L82 24 L94 34 L42 102 Z", "#E6E3EE") + p("M26 84 L48 106", "none", 8)

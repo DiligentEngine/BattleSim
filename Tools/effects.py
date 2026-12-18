@@ -7,6 +7,8 @@ that carry them), written through the editor's MCP (after Snowline's Tools/parti
 - BiteSnap (prefab FxBite): Pip's Bite, on the target: two rows of teeth snapping shut on it, a\n  flash, a shockwave ring, shards and sparks.
 - GooBlob (prefab FxGooBlob): the Slime's Goo Spit in flight; GooSplat (prefab FxGooSplat): where
   it lands, and on a Bounce's target.
+- BatScreech (prefab FxScreech): the Bat's Screech, on each enemy; BatDrain (prefab FxDrain): its
+  Drain, on its target.
 No lights: every glow is a particle. The textures are drawn here, into fx_textures/, and imported.
 The prefabs carry FxLifetime, which removes them once their effect has played out.
 
@@ -467,6 +469,33 @@ def crumble(t):
     ]
 
 
+LILAC = (0.78, 0.6, 1.0, 1.0); PINK = (1.0, 0.55, 0.75, 1.0); PALE_LILAC = (0.95, 0.9, 1.0, 1.0)
+
+def screech(t):
+    """The Bat's Screech on each enemy: three rings of sound beating out from it one after another
+    (lilac, pink, lilac), a pale flash, and jittery motes shaken off."""
+    rings = [system(t, "Ring%d" % i, 2, [position(), lifetime(0.35 + 0.12 * i, 0.35 + 0.12 * i), velocity((0, 0, 0), (0, 0, 0)),
+                                        size((1.0, 1.0), (1.0, 1.0)), color(PINK if i == 1 else LILAC)],
+                     [size_over_life((0, 0.2), (0.3 + 0.1 * i, 0.4 + 0.3 * i), (1, 1.4 + 0.5 * i)), alpha_over_life((0, 0), (0.15 + 0.15 * i, 1), (1, 0))],
+                     texture=RING, burst=1, space=WORLD) for i in range(3)]
+    return rings + [
+        system(t, "Flash", 2, [position(), lifetime(0.2, 0.2), velocity((0, 0, 0), (0, 0, 0)), size((1.2, 1.2), (1.2, 1.2)), color(PALE_LILAC)],
+               [size_over_life((0, 0.3), (0.4, 1.0), (1, 1.1)), alpha_over_life((0, 0), (0.3, 0.8), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Motes", 40, [position(kind=1, radius=0.3), lifetime(0.35, 0.6), velocity((0, 0.3, 0), (2.0, 1.4, 2.0), outward=1.6, kind=1, radius=0.3),
+                                size((0.04, 0.04), (0.08, 0.08)), color(LILAC, PINK)],
+               [drag(2.5), alpha_over_life((0, 1), (1, 0))], texture=DOT, space=WORLD, burst=30),
+    ]
+
+def drain(t):
+    """The Bat's Drain on its target: the bite's teeth, and crimson motes pulled up and out of it,
+    rising and fading (the life it drinks)."""
+    return bite(t) + [
+        system(t, "Life", 50, [position(kind=1, radius=0.35), lifetime(0.7, 1.1), velocity((0, 1.2, 0), (0.4, 0.4, 0.4)),
+                               size((0.06, 0.06), (0.12, 0.12)), color((1.0, 0.25, 0.4, 1.0), PINK)],
+               [drag(1.0), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, space=WORLD, burst=36),
+    ]
+
+
 def looping_prefab(name, effect_guid):
     """An effect that plays until whoever made it removes it (no FxLifetime)."""
     from bsgen import Doc
@@ -537,6 +566,8 @@ def main():
     prefab("FxHarden", effect("GolemHarden", harden), lifetime_class, 1.0)
     prefab("FxCrumble", effect("GolemCrumble", crumble), lifetime_class, 2.0)
     looping_prefab("FxGuardAura", effect("GuardAura", guard_aura))
+    prefab("FxScreech", effect("BatScreech", screech), lifetime_class, 1.2)
+    prefab("FxDrain", effect("BatDrain", drain), lifetime_class, 1.4)
     fist = [a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Models/GolemFist/GolemFist"]
     if fist:
         fist_prefab("FxGolemFist", fist[0], effect("GolemFistTrail", fist_trail), lifetime_class, 3.0, 2.6)

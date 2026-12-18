@@ -20,7 +20,7 @@ public static class BattleAi
         else
         {
             List<int> usable = Enumerable.Range(0, skills.Length)
-                .Where(i => actor.IsReady(i) && ((skills[i].Effect is not StatusEffect e) || !actor.Has(e.Id))).ToList();
+                .Where(i => actor.IsReady(i) && !AlreadyOn(actor, skills[i])).ToList();
             if (usable.Count == 0)
             {
                 usable = Enumerable.Range(0, skills.Length).Where(i => skills[i].IsBasic).ToList();
@@ -36,4 +36,9 @@ public static class BattleAi
         List<BattleUnit> enemies = battle.Enemies(actor).ToList();
         return new TurnCommand(actor.Id, skill, enemies[rng.Next(enemies.Count)].Id);
     }
+
+    // A skill that puts an effect on its user, which the user has already (Harden while hardened):
+    // no use until it wears off.
+    private static bool AlreadyOn(BattleUnit actor, Skill skill) =>
+        (skill.Target == SkillTarget.Self) && (skill.Effect is StatusEffect e) && actor.Has(e.Id);
 }

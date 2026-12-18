@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">76473306-38f7-48ed-8af8-dc52cfe70741</string>
+	<string name="typeName">Diligent.Scenes.Resource.PrefabDocument</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16808521968715413185</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="name">Bat</string>
+		</object>
+	</object>
+</root>

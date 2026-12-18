@@ -106,6 +106,9 @@ public static class Effects
 {
     public static readonly StatusEffect Hardened =
         new StatusEffect("hardened", "Hardened", Stat.Defense, 30, 2);
+
+    public static readonly StatusEffect Weakened =
+        new StatusEffect("weakened", "Weakened", Stat.Attack, -10, 2);
 }
 
 /// A fighter's card (the original's Card and its five subclasses in Cards/): base stats and up to
@@ -151,11 +154,16 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
             [SkillAction.Apply(Effects.Hardened)], 17, Cooldown: 3),
     ]);
 
-    /// The Bat (no model yet; fast and fragile).
-    public static readonly Card Bat = new Card("Bat", 150, 54, 24, 60,
+    /// The Bat (fast and fragile): Swoop its basic attack, Screech weakens every enemy's attack,
+    /// Drain bites one and heals it by half the damage dealt.
+    public static readonly Card Bat = new Card("Bat", 150, 52, 24, 60,
     [
-        new Skill("Bite", "Bites the enemy to inflict damage.", SkillTarget.SingleEnemy, 1.6f, 2),
-        new Skill("Crush", "Deals a heavy blow to the target.", SkillTarget.SingleEnemy, 2.2f, 19, cooldown: 2),
+        new Skill("Swoop", "Dives on the enemy, claws first.", SkillTarget.SingleEnemy, 1.6f, 2),
+        new Skill("Screech", "Screeches at every enemy: their attack down for two turns.", SkillTarget.AllEnemies,
+            [SkillAction.Hit(0.8f), SkillAction.Apply(Effects.Weakened, ActionTarget.AllEnemies)], 20, Cooldown: 4),
+        new Skill("Drain", "Bites the enemy and drinks: heals by half the damage dealt.", SkillTarget.SingleEnemy,
+            [SkillAction.Hit(1.9f), new SkillAction(ActionKind.Heal, ActionTarget.Caster, 0.5f, ActionScale.DamageDealt)],
+            21, Cooldown: 3),
     ]);
 
     /// The cards the roster has, for the simulator.

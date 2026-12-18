@@ -252,7 +252,10 @@ public sealed partial class Fighter
                         SpawnOn(scene, m_move.Effect, t);
                     }
 
-                    StartShake(scene, SlamShake);
+                    if (m_move.Shake > 0.0f)
+                    {
+                        StartShake(scene, SlamShake * m_move.Shake);
+                    }
                 }
 
                 break;

@@ -44,7 +44,7 @@ PLAYER = [
 ]
 ENEMY = [
     ("Golem", "Golem", 0, (2.8, 0.0, -2.2), "large", 0.9, ""),
-    ("Slime", "Slime", 1, (4.8, 0.0, 0.2), "small", 0.62, "Green"),
+    ("Bat", "Bat", 1, (4.8, 0.0, 0.2), "small", 0.62, ""),
     ("Slime", "Slime", 2, (2.6, 0.0, 2.4), "small", 0.62, "Green"),
 ]
 
@@ -54,6 +54,7 @@ ANIMATED = {
     "Pip": {"scale": 1.5, "socket": "beam", "placeholder": {"": "Julius"}},
     "Slime": {"scale": 2.0, "socket": "cast", "placeholder": {"": "SlimeBlue", "Green": "SlimeGreen"}},
     "Golem": {"scale": 2.6, "socket": "cast", "placeholder": {"": "Golem"}},
+    "Bat": {"scale": 1.4, "socket": "cast", "placeholder": {"": "Bat"}},
 }
 FACING = {0: 62.0, 1: -62.0}  # the player's face +X (toward the enemy), turned a little to the camera
 # The rows zigzag (the middle fighter wider out), so a front fighter's plate does not hide the one
