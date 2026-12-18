@@ -48,6 +48,9 @@ ENEMY = [
     ("Slime", "Slime", 2, (2.6, 0.0, 2.4), "small", 0.62, "Green"),
 ]
 
+# Where each fighter's plate hangs: just over its head (or its ears, gills or wings), in metres.
+PLATE_HEIGHT = {"Pip": 1.55, "Fennel": 1.6, "Bramble": 1.25, "Golem": 2.9, "Bat": 1.95, "Slime": 1.3, "Ripple": 1.5}
+
 # The animated models: their scale on the stage, their sockets, and the placeholder each stands in
 # for until it is imported (by variant).
 ANIMATED = {
@@ -238,9 +241,9 @@ def fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battl
     d.script(root, (cls["Fighter"], {"card": card, "team": team, "slot": slot, "size": size,
                                      "variant": variant}))
     p = d.entity("Plate", (0.0, 0.0, 0.0), parent=root)
-    d.add(p, "gui.Billboard", document=plate, offset={"x": 0.0, "y": 0.0, "z": 0.0},
-          orientation=1, scaleMode=1, referenceDistance=10.0, minScale=0.4, maxScale=1.6,
-          scalerMode=1, referenceResolution={"x": 1280.0, "y": 720.0})
+    # The plate: a compact bar the same size at any distance, hung by its foot just over the head.
+    d.add(p, "gui.Billboard", document=plate, offset={"x": 0.0, "y": PLATE_HEIGHT.get(name_of_model, 1.8), "z": 0.0},
+          orientation=1, scaleMode=0, scalerMode=1, referenceResolution={"x": 1280.0, "y": 720.0})
     # The ground markers: decals pressed onto the arena under the fighter. Ring and Marker stand
     # upright at its feet (the Fighter shows, pulses, spins and colours them); the Decal under each
     # is pitched to project +Z down, its box shallow enough to leave the bodies above unmarked.

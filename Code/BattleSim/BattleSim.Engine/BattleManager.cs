@@ -115,6 +115,13 @@ public sealed partial class BattleManager : SceneBehavior
     private Phase m_phase = Phase.Starting;
     private float m_wait;
     private Fighter? m_actor;
+
+    // The skill tooltip: shown while a tile is pointed at, and for a while after a click or after
+    // the pointer leaves (real time, whatever the battle's speed), then hidden.
+    private const long TipAfterClick = 3000;
+    private const long TipAfterLeave = 1200;
+    private bool m_tipHovered;
+    private long m_tipUntil;
     private int m_skill = -1;
     private Screen? m_hud;
     private bool m_won;
@@ -145,6 +152,11 @@ public sealed partial class BattleManager : SceneBehavior
 
     public override void OnUpdate(float deltaTime)
     {
+        if (!m_tipHovered && (m_tipUntil > 0) && (Environment.TickCount64 >= m_tipUntil))
+        {
+            ShowTip(-1);
+        }
+
         Scene? scene = Scene;
         if (scene == null)
         {
@@ -253,6 +265,10 @@ public sealed partial class BattleManager : SceneBehavior
         {
             BattleUnit u = UnitOf(f);
             f.ShowTurnShare(u.IsDead ? 0.0f : u.TurnBar / most);
+            if (!u.IsDead)
+            {
+                f.ShowEffects(u.Effects); // the turns they have left, counted down
+            }
         }
 
         m_actor = actor;
@@ -394,18 +410,6 @@ public sealed partial class BattleManager : SceneBehavior
             f.SetTargetable(CanTarget(actor, skill, f));
         }
 
-        string terms = (skill.Effect is StatusEffect effect)
-            ? effect.Stat.ToString().ToLowerInvariant() + " " + ((effect.Amount >= 0) ? "+" : "")
-                + effect.Amount.ToString(CultureInfo.InvariantCulture) + ", "
-                + effect.Turns.ToString(CultureInfo.InvariantCulture) + " turns"
-            : "x" + skill.Modifier.ToString("0.#", CultureInfo.InvariantCulture)
-                + ((skill.Target == SkillTarget.AllEnemies) ? ", all enemies" : ", one enemy");
-        if (!skill.IsBasic)
-        {
-            terms += ", ready every " + skill.Cooldown.ToString(CultureInfo.InvariantCulture) + " turns";
-        }
-
-        SetText("skill-desc", skill.Name + ": " + skill.Description + "  (" + terms + ")");
         SetText("hint", skill.Target switch
         {
             SkillTarget.AllEnemies => "Click an enemy: " + skill.Name + " hits them all",
@@ -516,12 +520,32 @@ public sealed partial class BattleManager : SceneBehavior
         for (int i = 0; i < 4; i++)
         {
             int index = i;
-            _ = Hud(SkillId(i))
-                ?.AddEventListener(EventType.MouseClick, _ => Choose(index));
+            Node? tile = Hud(SkillId(i));
+            _ = tile?.AddEventListener(EventType.MouseClick, _ =>
+            {
+                Choose(index);
+                ShowTip(index);
+                m_tipUntil = Environment.TickCount64 + TipAfterClick;
+            });
+            _ = tile?.AddEventListener(EventType.MouseEnter, _ =>
+            {
+                m_tipHovered = true;
+                ShowTip(index);
+            });
+            _ = tile?.AddEventListener(EventType.MouseLeave, _ =>
+            {
+                m_tipHovered = false;
+                m_tipUntil = System.Math.Max(m_tipUntil, Environment.TickCount64 + TipAfterLeave);
+            });
         }
 
         _ = Hud("auto")?.AddEventListener(EventType.MouseClick, _ => ToggleAuto());
         _ = Hud("speed")?.AddEventListener(EventType.MouseClick, _ => NextSpeed());
+        if (Hud("auto") is Button autoButton)
+        {
+            autoButton.Icon = Icons.IconAuto;
+        }
+
         ShowOptions();
         HideSkills();
         SetText("turn-label", "Battle start!");
@@ -583,30 +607,119 @@ public sealed partial class BattleManager : SceneBehavior
 
         for (int i = 0; i < 4; i++)
         {
-            Node? button = Hud(SkillId(i));
-            if (button is Button b)
+            string n = i.ToString(CultureInfo.InvariantCulture);
+            if (Hud(SkillId(i)) is not UIWidget tile)
             {
-                bool has = i < actor.Card.Skills.Length;
-                b.Displayed = has;
-                if (has)
-                {
-                    // A skill cooling down: greyed, with the turns until it is ready.
-                    int left = UnitOf(actor).CooldownLeft(i);
-                    b.Text = actor.Card.Skills[i].Name
-                        + ((left > 0) ? " (" + left.ToString(CultureInfo.InvariantCulture) + ")" : "");
-                    b.Icon = Icons.ForSkill(actor.Card.Skills[i].Name);
-                    if (left > 0)
-                    {
-                        b.AddClass("cooling");
-                    }
-                    else
-                    {
-                        b.RemoveClass("cooling");
-                    }
-                }
+                continue;
+            }
+
+            bool has = i < actor.Card.Skills.Length;
+            tile.Displayed = has;
+            if (!has)
+            {
+                continue;
+            }
+
+            // A skill cooling down: dimmed, the turns until it is ready on it.
+            int left = UnitOf(actor).CooldownLeft(i);
+            if (Hud("skill-icon-" + n) is Image icon)
+            {
+                icon.Source = Icons.ForSkill(actor.Card.Skills[i].Name);
+            }
+
+            SetText("skill-cd-" + n, (left > 0) ? left.ToString(CultureInfo.InvariantCulture) : "");
+            if (left > 0)
+            {
+                tile.AddClass("cooling");
+            }
+            else
+            {
+                tile.RemoveClass("cooling");
             }
         }
     }
+
+    /// The tooltip over the skills: skill `index` of the acting fighter's (its name, what it does,
+    /// its terms), or hidden for -1.
+    private void ShowTip(int index)
+    {
+        Fighter? actor = m_actor;
+        bool shown = (index >= 0) && (actor != null) && (index < actor.Card.Skills.Length)
+            && (m_phase == Phase.Choosing);
+        if (Hud("skill-tip") is UIWidget tip)
+        {
+            tip.Visible = shown;
+        }
+
+        if (!shown)
+        {
+            m_tipUntil = 0;
+            return;
+        }
+
+        Skill skill = actor!.Card.Skills[index];
+        SetText("tip-name", skill.Name);
+        SetText("tip-desc", skill.Description);
+        SetText("tip-terms", Terms(skill));
+    }
+
+    /// A skill's terms, as the tooltip gives them: each of its actions (damage, heals, effects) and
+    /// on whom, then how often it is ready. "x1.9 damage to one enemy · heals itself 50% of the
+    /// damage · ready every 3 turns".
+    private static string Terms(Skill skill)
+    {
+        var parts = new List<string>();
+        foreach (SkillAction action in skill.Actions)
+        {
+            string whom = Whom(action.Target, skill.Target);
+            string value = action.Value.ToString("0.##", CultureInfo.InvariantCulture);
+            switch (action.Kind)
+            {
+                case ActionKind.Damage:
+                    parts.Add("x" + value + " damage to " + whom);
+                    break;
+
+                case ActionKind.Heal:
+                    parts.Add("heals " + whom + " " + (action.Scale switch
+                    {
+                        ActionScale.DamageDealt => (action.Value * 100.0f).ToString("0", CultureInfo.InvariantCulture) + "% of the damage",
+                        ActionScale.CasterMaxHp => (action.Value * 100.0f).ToString("0", CultureInfo.InvariantCulture) + "% of its max HP",
+                        ActionScale.TargetMaxHp => (action.Value * 100.0f).ToString("0", CultureInfo.InvariantCulture) + "% of their max HP",
+                        ActionScale.Flat => value + " HP",
+                        _ => "x" + value + " attack",
+                    }));
+                    break;
+
+                case ActionKind.ApplyEffect when action.Effect is StatusEffect effect:
+                    parts.Add(effect.Stat.ToString().ToLowerInvariant() + " " + ((effect.Amount >= 0) ? "+" : "")
+                        + effect.Amount.ToString(CultureInfo.InvariantCulture) + " on " + whom + " for "
+                        + effect.Turns.ToString(CultureInfo.InvariantCulture) + " turns");
+                    break;
+            }
+        }
+
+        if (!skill.IsBasic)
+        {
+            parts.Add("ready every " + skill.Cooldown.ToString(CultureInfo.InvariantCulture) + " turns");
+        }
+
+        return string.Join("  ·  ", parts);
+    }
+
+    private static string Whom(ActionTarget target, SkillTarget aim) => target switch
+    {
+        ActionTarget.Aimed => aim switch
+        {
+            SkillTarget.AllEnemies => "all enemies",
+            SkillTarget.Self => "itself",
+            _ => "one enemy",
+        },
+        ActionTarget.AllEnemies => "all enemies",
+        ActionTarget.Caster => "itself",
+        ActionTarget.AllAllies => "all allies",
+        ActionTarget.RandomEnemy => "a random enemy",
+        _ => "its target",
+    };
 
     /// The first of `actor`'s skills that is ready (its basic attack at the latest).
     private int FirstReady(Fighter actor) =>
@@ -619,7 +732,7 @@ public sealed partial class BattleManager : SceneBehavior
             panel.Displayed = false;
         }
 
-        SetText("skill-desc", "");
+        ShowTip(-1);
     }
 
     private Node? Hud(string id) => m_hud?.FindElement(id);

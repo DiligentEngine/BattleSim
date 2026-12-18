@@ -17,7 +17,7 @@ using Math = System.Math;
 /// children the scene gives it:
 /// - Model: the fighter's model (a prefab instance under it), which this moves: an idle bob, the
 ///   lunge of an attack, the shake of a hit, and the sink of a death.
-/// - Plate: a GUI billboard (FighterPlate): the name, the hit point bar and its number, the turn
+/// - Plate: a GUI billboard (FighterPlate) over its head: its role badge, the hit point bar, the turn
 ///   bar, and a damage number over them; lit while the pointer is over a fighter that can be
 ///   targeted (the battle picks by the ray under the pointer, BattleManager).
 /// - Ring: a target mark (a decal on the ground, red, its chevrons turning), shown while the
@@ -310,13 +310,21 @@ public sealed partial class Fighter : EntityBehavior
     {
         for (int i = 0; i < StatusSlots; i++)
         {
-            if (Plate("status-" + i.ToString(CultureInfo.InvariantCulture)) is Image slot)
+            string n = i.ToString(CultureInfo.InvariantCulture);
+            bool shown = i < effects.Count;
+            if (Plate("status-" + n) is UIWidget slot)
             {
-                slot.Displayed = i < effects.Count;
-                if (i < effects.Count)
-                {
-                    slot.Source = Icons.ForEffect(effects[i].Effect);
-                }
+                slot.Displayed = shown;
+            }
+
+            if (shown && (Plate("status-icon-" + n) is Image icon))
+            {
+                icon.Source = Icons.ForEffect(effects[i].Effect);
+            }
+
+            if (shown && (Plate("status-n-" + n) is Label turns))
+            {
+                turns.Text = effects[i].TurnsLeft.ToString(CultureInfo.InvariantCulture);
             }
         }
 
@@ -586,6 +594,11 @@ public sealed partial class Fighter : EntityBehavior
         if (root.FindElement("name") is Label name)
         {
             name.Text = Card.Name;
+        }
+
+        if (root.FindElement("badge") is Image badge)
+        {
+            badge.Source = Icons.ForRole(Card.Name);
         }
     }
 

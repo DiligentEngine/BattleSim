@@ -31,48 +31,69 @@ button.menu-btn:focus-visible { border: 3px solid #FFFFFF; }
 .result.lose .result-title { color: #E0524A; }
 .result-sub { font-size: 28px; }
 
-/* ---- the battle's HUD: it takes no pointer but on its buttons ---- */
+/* ---- the battle's HUD: at the edges; it takes no pointer but on its buttons and tiles ---- */
 
 screen.hud-screen { pointer-events: none; }
-.hud { flex-grow: 1; flex-direction: column; align-items: stretch; pointer-events: none; }
-/* Speed and Auto, at the top right over the stage. */
-.hud-options { position: absolute; top: 16px; right: 16px; flex-direction: row; gap: 10px; }
-button.option { width: 86px; height: 44px; font-size: 20px; color: #F4F1E8;
-                background-color: rgba(28, 34, 52, 0.85); border: 2px solid #5B6688; border-radius: 10px; }
+.hud { flex-grow: 1; pointer-events: none; }
+/* Whose turn and what to do: one small line at the top centre. */
+.hud-top { position: absolute; top: 10px; left: 0px; right: 0px; flex-direction: row; justify-content: center;
+           align-items: baseline; gap: 12px; pointer-events: none; }
+.turn-label { font-size: 22px; color: #FFD866; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); pointer-events: none; }
+.hint { font-size: 16px; color: #E6E9F2; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); pointer-events: none; }
+/* Speed and Auto: small square buttons at the bottom left. */
+.hud-options { position: absolute; bottom: 16px; left: 16px; flex-direction: row; gap: 10px; }
+button.option { width: 56px; height: 56px; font-size: 20px; color: #F4F1E8; justify-content: center; padding: 0px;
+                background-color: rgba(20, 26, 42, 0.8); border: 3px solid rgba(230, 236, 250, 0.85); border-radius: 10px; }
+button.option > icon { width: 38px; height: 38px; flex-shrink: 0; }
 button.option:hover { background-color: rgba(52, 66, 100, 0.95); }
-button.option.on { background-color: rgba(138, 90, 18, 0.95); border: 2px solid #FFD866; }
-.hud-top { flex-direction: column; align-items: center; padding-top: 16px; gap: 4px; pointer-events: none; }
-.turn-label { font-size: 34px; color: #FFD866; text-shadow: 0 3px 6px rgba(0, 0, 0, 0.9); pointer-events: none; }
-.hint { font-size: 22px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); pointer-events: none; }
-.hud-fill { flex-grow: 1; pointer-events: none; }
-.skills { flex-direction: column; align-items: center; gap: 8px; padding-bottom: 18px; pointer-events: none; }
-.skill-desc { font-size: 20px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); pointer-events: none; }
-.skill-row { flex-direction: row; gap: 14px; pointer-events: none; }
-button.skill > icon { width: 40px; height: 40px; flex-shrink: 0; }
-button.skill { width: 200px; height: 58px; font-size: 24px; color: #F4F1E8; gap: 8px; padding-left: 8px; padding-right: 8px;
-               background-color: rgba(30, 40, 64, 0.92); border: 3px solid #6F80A8; border-radius: 8px; }
-button.skill:hover { background-color: rgba(52, 66, 100, 0.95); }
-button.skill.cooling { opacity: 0.45; }
-button.skill.cooling:hover { background-color: rgba(30, 40, 64, 0.92); }
-button.skill.chosen { background-color: rgba(138, 90, 18, 0.95); border: 3px solid #FFD866; }
-button.skill:active { opacity: 0.75; }
+button.option.on { background-color: rgba(138, 90, 18, 0.95); border: 3px solid #FFD866; }
+/* The skills: square icon tiles at the bottom right, the tooltip over them. */
+.skills { position: absolute; bottom: 14px; right: 14px; flex-direction: column; align-items: flex-end; gap: 10px;
+          pointer-events: none; }
+.skill-row { flex-direction: row; gap: 12px; pointer-events: none; }
+.skill { width: 84px; height: 84px; border-radius: 10px; border: 3px solid rgba(40, 46, 66, 0.95);
+         background-color: rgba(20, 26, 42, 0.85); justify-content: center; align-items: center; pointer-events: auto; }
+.skill:hover { border: 3px solid #FFF1B8; }
+.skill.chosen { border: 4px solid #FFD866; }
+.skill-icon { position: absolute; top: 4px; left: 4px; width: 70px; height: 70px; pointer-events: none; }
+.skill.cooling .skill-icon { opacity: 0.35; }
+.skill-cd { font-size: 36px; color: #FFFFFF; text-shadow: 0 2px 4px rgba(0, 0, 0, 1); pointer-events: none; }
+/* The tooltip, as wide as the tiles: the name over a rule, what it does under it, then its terms. */
+.skill-tip { width: 300px; flex-direction: column; align-items: stretch; gap: 6px; padding: 12px 16px; pointer-events: none;
+             background-color: rgba(18, 26, 22, 0.85); border-radius: 8px; }
+.tip-name { font-size: 24px; color: #FFFFFF; text-align: center; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.9); pointer-events: none; }
+.tip-rule { height: 2px; margin-left: 4px; margin-right: 4px; background-color: rgba(255, 255, 255, 0.55); pointer-events: none; }
+.tip-desc { font-size: 19px; color: #F6E7B8; white-space: normal; pointer-events: none; }
+.tip-terms { font-size: 14px; color: #AEB8D0; white-space: normal; pointer-events: none; }
 
-/* ---- a fighter's plate (a billboard, hung by its foot at the fighter's feet) ---- */
+/* ---- a fighter's plate: a compact bar hung over its head, the same size at any distance ---- */
 
-.plate { flex-direction: column; align-items: center; width: 150px; }
-.dmg { font-size: 34px; color: #FF6B5E; text-shadow: 0 2px 4px rgba(0, 0, 0, 1); height: 40px;
-       pointer-events: none; }
+.plate { flex-direction: column; align-items: center; width: 150px; pointer-events: none; }
+.dmg { font-size: 30px; color: #FF6B5E; text-shadow: 0 2px 4px rgba(0, 0, 0, 1); height: 36px; pointer-events: none; }
 .dmg.heal { color: #6CF08A; }
-.plate-card { flex-direction: column; align-items: center; gap: 3px; padding: 5px 8px;
-              background-color: rgba(12, 16, 30, 0.72); border: 2px solid rgba(143, 162, 200, 0.6);
-              border-radius: 7px; pointer-events: none; }
-.plate.enemy .plate-card { border: 2px solid rgba(224, 82, 74, 0.7); }
-.plate.ally .plate-card { border: 2px solid rgba(110, 190, 255, 0.7); }
-.plate.acting .plate-card { border: 3px solid #FFD866; background-color: rgba(60, 44, 10, 0.8); }
+/* Its name and hit points: shown while it acts or is pointed at, their room kept. */
+.plate-info { flex-direction: row; gap: 6px; align-items: baseline; height: 20px; visibility: hidden; pointer-events: none; }
+.plate.acting .plate-info { visibility: visible; }
+.plate.hovered .plate-info { visibility: visible; }
+.plate-name { font-size: 15px; text-shadow: 0 1px 3px rgba(0, 0, 0, 1); pointer-events: none; }
 .plate.acting .plate-name { color: #FFD866; }
-.plate.targetable .plate-card { border: 2px solid #FFD866; animation: pulse 0.6s ease-in-out infinite alternate; }
-.plate-name { font-size: 17px; pointer-events: none; }
-.hp-bar { width: 120px; height: 12px; pointer-events: none; }
+.hp-text { font-size: 12px; color: #D6DCEA; text-shadow: 0 1px 3px rgba(0, 0, 0, 1); pointer-events: none; }
+/* Statuses: small icons with the turns left, over the bar; their row's room kept. */
+.status-row { flex-direction: row; gap: 3px; height: 22px; flex-shrink: 0; margin-bottom: 2px; pointer-events: none; }
+.status { width: 22px; height: 22px; pointer-events: none; }
+.status-icon { width: 22px; height: 22px; pointer-events: none; }
+.status-n { position: absolute; right: -2px; bottom: -4px; font-size: 12px; color: #FFFFFF;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 1); pointer-events: none; }
+/* The bar: the badge, then the hit points over the turn. */
+.bar-row { flex-direction: row; align-items: center; pointer-events: none; }
+.badge { width: 28px; height: 28px; border-radius: 14px; margin-right: -6px; justify-content: center; align-items: center;
+         background-color: #1C2236; border: 2px solid #8FC8FF; pointer-events: none; }
+.plate.enemy .badge { border: 2px solid #FF8A80; }
+.plate.acting .badge { border: 2px solid #FFD866; background-color: #4A3610; }
+.badge-icon { width: 22px; height: 22px; pointer-events: none; }
+.bars { flex-direction: column; gap: 1px; padding: 2px 3px 2px 8px; border-radius: 4px;
+        background-color: rgba(10, 12, 22, 0.8); pointer-events: none; }
+.hp-bar { width: 96px; height: 9px; pointer-events: none; }
 .hp-bar::track { background-color: #3A1F22; }
 .hp-bar::fill { background-color: #4CC85A; }
 /* By the share of HP left (Fighter sets one): green, yellow-green, amber, orange, red. */
@@ -81,20 +102,6 @@ button.skill:active { opacity: 0.75; }
 .hp-bar.hp-mid::fill { background-color: #F2C230; }
 .hp-bar.hp-low::fill { background-color: #F28A2E; }
 .hp-bar.hp-critical::fill { background-color: #E8413A; }
-/* Statuses (buffs, debuffs): icons under the name, a teal border while guarded. */
-.status-row { flex-direction: row; gap: 3px; height: 20px; flex-shrink: 0; margin-top: 3px; pointer-events: none; }
-.status-icon { width: 20px; height: 20px; flex-shrink: 0; pointer-events: none; }
-.plate.guarded .plate-card { border: 2px solid #7CF7E4; }
-.hp-text { font-size: 13px; color: #C9D2E6; pointer-events: none; }
-.turn-bar { width: 120px; height: 6px; pointer-events: none; }
-.turn-bar::track { background-color: #2A2A1C; }
-.turn-bar::fill { background-color: #F2C94C; }
-
-/* The space over the body that holds the card above the fighter, sized to it at the camera's
-   distance; it takes no pointer (the battle picks by the ray under the pointer). */
-.body-space { margin-top: 10px; pointer-events: none; }
-.plate.small .body-space { width: 80px; height: 72px; }
-.plate.medium .body-space { width: 80px; height: 165px; }
-.plate.large .body-space { width: 120px; height: 180px; }
-/* The enemy under the pointer on the player's turn. */
-.plate.targetable.hovered .plate-card { border: 3px solid #FFF1B8; background-color: rgba(70, 52, 12, 0.85); }
+.turn-bar { width: 96px; height: 4px; pointer-events: none; }
+.turn-bar::track { background-color: #1E2433; }
+.turn-bar::fill { background-color: #6EC8FF; }

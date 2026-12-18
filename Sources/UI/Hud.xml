@@ -1,26 +1,32 @@
-<!-- The battle's HUD (BattleManager fills it): whose turn it is and what to do along the top, and
-     at the foot, on a player's turn, the acting fighter's four skills (the original's skill
-     buttons, here with their names) over the chosen skill's description. It lies over the stage
-     and takes no pointer itself but on its buttons, so the clicks on the fighters' plates go
-     through. -->
+<!-- The battle's HUD (BattleManager fills it), kept to the edges so the arena has the screen: one
+     small line at the top saying whose turn it is and what to do; Speed and Auto as small square
+     buttons at the bottom left; on a player's turn, the acting fighter's skills as square icon
+     tiles at the bottom right (a cooling one dimmed, the turns it needs on it), and over them, as
+     a skill is pointed at or clicked, a tooltip with its name, what it does and its terms. It lies
+     over the stage and takes no pointer itself but on its buttons and tiles, so clicks on the
+     fighters go through. -->
 <Screen class="hud-screen" blocks="false" back="none">
   <Panel class="hud">
-    <Panel class="hud-options">
-      <Button id="speed" class="option" text="1x"/>
-      <Button id="auto" class="option" text="Auto"/>
-    </Panel>
     <Panel class="hud-top">
       <Label id="turn-label" class="turn-label" text="Battle start!"/>
       <Label id="hint" class="hint" text=""/>
     </Panel>
-    <Panel class="hud-fill"/>
+    <Panel class="hud-options">
+      <Button id="speed" class="option" text="1x"/>
+      <Button id="auto" class="option auto" text=""/>
+    </Panel>
     <Panel id="skills" class="skills">
-      <Label id="skill-desc" class="skill-desc" text=""/>
+      <Panel id="skill-tip" class="skill-tip">
+        <Label id="tip-name" class="tip-name" text=""/>
+        <Panel class="tip-rule"/>
+        <Label id="tip-desc" class="tip-desc" text=""/>
+        <Label id="tip-terms" class="tip-terms" text=""/>
+      </Panel>
       <Panel class="skill-row">
-        <Button id="skill-0" class="skill" text="Skill 1"/>
-        <Button id="skill-1" class="skill" text="Skill 2"/>
-        <Button id="skill-2" class="skill" text="Skill 3"/>
-        <Button id="skill-3" class="skill" text="Skill 4"/>
+        <Panel id="skill-0" class="skill"><Image id="skill-icon-0" class="skill-icon"/><Label id="skill-cd-0" class="skill-cd" text=""/></Panel>
+        <Panel id="skill-1" class="skill"><Image id="skill-icon-1" class="skill-icon"/><Label id="skill-cd-1" class="skill-cd" text=""/></Panel>
+        <Panel id="skill-2" class="skill"><Image id="skill-icon-2" class="skill-icon"/><Label id="skill-cd-2" class="skill-cd" text=""/></Panel>
+        <Panel id="skill-3" class="skill"><Image id="skill-icon-3" class="skill-icon"/><Label id="skill-cd-3" class="skill-cd" text=""/></Panel>
       </Panel>
     </Panel>
   </Panel>

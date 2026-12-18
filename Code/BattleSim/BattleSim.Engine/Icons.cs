@@ -25,6 +25,11 @@ public static class Icons
     public const string IconSoak = "{725e2cb3-8964-46ed-8595-abef959f0546}";
     public const string IconTidalWave = "{1b9d196d-3ada-4821-ad4c-c2055e082007}";
     public const string IconStatusDefenseDown = "{20417c26-5fc6-419a-a1ff-f5d8b8563c5d}";
+    public const string IconRoleDamage = "{f0ff3700-71f6-4651-8dbd-6148062f9a73}";
+    public const string IconRoleTank = "{ce38af5f-6652-4c02-af43-9886143bab75}";
+    public const string IconRoleHealer = "{016c16d0-53bf-485a-8844-e7d960468622}";
+    public const string IconRoleSupport = "{6d7396bf-a0da-4c5d-ad43-35f88aaa93aa}";
+    public const string IconAuto = "{9d92c979-472a-44cd-8775-4efcc1f210c9}";
     public const string IconStatusAttackDown = "{a2479f7e-10fb-47af-972b-c2458f57fae1}";
 
     /// A skill's icon, by its name ("" for one it has none for).
@@ -51,6 +56,14 @@ public static class Icons
         "Soak" => IconSoak,
         "Tidal Wave" => IconTidalWave,
         _ => "",
+    };
+
+    /// A card's role badge on its plate, by its name: damage, tank, healer or support.
+    public static string ForRole(string card) => card switch
+    {
+        "Bramble" or "Golem" => IconRoleTank,
+        "Fennel" => IconRoleHealer,
+        _ => IconRoleDamage,
     };
 
     /// A status effect's icon, by its id ("" for one it has none for).
