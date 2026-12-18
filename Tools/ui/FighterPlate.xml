@@ -1,8 +1,8 @@
 <!-- The billboard over a fighter (Fighter fills it; the original's BattleCardUI): a damage number
      that rises over it as it is hit, its name, its hit point bar and number, its turn bar, and
-     under them the pick area over its body, a click on which chooses it as a target. Hung by its
-     foot at the fighter's feet, so the pick area covers the fighter; its size class (small,
-     medium, large) comes from the fighter. -->
+     under them the space over its body. Hung by its foot at the fighter's feet, so that space
+     holds the card above the fighter; its size class (small, medium, large) comes from the
+     fighter. A click on a fighter is the battle's (the ray under the pointer), not the plate's. -->
 <Panel class="plate">
   <Label id="dmg" class="dmg" text=""/>
   <Panel class="plate-card">
@@ -11,5 +11,5 @@
     <Label id="hp-text" class="hp-text" text=""/>
     <ProgressBar id="turn" class="turn-bar" value="0"/>
   </Panel>
-  <Panel id="pick" class="pick"/>
+  <Panel class="body-space"/>
 </Panel>

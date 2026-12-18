@@ -9,7 +9,7 @@
 		<string name="defaultSceneId">2a283ad0-7eec-4f6a-bc4c-7b5d0cd1e1c4</string>
 		<string name="defaultScene">Scenes/Title</string>
 		<string name="runBehavior">Behaviors/BattleSimGame</string>
-		<string name="defaultInputMapId">00000000-0000-0000-0000-000000000000</string>
+		<string name="defaultInputMapId">dab889da-4277-487c-b5be-a95dbf00cd96</string>
 		<string name="runBehaviorId">643db2cc-b945-4977-85ff-ae5a1ab0dc76</string>
 		<string name="defaultUiFontId">348a326f-86bc-45ae-8eb3-4a0eaa6fccd0</string>
 		<array name="uiFontIds" count="0"/>

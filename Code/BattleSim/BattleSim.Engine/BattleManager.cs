@@ -6,6 +6,8 @@ using Diligent.Behavior;
 using Diligent.Core;
 using Diligent.Engine.Behavior;
 using Diligent.Engine.GUI;
+using Diligent.Engine.Input;
+using Diligent.Engine.Render;
 using Diligent.GUI;
 using Diligent.Scenes;
 using Action = System.Action;
@@ -18,10 +20,12 @@ using Random = System.Random;
 ///   fighter with the fullest bar acts (on a tie, the player's team first, then by row), its bar
 ///   back to nought when its turn ends.
 /// - The player's fighter: the marker over it, its four skills on the HUD (the first chosen, as
-///   the original chose it), the living enemies ringed; a click on a skill chooses it, a click on
-///   a ringed enemy uses it. A skill for all enemies rings them all and hits them all.
+///   the original chose it), the living enemies ringed; a click on a skill chooses it, a click (or
+///   a touch) on a ringed enemy uses it: the ray under the pointer (ScenePicking) meets the
+///   enemy's model or ring, and the enemy under it has its plate lit. A skill for all enemies
+///   rings them all and hits them all.
 /// - The enemy's: after a second (of scene time) a random one of its skills on a random living
-///   fighter of the player's.
+///   fighter of the player's, chosen as its turn starts and marked while it waits.
 /// - A hit deals the attacker's attack times the skill's modifier, less the target's defense,
 ///   within BattleGlobals' least and most; the attacker lunges and the hit lands at the far end.
 /// - A team all dead ends the battle: "BattleOver" (1 won, 0 lost) once the last death has
@@ -84,13 +88,15 @@ public sealed class BattleManager : SceneBehavior
     private Screen? m_hud;
     private bool m_won;
 
+    private Fighter? m_hovered;
+    private Fighter? m_aiTarget;
+
     private RunGui? Gui => FindService<RunGui>();
 
-    public override void OnStart() => Fighter.Picked += OnPicked;
+    private RunInput? Input => FindService<RunInput>();
 
     public override void OnStop()
     {
-        Fighter.Picked -= OnPicked;
         if ((m_hud != null) && ReferenceEquals(Gui?.Screens?.Top, m_hud))
         {
             _ = Gui?.Screens?.Pop();
@@ -135,16 +141,21 @@ public sealed class BattleManager : SceneBehavior
                 m_wait -= deltaTime;
                 if ((m_wait <= 0.0f) && (m_actor != null))
                 {
-                    List<Fighter> targets = Living(m_actor.Team == 0 ? 1 : 0).ToList();
-                    if (targets.Count > 0)
+                    Fighter? target = ((m_aiTarget != null) && !m_aiTarget.IsDead)
+                        ? m_aiTarget
+                        : AiTarget(m_actor);
+                    if (target != null)
                     {
                         // Any of its skills (the original always used its first): an animated
                         // model's moves are worth seeing.
-                        Fighter target = targets[m_random.Next(targets.Count)];
                         Use(m_actor, m_random.Next(m_actor.Card.Skills.Length), target);
                     }
                 }
 
+                break;
+
+            case Phase.Choosing:
+                Point(scene);
                 break;
 
             case Phase.Acting:
@@ -223,6 +234,10 @@ public sealed class BattleManager : SceneBehavior
             HideSkills();
             SetText("hint", actor.Name + " is thinking...");
             m_wait = m_aiWait;
+
+            // Its target chosen now and marked while it thinks, so the player sees what is coming.
+            m_aiTarget = AiTarget(actor);
+            m_aiTarget?.SetTargetable(true);
         }
     }
 
@@ -329,6 +344,49 @@ public sealed class BattleManager : SceneBehavior
             : "Click an enemy to use " + skill.Name);
     }
 
+    /// A random living fighter of the other side's, or null.
+    private Fighter? AiTarget(Fighter actor)
+    {
+        List<Fighter> targets = Living(actor.Team == 0 ? 1 : 0).ToList();
+        return (targets.Count > 0) ? targets[m_random.Next(targets.Count)] : null;
+    }
+
+    // ---- the pointer ----
+
+    /// On the player's turn: the enemy under the pointer lit, and used on when Pick is pressed.
+    private void Point(Scene scene)
+    {
+        RunInput? input = Input;
+        Fighter? over = null;
+        if ((input != null) && input.HasPointer() && (m_actor != null))
+        {
+            SurfaceHit hit = ScenePicking.Pick(scene, input.Pointer());
+            if (hit.Hit)
+            {
+                over = m_fighters.FirstOrDefault(f => !f.IsDead && (f.Team != m_actor.Team)
+                    && f.Owns(hit.Entity));
+            }
+        }
+
+        Hover(over);
+        if ((over != null) && (input != null) && input.WasPressed("Pick"))
+        {
+            OnPicked(over);
+        }
+    }
+
+    private void Hover(Fighter? over)
+    {
+        if (ReferenceEquals(over, m_hovered))
+        {
+            return;
+        }
+
+        m_hovered?.SetHovered(false);
+        m_hovered = over;
+        m_hovered?.SetHovered(true);
+    }
+
     private void OnPicked(Fighter picked)
     {
         Fighter? actor = m_actor;
@@ -412,6 +470,11 @@ public sealed class BattleManager : SceneBehavior
 
     private void SetPhase(Phase phase)
     {
+        if (phase != Phase.Choosing)
+        {
+            Hover(null);
+        }
+
         m_phase = phase;
         m_phaseNumber = (int)phase;
     }

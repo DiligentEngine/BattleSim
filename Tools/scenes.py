@@ -20,13 +20,13 @@ Fighter plays them), the Slime's CastSocket (on fx_cast). The enemy's Slimes are
 (ModelVariant's and the Fighter's `variant`: the look, and the goo's colour). A model not imported
 yet is its placeholder.
 - Battle: each fighter an entity with the Fighter behaviour (its card, team and row slot), its
-  model under Model, its plate (a GUI billboard of FighterPlate) under Plate, its target ring
-  under Ring and its turn marker (a gold ring) under Marker; the scene's behaviour is
-  BattleManager.
+  model under Model, its plate (a GUI billboard of FighterPlate) under Plate, and its ground
+  markers (decals of markers.py's textures): its target mark under Ring and its turn mark (gold)
+  under Marker; the scene's behaviour is BattleManager.
 - Title: the stage and the models alone (no Fighter, no plates), and the bat (the original's
   fifth card, which it never fielded) over the arena; the title screen covers it.
 
-Run after art.py, models.py, look.py, behaviors.py and importui.py. A re-run writes over the same
+Run after art.py, models.py, look.py, behaviors.py, importui.py, effects.py and markers.py. A re-run writes over the same
 scenes, keeping their ids.
 """
 import math, os, re, sys
@@ -63,6 +63,9 @@ CAMERA_LOOK = (0.0, 0.9, 0.2)
 FOV = math.radians(46.0)
 DIRECTIONAL, POINT = 0, 1
 RIM_STONES = 36
+# The markers' colours (the Fighter's own, which it changes at run time, start from these).
+TARGET_RED = (1.0, 0.25, 0.18, 0.8)
+TURN_GOLD = (1.0, 0.8, 0.3, 0.95)
 
 
 def qmul(a, b):
@@ -197,9 +200,19 @@ def fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battl
     d.add(p, "gui.Billboard", document=plate, offset={"x": 0.0, "y": 0.0, "z": 0.0},
           orientation=1, scaleMode=1, referenceDistance=10.0, minScale=0.4, maxScale=1.6,
           scalerMode=1, referenceResolution={"x": 1280.0, "y": 720.0})
-    stage.mesh("Ring", "Torus", "TargetRing", (0.0, 0.03, 0.0), (ring, 0.25, ring), parent=root)
-    stage.mesh("Marker", "Torus", "MarkerGold", (0.0, 0.035, 0.0), (ring * 1.12, 0.2, ring * 1.12),
-               parent=root)
+    # The ground markers: decals pressed onto the arena under the fighter. Ring and Marker stand
+    # upright at its feet (the Fighter shows, pulses, spins and colours them); the Decal under each
+    # is pitched to project +Z down, its box shallow enough to leave the bodies above unmarked.
+    mark(d, root, "Ring", effects["TargetMark"], ring * 2.3, TARGET_RED)
+    mark(d, root, "Marker", effects["TurnMark"], ring * 2.5, TURN_GOLD)
+
+
+def mark(d, parent, name, texture, across, color):
+    holder = d.entity(name, (0.0, 0.0, 0.0), parent=parent)
+    decal = d.entity("Decal", (0.0, 0.0, 0.0), pitch(90), parent=holder)
+    r, g, b, a = color
+    d.add(decal, "decal", texture=texture, size={"x": across, "y": across, "z": 0.3},
+          color={"r": r, "g": g, "b": b, "a": a})
 
 
 def main():
@@ -214,6 +227,9 @@ def main():
     plate = by["GuiDocumentAsset"]["FighterPlate"]
     animated = animated_models()
     effects = effect_assets()
+    for a in listed:
+        if a["type"].endswith("TextureAsset") and a["group"] == "Markers":
+            effects[a["name"]] = a["guid"]  # markers.py's decal textures
     print("animated:", ", ".join(sorted(animated)) or "none yet")
 
     for name, battle in (("Title", False), ("Battle", True)):

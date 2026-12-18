@@ -16,10 +16,11 @@ using Math = System.Math;
 /// - Model: the fighter's model (a prefab instance under it), which this moves: an idle bob, the
 ///   lunge of an attack, the shake of a hit, and the sink of a death.
 /// - Plate: a GUI billboard (FighterPlate): the name, the hit point bar and its number, the turn
-///   bar, a damage number over them, and under them the pick area over the body, which a click
-///   chooses this fighter by ("Picked").
-/// - Ring: a ring on the ground, shown while the fighter can be targeted.
-/// - Marker: a gold ring on the ground, shown while it is this fighter's turn (its plate lit too).
+///   bar, and a damage number over them; lit while the pointer is over a fighter that can be
+///   targeted (the battle picks by the ray under the pointer, BattleManager).
+/// - Ring: a target mark (a decal on the ground, red, its chevrons turning), shown while the
+///   fighter can be targeted: brighter, bigger and quicker under the pointer.
+/// - Marker: a gold turn mark (a decal), shown while it is this fighter's turn (its plate lit too).
 ///
 /// A card whose model is animated (Moves.cs gives its moveset) plays clips instead: an attack walks
 /// up (or stands and shoots) and lands at its clip's event, a hit plays TakeHit, a death Die (the
@@ -57,9 +58,6 @@ public sealed partial class Fighter : EntityBehavior
     /// The fighters that have started, every scene's: the battle takes its scene's.
     private static readonly List<Fighter> s_all = [];
 
-    /// A fighter's pick area was clicked.
-    public static event Action<Fighter>? Picked;
-
     private EntityHandle m_model;
     private EntityHandle m_plate;
     private EntityHandle m_ring;
@@ -67,6 +65,7 @@ public sealed partial class Fighter : EntityBehavior
     private bool m_wired;
     private Float3 m_ringScale;
     private Float3 m_markerScale;
+    private bool m_hovered;
 
     private float m_time;
     private float m_shownHp = 1.0f;
@@ -216,6 +215,46 @@ public sealed partial class Fighter : EntityBehavior
         SetClass("targetable", on && !IsDead);
     }
 
+    /// The pointer is over this fighter while it can be targeted: its plate lit, its target mark
+    /// brighter (Marks makes it bigger and quicker too).
+    public void SetHovered(bool on)
+    {
+        m_hovered = on && !IsDead;
+        SetClass("hovered", m_hovered);
+        Scene? scene = Scene;
+        DecalComponentManager? decals = scene?.GetSystem<DecalComponentManager>();
+        EntityHandle decal = (m_ring.IsAssigned && (scene != null))
+            ? scene.FindChildByName(m_ring, "Decal")
+            : EntityHandle.Invalid;
+        if ((decals != null) && decal.IsAssigned && decals.Has(decal))
+        {
+            decals.Edit(decal).Color = m_hovered ? HoverRed : TargetRed;
+        }
+    }
+
+    private static readonly Color TargetRed = new Color(1.0f, 0.25f, 0.18f, 0.8f);
+    private static readonly Color HoverRed = new Color(1.0f, 0.86f, 0.62f, 1.0f);
+
+    /// Whether `entity` is this fighter or anything under it (its model's meshes, its rings).
+    public bool Owns(EntityHandle entity)
+    {
+        Scene? scene = Scene;
+        if (scene == null)
+        {
+            return false;
+        }
+
+        for (EntityHandle e = entity; e.IsAssigned && scene.IsValid(e); e = scene.GetParent(e))
+        {
+            if (e == Entity)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private void SetClass(string name, bool on)
     {
         if (PlateRoot() is not UIWidget root)
@@ -243,8 +282,7 @@ public sealed partial class Fighter : EntityBehavior
         if (m_moves != null)
         {
             AnimateClips(scene, deltaTime);
-            Pulse(scene, m_marker, m_markerScale, 2.0f, 0.05f, 4.0f);
-            Pulse(scene, m_ring, m_ringScale, 0.0f, 0.06f, 6.0f);
+            Marks(scene);
             return;
         }
 
@@ -326,11 +364,19 @@ public sealed partial class Fighter : EntityBehavior
             }
         }
 
-        Pulse(scene, m_marker, m_markerScale, 2.0f, 0.05f, 4.0f);
-        Pulse(scene, m_ring, m_ringScale, 0.0f, 0.06f, 6.0f);
+        Marks(scene);
     }
 
     /// A ground ring shown: its size (as the scene made it) breathing, turning at `spin`.
+    /// The ground marks: the turn mark breathing, the target mark's chevrons turning (bigger,
+    /// quicker and brighter under the pointer).
+    private void Marks(Scene scene)
+    {
+        Pulse(scene, m_marker, m_markerScale, 0.0f, 0.04f, 4.0f);
+        Pulse(scene, m_ring, m_hovered ? m_ringScale * 1.3f : m_ringScale,
+            m_hovered ? 1.6f : 0.5f, m_hovered ? 0.08f : 0.04f, m_hovered ? 10.0f : 5.0f);
+    }
+
     private void Pulse(Scene scene, EntityHandle ring, Float3 scale, float spin, float amount,
         float rate)
     {
@@ -408,7 +454,7 @@ public sealed partial class Fighter : EntityBehavior
 
     private Node? Plate(string id) => PlateRoot()?.FindElement(id);
 
-    /// The plate's name, its size class, and its pick area's click, once it is built.
+    /// The plate's name and its size class, once it is built.
     private void Wire()
     {
         if (m_wired)
@@ -429,14 +475,6 @@ public sealed partial class Fighter : EntityBehavior
         {
             name.Text = Card.Name;
         }
-
-        _ = root.FindElement("pick")?.AddEventListener(EventType.MouseClick, _ =>
-        {
-            if (!IsDead)
-            {
-                Picked?.Invoke(this);
-            }
-        });
     }
 
     /// Dead and faded: the fighter, its plate and its marks hidden (the original disabled the

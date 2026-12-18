@@ -16,6 +16,10 @@ none of this is game content. To build the project again, in this order:
    their materials put on the Toon shader (`Sources/Shaders/Toon.hlsl`) and their clips' events
    and loop flags written, which an import does not bring and resets. Run it (without `import`
    to skip the import) after every import. A model not imported yet is fought as its placeholder.
+2c. `markers.py`: the ground markers' textures (Markers: TurnMark, TargetMark), drawn into
+   `marker_textures/`; the scenes press them onto the arena as decals.
+2d. `controls.py`: the input map (Controls, made the project's default): Pick, a left click or a
+   touch, which the battle reads with the pointer to pick a target by the ray under it.
 2. `importui.py`: the screens (`ui/Title.xml`, `Hud.xml`, `Win.xml`, `Lose.xml`), the fighters'
    plate (`ui/FighterPlate.xml`, a billboard's document) and their sheet
    (`ui/BattleSimSheet.css`), each checked with `gui_validate`; the sheet made the project's.

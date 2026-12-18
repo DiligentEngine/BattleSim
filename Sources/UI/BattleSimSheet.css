@@ -70,10 +70,11 @@ button.skill:active { opacity: 0.75; }
 .turn-bar::track { background-color: #2A2A1C; }
 .turn-bar::fill { background-color: #F2C94C; }
 
-/* The pick area over the body, sized to the fighter at the camera's distance. */
-.pick { margin-top: 10px; border: 2px solid transparent; border-radius: 10px; }
-.plate.small .pick { width: 80px; height: 72px; }
-.plate.medium .pick { width: 80px; height: 165px; }
-.plate.large .pick { width: 120px; height: 180px; }
-.plate.targetable .pick:hover { border: 2px solid rgba(255, 216, 102, 0.8);
-                                background-color: rgba(255, 216, 102, 0.12); }
+/* The space over the body that holds the card above the fighter, sized to it at the camera's
+   distance; it takes no pointer (the battle picks by the ray under the pointer). */
+.body-space { margin-top: 10px; pointer-events: none; }
+.plate.small .body-space { width: 80px; height: 72px; }
+.plate.medium .body-space { width: 80px; height: 165px; }
+.plate.large .body-space { width: 120px; height: 180px; }
+/* The enemy under the pointer on the player's turn. */
+.plate.targetable.hovered .plate-card { border: 3px solid #FFF1B8; background-color: rgba(70, 52, 12, 0.85); }

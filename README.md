@@ -21,10 +21,13 @@ others keep their placeholders and the original's lunge.
 
 - Turns: at each turn's end every living fighter's turn bar grows by twice its speed, and the one
   with the fullest bar acts, its bar then back to nought (on a tie, the player's team first).
-- The player's fighter: a gold ring under it and its plate lit; its four skills along the foot of
-  the screen, the first chosen (as the original chose it), the chosen one's description above
-  them; the living enemies are ringed in red. Click a skill to choose it, then click an enemy.
-- The enemy's: after a second it uses its first skill on a random living fighter of the player's.
+- The player's fighter: a gold mark on the ground under it and its plate lit; its four skills
+  along the foot of the screen, the first chosen (as the original chose it), the chosen one's
+  description above them; the living enemies are marked in red. Click a skill to choose it, then
+  click (or touch) an enemy's body: the enemy under the pointer has its mark grow and brighten and
+  its plate lit.
+- The enemy's: after a second it uses a random one of its skills on a random living fighter of
+  the player's, which is marked in red while it thinks.
 - A hit: the attacker lunges at its target and back; at the far end each target flashes red and
   shakes, its damage rises over it and its hit point bar runs down. The damage is the attacker's
   attack times the skill's modifier, less the target's defense, kept within 5 and 200.
@@ -32,8 +35,8 @@ others keep their placeholders and the original's lunge.
 - One team all down: Victory! or Defeat, with Play again (a new battle) and Quit.
 
 Each fighter's plate (a GUI billboard over it) shows its name, its hit points (bar and number) and
-its turn bar (its share of the fullest bar, as the original showed it); the area under the plate,
-over the fighter's body, is what a click picks it by.
+its turn bar (its share of the fullest bar, as the original showed it). A click picks a fighter by
+the ray under the pointer (the engine's ScenePicking): what is drawn there, its model's meshes.
 
 The numbers are the original's (Cards/*.cs): Julius 150 hp, 50 attack, 50 defense, 50 speed, four
 Crush (x2), now Pip's with Slash (x2), Bite (x2.2) and Dragon Beam (x3); Thor 140/55/55/55, Ragnarok (x3, all enemies) and three Crush; Slime 100/35/35/35,
@@ -64,7 +67,8 @@ stronger (Ragnarok alone fells both slimes), as it was in the original once its 
   icon ids are kept in the code).
 - A title screen, and a Victory or Defeat screen with Play again and Quit (the original's battle
   just stopped). A hit point number on each plate, a damage number, and the lunge, flash, shake and
-  death fade are new; so are the rings and the lit plate that mark the target and the actor.
+  death fade are new; so are the ground marks (decals) and the lit plate that mark the target and
+  the actor, and marking the enemy's target before it strikes.
 - An all-enemies skill can be used by clicking any living enemy.
 
 ## Project layout
