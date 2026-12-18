@@ -36,7 +36,7 @@ none of this is game content. To build the project again, in this order:
 3. `scenes.py`: everything 3D, in one go, from the running editor's `component_schema`
    (`bsgen.py`):
    - `art.py`: the primitive meshes (Meshes) and the material palette (Materials);
-   - `models.py`: the placeholder models, a prefab each (Models: Julius, Thor, SlimeBlue,
+   - `models.py`: the placeholder models, a prefab each (Models: Julius, SlimeBlue,
      SlimeGreen, Golem, Bat), built from the primitives; an animated model replaces its
      placeholder in the scenes once `units.py` has imported it (Pip for Julius, the Slime for
      both slimes, the enemy's in its green variant), with ClipRelay and ModelVariant on its root and its sockets;

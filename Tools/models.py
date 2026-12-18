@@ -6,12 +6,11 @@ for them in 3D.
 
 Each prefab's root stands at the fighter's feet, facing +Z, its parts children of it:
 - Julius: a knight in steel over a blue tabard, a crimson cape, a sword and a round shield.
-- Thor: a red tunic, bare arms, a ginger beard, a winged helmet, a cape and his hammer.
 - SlimeBlue, SlimeGreen: a glossy blob with eyes (the player's blue, the enemy's green).
 - Golem: stacked stone blocks with moss and ember eyes.
 - Bat: a purple body on two wings, ears and red eyes (the original's fifth card; the title shows it).
 
-Heights: Julius 1.9 m, Thor 2.0 m, a slime 0.8 m, the golem 2.3 m, the bat 1.6 m (flying).
+Heights: Julius 1.9 m, a slime 0.8 m, the golem 2.3 m, the bat 1.6 m (flying).
 Run after art.py. A re-run writes over the same prefabs, keeping their ids.
 """
 import math, os, sys
@@ -81,30 +80,6 @@ def julius(m):
     m.part("ShieldBoss", "Sphere", "Gold", (0.42, 1.05, 0.18), (0.12, 0.12, 0.08))
 
 
-def thor(m):
-    m.pair("Leg", "Cylinder", "Leather", (0.15, 0.4, 0.0), (0.25, 0.8, 0.25))
-    m.pair("Boot", "Cube", "DarkSteel", (0.15, 0.07, 0.05), (0.26, 0.14, 0.34))
-    m.part("Tunic", "Cube", "ThorRed", (0.0, 1.12, 0.0), (0.62, 0.66, 0.36))
-    m.pair("Disc", "Cylinder", "Steel", (0.15, 1.27, 0.18), (0.17, 0.04, 0.17), rx(90))
-    m.part("Belt", "Cube", "Leather", (0.0, 0.84, 0.0), (0.64, 0.09, 0.38))
-    m.part("Buckle", "Cube", "Gold", (0.0, 0.84, 0.19), (0.12, 0.09, 0.02))
-    m.pair("Shoulder", "Sphere", "ThorRed", (0.36, 1.38, 0.0), (0.26, 0.24, 0.28))
-    m.pair("Arm", "Cylinder", "Skin", (0.4, 1.1, 0.0), (0.19, 0.56, 0.19))
-    m.pair("Bracer", "Cylinder", "Gold", (0.4, 0.92, 0.0), (0.21, 0.12, 0.21))
-    m.part("Head", "Sphere", "Skin", (0.0, 1.64, 0.0), (0.33, 0.35, 0.33))
-    m.part("Beard", "Cone", "Ginger", (0.0, 1.47, 0.1), (0.3, 0.34, 0.24), rx(180))
-    m.pair("Eye", "Sphere", "EyeBlack", (0.07, 1.67, 0.155), (0.05, 0.05, 0.03))
-    m.part("Helmet", "Sphere", "Steel", (0.0, 1.76, 0.0), (0.37, 0.22, 0.37))
-    m.part("HelmetBand", "Torus", "Gold", (0.0, 1.73, 0.0), (0.18, 0.12, 0.18))
-    m.part("WingL", "Cone", "White", (0.21, 1.86, -0.02), (0.08, 0.34, 0.14), rz(-55))
-    m.part("WingR", "Cone", "White", (-0.21, 1.86, -0.02), (0.08, 0.34, 0.14), rz(55))
-    m.part("Cape", "Cube", "Crimson", (0.0, 1.02, -0.21), (0.58, 0.96, 0.04), rx(6))
-    # Mjolnir in the right hand (-x), its head up.
-    m.part("Handle", "Cylinder", "Wood", (-0.42, 0.98, 0.2), (0.06, 0.62, 0.06))
-    m.part("HammerHead", "Cube", "DarkSteel", (-0.42, 1.34, 0.2), (0.22, 0.22, 0.4))
-    m.part("HammerBand", "Cube", "Gold", (-0.42, 1.34, 0.2), (0.235, 0.06, 0.41))
-
-
 def slime(m, colour):
     m.part("Body", "Sphere", colour, (0.0, 0.33, 0.0), (0.88, 0.66, 0.88))
     m.part("Drop", "Cone", colour, (0.0, 0.7, -0.02), (0.3, 0.3, 0.3))
@@ -142,7 +117,6 @@ def bat(m):
 
 MODELS = {
     "Julius": julius,
-    "Thor": thor,
     "SlimeBlue": lambda m: slime(m, "SlimeBlue"),
     "SlimeGreen": lambda m: slime(m, "SlimeGreen"),
     "Golem": golem,

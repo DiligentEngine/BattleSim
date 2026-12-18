@@ -133,14 +133,6 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
             SkillTarget.SingleEnemy, 2.8f, 8, cooldown: 3),
     ]);
 
-    /// Thor (a placeholder model; a bruiser): Crush, and Ragnarok on every enemy, which is rare.
-    public static readonly Card Thor = new Card("Thor", 180, 50, 38, 42,
-    [
-        new Skill("Crush", "Deals a heavy blow to the target.", SkillTarget.SingleEnemy, 1.8f, 13),
-        new Skill("Ragnarok", "Attacks all enemies with brimstone and fire.",
-            SkillTarget.AllEnemies, 1.4f, 6, cooldown: 4),
-    ]);
-
     /// The Slime: the original's Lick became Bounce (its modifier kept), and its three Crushes one
     /// Goo Spit.
     public static readonly Card Slime = new Card("Slime", 195, 48, 36, 46,
@@ -176,32 +168,31 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
     /// Spin Attack whirls into every enemy.
     public static readonly Card Bramble = new Card("Bramble", 230, 46, 44, 38,
     [
-        new Skill("Shell Bash", "Rams the enemy with its shell.", SkillTarget.SingleEnemy, 1.7f, 22),
+        new Skill("Shell Bash", "Rams the enemy with its shell.", SkillTarget.SingleEnemy, 1.8f, 22),
         new Skill("Guard", "Braces its shell: every ally's defense up for two turns.", SkillTarget.Self,
             [SkillAction.Apply(Effects.Shielded, ActionTarget.AllAllies)], 23, Cooldown: 4),
-        new Skill("Spin Attack", "Spins in its shell into every enemy.", SkillTarget.AllEnemies, 1.2f, 24, cooldown: 3),
+        new Skill("Spin Attack", "Spins in its shell into every enemy.", SkillTarget.AllEnemies, 1.3f, 24, cooldown: 3),
     ]);
 
     /// Fennel, the leaf-tailed fox kit (the healer): Leaf Swipe its basic attack, Heal mends every
     /// ally, Pollen Puff slows every enemy.
-    public static readonly Card Fennel = new Card("Fennel", 170, 44, 32, 52,
+    public static readonly Card Fennel = new Card("Fennel", 170, 46, 32, 52,
     [
-        new Skill("Leaf Swipe", "Whips the enemy with its leaf tail.", SkillTarget.SingleEnemy, 1.6f, 25),
+        new Skill("Leaf Swipe", "Whips the enemy with its leaf tail.", SkillTarget.SingleEnemy, 1.7f, 25),
         new Skill("Heal", "Sweeps its leaf over its friends: heals every ally.", SkillTarget.Self,
-            [new SkillAction(ActionKind.Heal, ActionTarget.AllAllies, 0.8f)], 26, Cooldown: 3),
+            [new SkillAction(ActionKind.Heal, ActionTarget.AllAllies, 0.7f)], 26, Cooldown: 3),
         new Skill("Pollen Puff", "Shakes a cloud of pollen over every enemy: their speed down for two turns.",
             SkillTarget.AllEnemies, [SkillAction.Hit(0.7f), SkillAction.Apply(Effects.Slowed, ActionTarget.AllEnemies)], 27,
             Cooldown: 4),
     ]);
 
     /// The cards the roster has, for the simulator.
-    public static readonly Card[] Roster = [Pip, Thor, Slime, Golem, Bat, Bramble, Fennel];
+    public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
     {
         "Pip" or "Julius" => Pip,
-        "Thor" => Thor,
         "Golem" => Golem,
         "Bat" => Bat,
         "Bramble" => Bramble,

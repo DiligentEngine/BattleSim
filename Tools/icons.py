@@ -36,11 +36,6 @@ ICONS = {
     "GooSpit": badge("#9BE07A", "#66B04E") + p("M28 72 Q28 52 52 52 Q76 52 96 64 Q76 76 52 82 Q28 86 28 72 Z", "#B8F08E")
             + "".join('<circle cx="%d" cy="%d" r="%d" fill="#B8F08E" stroke="%s" stroke-width="4"/>' % (x, y, r, INK) for x, y, r in ((102, 46, 7), (106, 84, 5), (88, 96, 6)))
             + '<circle cx="44" cy="64" r="5" fill="#FFFFFF"/>',
-    # Thor
-    "Ragnarok": badge("#C0392B", "#8E2418") + p("M30 100 Q40 74 52 88 Q54 64 70 70 Q76 52 86 70 Q98 66 98 100 Z", "#FF9A3C")
-            + p("M72 16 L46 62 L64 62 L52 104 L88 50 L68 50 L84 16 Z", "#FFE070"),
-    "Crush": badge("#7A8CA8", "#57688A") + p("M58 54 L70 54 L74 110 L54 110 Z", "#B5835A") + p("M28 28 L100 28 L100 60 L28 60 Z", "#C9D2E6")
-            + '<rect x="28" y="50" width="72" height="10" fill="#8C97B0"/>' + p("M28 28 L100 28 L100 60 L28 60 Z", "none"),
     # Golem
     "GroundSlam": badge("#9B8FBF", "#6E6888") + fist(64, 50, 1.1) + inked("M40 96 L30 108 M88 96 L100 106 M58 98 L52 112 M72 98 L80 112", "#7CF7E4", 4)
             + '<ellipse cx="64" cy="94" rx="48" ry="10" fill="none" stroke="#7CF7E4" stroke-width="5"/>',

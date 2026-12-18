@@ -7,8 +7,6 @@ public static class Icons
     public const string IconDragonBeam = "{478dfa1d-99ae-40e7-9540-dc20fe811ba6}";
     public const string IconBounce = "{7741240b-34f2-4dd8-ab29-013fb764a847}";
     public const string IconGooSpit = "{3720c068-90fe-467b-943b-d71935de96ac}";
-    public const string IconRagnarok = "{d8e8d93b-4783-437b-8b24-456a2bfc7d51}";
-    public const string IconCrush = "{5e597f47-009a-4422-b968-6a1fd133d053}";
     public const string IconGroundSlam = "{629a706f-1857-4e1e-8ca0-f066cb382fd2}";
     public const string IconRockThrow = "{b15d2da2-5317-4a09-a479-076992f8a73e}";
     public const string IconHarden = "{e1c15fda-3869-4420-a185-f6560ee74b39}";
@@ -33,8 +31,6 @@ public static class Icons
         "Dragon Beam" => IconDragonBeam,
         "Bounce" => IconBounce,
         "Goo Spit" => IconGooSpit,
-        "Ragnarok" => IconRagnarok,
-        "Crush" => IconCrush,
         "Ground Slam" => IconGroundSlam,
         "Rock Throw" => IconRockThrow,
         "Harden" => IconHarden,

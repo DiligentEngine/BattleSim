@@ -4,11 +4,11 @@ using System.Linq;
 /// Lineups and helpers the suites share.
 internal static class TestBattles
 {
-    /// The battle scene's lineup: Pip, Thor and a Slime against the Golem and two Slimes.
+    /// The battle scene's lineup: Pip, Fennel and Bramble against the Golem, the Bat and a Slime.
     public static readonly (int, int, Card)[] Scene =
     [
-        (0, 0, Card.Pip), (0, 1, Card.Thor), (0, 2, Card.Slime),
-        (1, 0, Card.Golem), (1, 1, Card.Slime), (1, 2, Card.Slime),
+        (0, 0, Card.Pip), (0, 1, Card.Fennel), (0, 2, Card.Bramble),
+        (1, 0, Card.Golem), (1, 1, Card.Bat), (1, 2, Card.Slime),
     ];
 
     /// A card of the given stats and skills (Hp clamped as the battle clamps it).

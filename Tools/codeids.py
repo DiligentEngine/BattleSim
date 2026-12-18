@@ -32,7 +32,7 @@ IDS = {
     # effects' prefabs (effects.py).
     # The skill and status icons (icons.py), as the GUI's Image and Button take a texture: "{id}".
     "Icons.cs": {"Icon" + n: ("TextureAsset", "Icon" + n) for n in (
-        "Slash", "Bite", "DragonBeam", "Bounce", "GooSpit", "Ragnarok", "Crush", "GroundSlam", "RockThrow",
+        "Slash", "Bite", "DragonBeam", "Bounce", "GooSpit", "GroundSlam", "RockThrow",
         "Harden", "Swoop", "Screech", "Drain", "ShellBash", "Guard", "SpinAttack", "LeafSwipe", "Heal", "PollenPuff", "StatusSpeedDown", "StatusDefenseUp", "StatusAttackDown")},
     "Moves.cs": dict(
         [("Pip" + const, ("AnimationClipAsset", clip, "Models/Pip/Pip")) for const, clip in (

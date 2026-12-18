@@ -8,9 +8,9 @@ Its gameplay is two behaviour classes and a run behaviour, C# in `Code/BattleSim
 
 ## The game
 
-A title screen over the arena (Fight! or Quit), then the battle: the player's team (Pip, Thor
-and Slime) on the left of a stone arena faces the enemy's (Golem and two Slimes) on the right.
-Each fighter has the original card's hit points, attack, defense, speed and skills.
+A title screen over the arena (Fight! or Quit), then the battle: the player's team (Pip, Fennel
+and Bramble) on the left of an arena faces the enemy's (the Golem, the Bat and a Slime) on the right.
+The cards began as the original's (Thor, its fifth, is dropped) and are balanced with the simulator.
 
 The roster is being rebuilt on animated models made in Blender, one at a time: Pip, a little
 dragon, takes Julius's place (his numbers; Slash, Bite and Dragon Beam), and the Slime (Bounce and
@@ -62,8 +62,8 @@ stronger (Ragnarok alone fells both slimes), as it was in the original once its 
 
 ## Other changes from the original
 
-- 3D: the fighters are models built from primitives (a knight, Thor with his hammer and winged
-  helmet, blue and green slimes, a stone golem, a bat), standing in two facing rows of three on an
+- 3D: the fighters are toon-shaded animated models made in Blender (Pip, the Slime, the Rune Golem,
+  the Bat, Bramble, Fennel; Tools/blender), standing in two facing rows of three on an
   arena; the original's fourth stand point on each side, always empty, is left out.
 - The original drew the player's slime and the enemy's from different frames; here the player's
   is blue and the enemy's green.

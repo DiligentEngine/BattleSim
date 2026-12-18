@@ -31,7 +31,7 @@ using Math = System.Math;
 /// The battle (BattleManager) reads and drives it; nothing here decides anything.
 public sealed partial class Fighter : EntityBehavior
 {
-    /// The card it fights with: Pip, Thor, Slime, Golem or Bat.
+    /// The card it fights with: Pip, Slime, Golem, Bat, Bramble or Fennel.
     [BehaviorProperty]
     private string m_card = "Slime";
 

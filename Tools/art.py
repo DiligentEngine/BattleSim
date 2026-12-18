@@ -26,9 +26,6 @@ MATERIALS = {
     "RoyalBlue": ((0.16, 0.30, 0.78), 0.6, 0.0, None),
     "Crimson": ((0.74, 0.10, 0.12), 0.6, 0.0, None),
     "Leather": ((0.42, 0.27, 0.15), 0.8, 0.0, None),
-    # Thor: a red tunic, bare arms, a ginger beard, a winged helmet and his hammer.
-    "ThorRed": ((0.60, 0.14, 0.10), 0.65, 0.0, None),
-    "Ginger": ((0.88, 0.45, 0.14), 0.8, 0.0, None),
     "Wood": ((0.50, 0.33, 0.18), 0.8, 0.0, None),
     "White": ((0.95, 0.95, 0.95), 0.4, 0.0, None),
     # The slimes: glossy blobs, the player's blue and the enemy's green (the original drew the two
