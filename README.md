@@ -84,6 +84,10 @@ stronger (Ragnarok alone fells both slimes), as it was in the original once its 
     actions, status effects, `Battle` (turns, commands checked and applied, events out), its seeded
     generator (`BattleRng`) and the AI (`BattleAi`). From a seed and its commands a battle replays
     exactly. A server (a plain console project) or tests reference this alone.
+  - `BattleSim.Core.Tests/`: its tests (xunit v3, no engine): turns, commands, damage, effects,
+    skill actions, the generator, the AI, and 500 whole battles replayed from their seeds. Run
+    `dotnet test` there. One battle's outcome is pinned: a change to the rules, cards or generator
+    moves it, and the test is updated on purpose.
   - `BattleSim.Engine/`: the Engine part, which references the core and shows it: the behaviours
     (`Fighter`, `BattleManager` and its turn controllers, `BattleSimGame`), moves, clips and icons.
 - `Sources/`, `Content/`: the imported sources and the asset envelopes: the primitive meshes, the

@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/BattleSim/">
     <Project Path="Code/BattleSim/BattleSim.Core/BattleSim.Core.csproj" />
+    <Project Path="Code/BattleSim/BattleSim.Core.Tests/BattleSim.Core.Tests.csproj" />
     <Project Path="Code/BattleSim/BattleSim.Engine/BattleSim.Engine.csproj" />
   </Folder>
 </Solution>

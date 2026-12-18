@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The battle's rules (BattleSim.Core) tested alone, with no engine: turns, commands, damage,
+       effects, the generator, the AI, and whole battles replayed from their seeds. xunit v3, as the
+       engine's suites: the runner is linked into the test assembly, so it is an executable.
+       `dotnet test` (or `dotnet run`) here. -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="1.1.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../BattleSim.Core/BattleSim.Core.csproj" />
+  </ItemGroup>
+
+</Project>
