@@ -18,6 +18,10 @@ none of this is game content. To build the project again, in this order:
    their materials put on the Toon shader (`Sources/Shaders/Toon.hlsl`) and their clips' events
    and loop flags written, which an import does not bring and resets. Run it (without `import`
    to skip the import) after every import. A model not imported yet is fought as its placeholder.
+2e. `arenas.py`: the arenas (RuneRuins, StumpGlade, SkyIsland), modelled in Blender
+   (`Tools/blender`: `rune_ruins.py`, `stump_glade.py` and `sky_island.py`, run as
+   `blender -b -P <script>`, build each in a background Blender, its parts joined by material, and export the glTF), imported into
+   Models/Arenas/<Name> (from BATTLESIM_ARENA_ART, by default C:/DEV/Blender/Arena). Without them the scenes fall back to the primitive stage.
 2d. `controls.py`: the input map (Controls, made the project's default): Pick, a left click or a
    touch, which the battle reads with the pointer to pick a target by the ray under it.
 2. `importui.py`: the screens (`ui/Title.xml`, `Hud.xml`, `Win.xml`, `Lose.xml`), the fighters'
@@ -31,7 +35,8 @@ none of this is game content. To build the project again, in this order:
      placeholder in the scenes once `units.py` has imported it (Pip for Julius, the Slime for
      both slimes, the enemy's in its green variant), with ClipRelay and ModelVariant on its root and its sockets;
    - `look.py`: the environment profile (Profiles/BattleSim Environment) and the post settings;
-   - the two scenes, Title and Battle (Scenes), the stage and the six fighters.
+   - the two scenes, Title and Battle (Scenes), the stage and the six fighters: the Battle scene
+     holds every arena under Arenas (BattleManager turns one on per battle), the Title Rune Ruins.
    Each of the first three also runs alone.
 4. `fonts.py`: the UI font (Roboto, from the engine's fonts), then `settings.py`: the start
    scene, the run behaviour, the UI font and the render size.

@@ -31,7 +31,8 @@ using Random = System.Random;
 /// - A team all dead ends the battle: "BattleOver" (1 won, 0 lost) once the last death has
 ///   played, which the run (BattleSimGame) answers with its result screen.
 ///
-/// It pushes the HUD (Hud) as the battle starts and fills it.
+/// It pushes the HUD (Hud) as the battle starts and fills it, and turns on the battle's arena (one
+/// of those under the scene's Arenas: the one `arena` names, or a random one).
 public sealed class BattleManager : SceneBehavior
 {
     /// UI/Hud: the turn line, the hint, and the skill buttons.
@@ -56,6 +57,15 @@ public sealed class BattleManager : SceneBehavior
     /// Turns taken so far.
     [BehaviorProperty]
     private int m_turns;
+
+    /// The arena to fight in, by name (an entity under the scene's Arenas: RuneRuins, StumpGlade,
+    /// SkyIsland); empty for a random one each battle.
+    [BehaviorProperty]
+    private string m_arena = "";
+
+    /// The arena this battle is fought in, for a playtest.
+    [BehaviorProperty]
+    private string m_arenaShown = "";
 
     /// Who acts now (its side, card and row place, "Ally Pip1"), for a playtest.
     [BehaviorProperty]
@@ -123,6 +133,7 @@ public sealed class BattleManager : SceneBehavior
                         return;
                     }
 
+                    PickArena(scene);
                     ShowHud();
                     m_wait = m_intro;
                 }
@@ -342,6 +353,40 @@ public sealed class BattleManager : SceneBehavior
         SetText("hint", (skill.Target == SkillTarget.AllEnemies)
             ? "Click an enemy: " + skill.Name + " hits them all"
             : "Click an enemy to use " + skill.Name);
+    }
+
+    /// The arena turned on (the one named, or a random one) and the others off.
+    private void PickArena(Scene scene)
+    {
+        EntityHandle holder = scene.FindEntityByName("Arenas");
+        if (!holder.IsAssigned)
+        {
+            return; // the primitive stage
+        }
+
+        List<EntityHandle> arenas = [];
+        for (EntityHandle e = scene.GetFirstChild(holder); e.IsAssigned; e = scene.GetNextSibling(e))
+        {
+            arenas.Add(e);
+        }
+
+        if (arenas.Count == 0)
+        {
+            return;
+        }
+
+        EntityHandle chosen = arenas.FirstOrDefault(e => scene.GetEntityName(e) == m_arena, EntityHandle.Invalid);
+        if (!chosen.IsAssigned)
+        {
+            chosen = arenas[m_random.Next(arenas.Count)];
+        }
+
+        foreach (EntityHandle e in arenas)
+        {
+            scene.SetActive(e, e == chosen);
+        }
+
+        m_arenaShown = scene.GetEntityName(chosen);
     }
 
     /// A random living fighter of the other side's, or null.

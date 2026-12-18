@@ -19,6 +19,10 @@ fires its beam from where it stands or spits a blob that arcs over, plays its hi
 celebration clips, and its effects come from its clips' events (Moves.cs, FighterClips.cs); the
 others keep their placeholders and the original's lunge.
 
+- The arena: one of three, picked at random as each battle starts (BattleManager's `arena` names
+  one instead): Rune Ruins, a ring of flagstones among broken, mossy pillars with a rune circle at
+  its heart; Stump Glade, the top of a giant tree stump in a forest glade; Sky Island, a floating
+  island over the clouds. Modelled in Blender (Tools/arenas.py).
 - Turns: at each turn's end every living fighter's turn bar grows by twice its speed, and the one
   with the fullest bar acts, its bar then back to nought (on a tie, the player's team first).
 - The player's fighter: a gold mark on the ground under it and its plate lit; its four skills

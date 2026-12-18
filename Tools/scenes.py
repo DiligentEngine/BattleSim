@@ -63,6 +63,17 @@ CAMERA_LOOK = (0.0, 0.9, 0.2)
 FOV = math.radians(46.0)
 DIRECTIONAL, POINT = 0, 1
 RIM_STONES = 36
+# The arenas arenas.py imports (Blender models; see its docstring), in the order they are listed,
+# and the lights each brings: its fires and lanterns, as (position, colour, intensity, range).
+FIRE = {"r": 1.0, "g": 0.6, "b": 0.25, "a": 1.0}
+LANTERN = {"r": 1.0, "g": 0.8, "b": 0.45, "a": 1.0}
+CRYSTAL = {"r": 0.55, "g": 0.85, "b": 1.0, "a": 1.0}
+ARENA_LIGHTS = {
+    "RuneRuins": [((-7.2, 2.4, -2.6), FIRE, 6.0, 7.0), ((7.2, 2.4, -2.6), FIRE, 6.0, 7.0)],
+    "StumpGlade": [((-4.4, 2.4, -3.9), LANTERN, 5.0, 7.0), ((4.4, 2.4, -3.9), LANTERN, 5.0, 7.0)],
+    "SkyIsland": [((-5.6, 1.5, -4.6), CRYSTAL, 4.0, 6.0), ((5.8, 1.5, -4.4), CRYSTAL, 4.0, 6.0)],
+}
+TITLE_ARENA = "RuneRuins"
 # The markers' colours (the Fighter's own, which it changes at run time, start from these).
 TARGET_RED = (1.0, 0.25, 0.18, 0.8)
 TURN_GOLD = (1.0, 0.8, 0.3, 0.95)
@@ -86,7 +97,10 @@ class Stage:
         self.d.add(e, "mesh", mesh=self.meshes[mesh], materials=["<string>%s</string>" % self.mats[mat]])
         return e
 
-    def build(self):
+    def build(self, arenas=None, shown=None):
+        """The camera and the sun, then the arenas (each an instance under Arenas, `shown` the one
+        left on; the battle picks its own at its start), or the primitive stage when none is
+        imported."""
         d = self.d
         # The camera, pitched down at the middle of the arena.
         dy = CAMERA_POS[1] - CAMERA_LOOK[1]
@@ -98,7 +112,19 @@ class Stage:
         d.add(sun, "light", type=DIRECTIONAL, color={"r": 1.0, "g": 0.93, "b": 0.82, "a": 1.0},
               intensity=4.0, castsShadows=True)
 
-        # The ground and the arena.
+        if arenas:
+            holder = d.entity("Arenas")
+            for name, prefab in arenas.items():
+                e = d.entity(name, parent=holder)
+                d.instance(prefab, parent=e)
+                for (x, y, z), colour, intensity, reach in ARENA_LIGHTS.get(name, ()):
+                    light = d.entity("Light", (x, y, z), parent=e)
+                    d.add(light, "light", type=POINT, color=colour, intensity=intensity, range=reach)
+                if name != shown:
+                    d.set_active(e, False)
+            return
+
+        # The primitive stage (no arena imported yet). The ground and the arena.
         self.mesh("Meadow", "Plane", "Grass", (0.0, -0.06, 0.0), (90.0, 1.0, 90.0))
         self.mesh("Arena", "Cylinder", "Flagstone", (0.0, -0.1, 0.0), (13.0, 0.2, 9.0))
         # The rim: a ring of low kerb stones around the oval, each turned along it.
@@ -155,6 +181,16 @@ def animated_models():
                                      r'<u8 name="active">\d</u8>\s*<string name="parent">%s</string>' % NIL, xml)
                     out[name] = (a["guid"], root.group(1))
     return out
+
+
+def arena_assets():
+    """The imported arenas: name -> its prefab (arenas.py's), in ARENA_LIGHTS' order."""
+    found = {}
+    for a in assets():
+        group = a.get("group", "")
+        if a["type"].endswith("PrefabDocument") and group.startswith("Models/Arenas/"):
+            found[group.split("/")[2]] = a["guid"]
+    return {name: found[name] for name in ARENA_LIGHTS if name in found}
 
 
 def effect_assets():
@@ -227,6 +263,8 @@ def main():
     plate = by["GuiDocumentAsset"]["FighterPlate"]
     animated = animated_models()
     effects = effect_assets()
+    arenas = arena_assets()
+    print("arenas:", ", ".join(arenas) or "none yet (the primitive stage)")
     for a in listed:
         if a["type"].endswith("TextureAsset") and a["group"] == "Markers":
             effects[a["name"]] = a["guid"]  # markers.py's decal textures
@@ -239,7 +277,7 @@ def main():
         d = Doc(name)
         look.look(d, environment)
         stage = Stage(d, meshes, mats)
-        stage.build()
+        stage.build(arenas if battle else {k: v for k, v in arenas.items() if k == TITLE_ARENA}, TITLE_ARENA)
         for team, row in ((0, PLAYER), (1, ENEMY)):
             for entry in row:
                 fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle)

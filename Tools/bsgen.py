@@ -174,6 +174,15 @@ class Doc:
                                  vec("scale", scale)))
         return eid
 
+    def set_active(self, eid, active):
+        """An entity of the document's own turned on or off (it and all under it)."""
+        for i, e in enumerate(self.entities):
+            if e.startswith('<string name="id">%s</string>' % eid):
+                self.entities[i] = e.replace('<u8 name="active">%d</u8>' % (0 if active else 1),
+                                             '<u8 name="active">%d</u8>' % (1 if active else 0), 1)
+                return
+        raise KeyError(eid)
+
     def add(self, owner, wire, **values):
         self.components.append(record(owner, wire, **values))
 
