@@ -30,6 +30,11 @@ public static class Icons
     public const string IconRoleHealer = "{016c16d0-53bf-485a-8844-e7d960468622}";
     public const string IconRoleSupport = "{6d7396bf-a0da-4c5d-ad43-35f88aaa93aa}";
     public const string IconAuto = "{9d92c979-472a-44cd-8775-4efcc1f210c9}";
+    public const string IconFlick = "{958bd779-7199-48d4-b1ed-ff506a998e6d}";
+    public const string IconFireSpit = "{56ca7ba2-004c-4334-bd43-cef573ed72ab}";
+    public const string IconFlare = "{8dc02d06-0a4f-483a-b76e-d53050e2ad56}";
+    public const string IconStatusBurn = "{ea41a952-caa6-463d-a078-6c95abbd1ddf}";
+    public const string IconBack = "{a0bdfa4c-1498-4219-b742-72e539d6988b}";
     public const string IconStatusAttackDown = "{a2479f7e-10fb-47af-972b-c2458f57fae1}";
 
     /// A skill's icon, by its name ("" for one it has none for).
@@ -55,6 +60,9 @@ public static class Icons
         "Splash" => IconSplash,
         "Soak" => IconSoak,
         "Tidal Wave" => IconTidalWave,
+        "Flick" => IconFlick,
+        "Fire Spit" => IconFireSpit,
+        "Flare" => IconFlare,
         _ => "",
     };
 
@@ -74,6 +82,7 @@ public static class Icons
         "shielded" => IconStatusDefenseUp,
         "slowed" => IconStatusSpeedDown,
         "soaked" => IconStatusDefenseDown,
+        "burned" => IconStatusBurn,
         _ => effect.IsDebuff ? IconStatusAttackDown : IconStatusDefenseUp,
     };
 }

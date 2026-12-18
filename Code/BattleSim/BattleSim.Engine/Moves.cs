@@ -99,6 +99,18 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid FxWaterSplash = new Guid("fcc13250-5299-4b67-829a-46b2f4f16f32");
     private static readonly Guid FxSoak = new Guid("5f285489-6f28-43e0-88d4-2e208ccc7695");
     private static readonly Guid FxTidalWave = new Guid("dd9d55c9-7d16-4f71-922d-b0745c83cc66");
+    private static readonly Guid EmberIdle = new Guid("9b0355a2-4903-400c-9b9e-0a4e662c8337");
+    private static readonly Guid EmberTakeHit = new Guid("e6ed8fe6-e781-48ea-8c07-840794f90d1f");
+    private static readonly Guid EmberDie = new Guid("c2beea84-8648-4a1d-abe8-c4368ed5070e");
+    private static readonly Guid EmberCelebrate = new Guid("3448fd75-c1b8-4e86-88d4-dd361f689c60");
+    private static readonly Guid EmberWalk = new Guid("05d613d2-47c5-4c82-ad96-ae01c562d3fb");
+    private static readonly Guid EmberFlick = new Guid("8282ba48-d62b-496d-9424-523c73f97086");
+    private static readonly Guid EmberFireSpit = new Guid("8e89bc0f-0c6d-4052-895e-c782f49cfbb2");
+    private static readonly Guid EmberFlare = new Guid("b8417956-6e17-4fce-a80e-c4539caf9901");
+    private static readonly Guid FxEmberBolt = new Guid("cf84bf45-63c7-4945-9d78-6e8fac4e5436");
+    private static readonly Guid FxFireball = new Guid("cc2188fe-9946-46ad-8771-f4a99f8d19e4");
+    private static readonly Guid FxFireHit = new Guid("e7c2460b-6be3-4587-9664-45880ff043d8");
+    private static readonly Guid FxFlare = new Guid("10216cf2-6831-4cb1-84be-1b0a8a51d777");
     private static readonly Guid FxHeal = new Guid("c958fa6b-3ed2-49fe-8ad7-b07a4af7e567");
     private static readonly Guid FxPollen = new Guid("7c554330-5263-4f38-a11b-d26660f23470");
     private static readonly Guid FxLeafBurst = new Guid("48b1b99f-311d-4cb0-a443-ab2e62d91b7c");
@@ -112,6 +124,8 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid FxCrumble = new Guid("19cdcc24-11bf-46ae-9ae8-eb453ba93b6d");
 
     /// The glow round a guarded fighter, for as long as its guard lasts (a looping effect).
+    /// A burn's tick on its holder as its turn begins (BattleManager spawns it).
+    public static readonly Guid FxBurnTick = new Guid("6774fa49-cd10-4f41-9df4-0267f1d4461f");
     public static readonly Guid FxGuardAura = new Guid("95b43b96-6cc2-4846-bde9-aaa7bd0bc38e");
     private static readonly Guid FxClaw = new Guid("442e7fd0-d111-482c-9eff-2a38b176491d");
     private static readonly Guid FxBite = new Guid("11d5f6e3-e590-4df6-93ad-4207bf6ae0e6");
@@ -131,6 +145,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_bramble;
     private static Moveset? s_fennel;
     private static Moveset? s_ripple;
+    private static Moveset? s_ember;
 
     /// The moveset of a card's model (its variant for the Slime: "Green" the enemy's), or none.
     public static Moveset? For(string card, string variant)
@@ -206,6 +221,15 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(RippleSplash, MoveKind.Projectile, FxWaterBall, FxWaterSplash),
                         new Move(RippleSoak, MoveKind.Slam, FxSoak, Shake: 0.0f),
                         new Move(RippleTidalWave, MoveKind.Slam, FxTidalWave, Shake: 0.4f),
+                    ], 0.42f, 0.22f)) : null;
+
+            case "Ember":
+                return Ready(EmberIdle) ? (s_ember ??= new Moveset(EmberIdle, EmberTakeHit, EmberDie,
+                    EmberCelebrate, EmberWalk,
+                    [
+                        new Move(EmberFlick, MoveKind.Projectile, FxEmberBolt, FxFireHit),
+                        new Move(EmberFireSpit, MoveKind.Projectile, FxFireball, FxFireHit),
+                        new Move(EmberFlare, MoveKind.Slam, FxFlare, Shake: 0.4f),
                     ], 0.42f, 0.22f)) : null;
 
             default:

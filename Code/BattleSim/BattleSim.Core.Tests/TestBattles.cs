@@ -30,6 +30,11 @@ internal static class TestBattles
         while (!b.IsOver && (b.Turns < maxTurns))
         {
             log.AddRange(b.BeginTurn().Select(Text));
+            if (b.IsOver)
+            {
+                break; // burned down as a turn began
+            }
+
             TurnCommand c = (replay != null) ? replay[i++] : BattleAi.Choose(b, ai);
             log.AddRange(b.Apply(c).Select(Text));
         }

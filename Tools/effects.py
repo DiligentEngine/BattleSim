@@ -574,6 +574,62 @@ def tidal_wave(t):
                [drag(1.5), size_over_life((0, 0.6), (1, 1.5)), alpha_over_life((0, 0), (0.15, 1), (1, 0))], texture=DOT, burst=12, space=WORLD, blend=ALPHA),
     ]
 
+# Ember's fire (additive): Flick's ember and Fire Spit's fireball in flight (a hot core, a flame
+# halo, sparks trailing), the burst where either lands, Flare's eruption on each enemy (a flash, a
+# ring, flames and embers thrown up), and a burn's tick (small flames licking up its holder).
+FIRE = (1.0, 0.54, 0.16, 1.0); FIRE_HOT = (1.0, 0.83, 0.43, 1.0); FIRE_DEEP = (0.85, 0.25, 0.08, 1.0)
+
+def fire_bolt(scale):
+    def build(t):
+        return [
+            system(t, "Core", 30, [position(kind=1, radius=0.01), lifetime(0.06, 0.08), velocity((0, 0, 0), (0, 0, 0)),
+                                   size((0.14 * scale, 0.14 * scale), (0.16 * scale, 0.16 * scale)), color(FIRE_HOT)],
+                   [], texture=DOT, rate=90.0),
+            system(t, "Halo", 30, [position(kind=1, radius=0.02), lifetime(0.08, 0.1), velocity((0, 0, 0), (0, 0, 0)),
+                                   size((0.32 * scale, 0.32 * scale), (0.36 * scale, 0.36 * scale)), color(FIRE)],
+                   [alpha_over_life((0, 0.7), (1, 0.7))], texture=DOT, rate=80.0),
+            system(t, "Trail", 90, [position(kind=1, radius=0.05 * scale), lifetime(0.25, 0.45), velocity((0, 0.4, 0), (0.3, 0.3, 0.3)),
+                                    size((0.05 * scale, 0.05 * scale), (0.11 * scale, 0.11 * scale)), color(FIRE, FIRE_DEEP)],
+                   [size_over_life((0, 1), (1, 0.2)), alpha_over_life((0, 1), (1, 0))], texture=DOT, space=WORLD, rate=140.0),
+        ]
+    return build
+
+def fire_hit(t):
+    return [
+        system(t, "Flash", 2, [position(), lifetime(0.25, 0.25), velocity((0, 0, 0), (0, 0, 0)), size((0.9, 0.9), (0.9, 0.9)), color(FIRE_HOT)],
+               [size_over_life((0, 0.4), (1, 1.2)), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Flames", 40, [position(kind=1, radius=0.12), lifetime(0.35, 0.6), velocity((0, 1.2, 0), (1.2, 0.6, 1.2), outward=1.4, kind=1, radius=0.1),
+                                 size((0.12, 0.12), (0.22, 0.22)), color(FIRE, FIRE_DEEP)],
+               [drag(1.5), size_over_life((0, 1), (1, 0.3)), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=30, space=WORLD),
+        system(t, "Sparks", 30, [position(kind=1, radius=0.08), lifetime(0.4, 0.8), velocity((0, 2.0, 0), (1.8, 1.0, 1.8), outward=1.5, kind=1, radius=0.08),
+                                 size((0.025, 0.025), (0.045, 0.045)), color(FIRE_HOT)],
+               [gravity(0.6), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=24, space=WORLD),
+    ]
+
+def flare(t):
+    return [
+        system(t, "Flash", 2, [position(), lifetime(0.35, 0.35), velocity((0, 0, 0), (0, 0, 0)), size((1.6, 1.6), (1.6, 1.6)), color(FIRE_HOT)],
+               [size_over_life((0, 0.3), (1, 1.3)), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Ring", 2, [position(), lifetime(0.6, 0.6), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(FIRE)],
+               [size_over_life((0, 0.4), (1, 2.4)), alpha_over_life((0, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Pillar", 70, [position(kind=1, radius=0.3), lifetime(0.5, 0.9), velocity((0, 2.4, 0), (0.5, 0.8, 0.5)),
+                                 size((0.18, 0.18), (0.32, 0.32)), color(FIRE, FIRE_DEEP)],
+               [drag(0.8), size_over_life((0, 1), (1, 0.2)), alpha_over_life((0, 1), (0.6, 0.8), (1, 0))], texture=DOT, burst=55, space=WORLD),
+        system(t, "Embers", 50, [position(kind=1, radius=0.3), lifetime(0.8, 1.4), velocity((0, 2.6, 0), (1.6, 1.0, 1.6), outward=1.2, kind=1, radius=0.3),
+                                 size((0.03, 0.03), (0.06, 0.06)), color(FIRE_HOT, FIRE)],
+               [gravity(0.4), drag(0.4), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=40, space=WORLD),
+    ]
+
+def burn_tick(t):
+    return [
+        system(t, "Flames", 30, [position(kind=1, radius=0.22), lifetime(0.4, 0.7), velocity((0, 1.4, 0), (0.25, 0.4, 0.25)),
+                                 size((0.1, 0.1), (0.2, 0.2)), color(FIRE, FIRE_DEEP)],
+               [size_over_life((0, 1), (1, 0.2)), alpha_over_life((0, 0), (0.15, 1), (1, 0))], texture=DOT, burst=24, space=WORLD),
+        system(t, "Smoke", 10, [position(kind=1, radius=0.2), lifetime(0.8, 1.2), velocity((0, 0.9, 0), (0.2, 0.3, 0.2)),
+                                size((0.2, 0.2), (0.3, 0.3)), color((0.35, 0.3, 0.38, 0.5))],
+               [size_over_life((0, 0.6), (1, 1.6)), alpha_over_life((0, 0), (0.3, 0.6), (1, 0))], texture=DOT, burst=8, space=WORLD, blend=ALPHA),
+    ]
+
 def looping_prefab(name, effect_guid):
     """An effect that plays until whoever made it removes it (no FxLifetime)."""
     from bsgen import Doc
@@ -647,6 +703,11 @@ def main():
     prefab("FxLeafBurst", effect("BrambleLeafBurst", leaf_burst), lifetime_class, 1.4)
     prefab("FxHeal", effect("FennelHeal", heal_glow), lifetime_class, 1.6)
     prefab("FxPollen", effect("FennelPollen", pollen), lifetime_class, 1.8)
+    prefab("FxEmberBolt", effect("EmberBolt", fire_bolt(0.7)), lifetime_class, 3.0)
+    prefab("FxFireball", effect("EmberFireball", fire_bolt(1.2)), lifetime_class, 3.0)
+    prefab("FxFireHit", effect("EmberFireHit", fire_hit), lifetime_class, 1.2)
+    prefab("FxFlare", effect("EmberFlare", flare), lifetime_class, 1.6)
+    prefab("FxBurnTick", effect("EmberBurnTick", burn_tick), lifetime_class, 1.4)
     prefab("FxWaterBall", effect("RippleWaterBall", goo_blob(WATER, WATER_DARK)), lifetime_class, 3.0)
     prefab("FxWaterSplash", effect("RippleWaterSplash", goo_splat(WATER, WATER_DARK)), lifetime_class, 1.2)
     prefab("FxSoak", effect("RippleSoak", soak), lifetime_class, 1.8)

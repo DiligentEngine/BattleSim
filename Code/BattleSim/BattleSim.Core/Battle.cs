@@ -7,8 +7,10 @@ using System.Linq;
 /// It is driven by turns:
 ///
 /// - BeginTurn: every living unit's turn bar grows by twice its speed and the fullest acts (on a
-///   tie, the first in id order: side 0 first, then by row; the original's rule). The actor's
-///   skills' cooldowns and its effects count down as its turn begins.
+///   tie, the first in id order: side 0 first, then by row; the original's rule). As its turn
+///   begins its skills' cooldowns count down, its burns (Hp effects) take their share of its HP,
+///   and its effects count down. One burned down there loses its turn to the next fullest bar,
+///   and if it was its side's last the battle is over there, with no one to act (Actor -1).
 /// - Apply(command): the actor's skill, checked (Check: its turn, a ready skill, a fit target),
 ///   its actions resolved in order on the seeded generator; the skill's cooldown started; the
 ///   actor's bar back to nought; the battle over when a side is all dead.
@@ -22,8 +24,9 @@ public sealed class Battle
 
     /// `units`: each fighter's side, row place and card; their ids are their order once sorted by
     /// side, then row place.
-    public Battle(IEnumerable<(int Team, int Slot, Card Card)> units, ulong seed)
+    public Battle(IEnumerable<(int Team, int Slot, Card Card)> units, ulong seed, bool practice = false)
     {
+        Practice = practice;
         int id = 0;
         foreach ((int team, int slot, Card card) in units.OrderBy(u => u.Team).ThenBy(u => u.Slot))
         {
@@ -35,6 +38,12 @@ public sealed class Battle
     }
 
     public ulong Seed { get; }
+
+    /// A practice battle (the game's test scene): side 0 acts every turn, side 1's turns pass
+    /// without it acting (its burns ticking, its effects counting down), no skill cools down,
+    /// nobody dies (a hit leaves at least 1 HP) and everyone is back to full as each turn begins.
+    /// It never ends.
+    public bool Practice { get; }
 
     public BattleRng Rng { get; }
 
@@ -68,23 +77,78 @@ public sealed class Battle
             return events;
         }
 
+        if (Practice)
+        {
+            return BeginPracticeTurn(events);
+        }
+
         List<BattleUnit> living = m_units.Where(u => !u.IsDead).ToList();
         foreach (BattleUnit u in living)
         {
             u.TurnBar += u.Speed * 2;
         }
 
-        BattleUnit actor = living[0];
-        foreach (BattleUnit u in living)
+        while (living.Count > 0)
         {
-            if (u.TurnBar > actor.TurnBar)
+            BattleUnit actor = living[0];
+            foreach (BattleUnit u in living)
             {
-                actor = u;
+                if (u.TurnBar > actor.TurnBar)
+                {
+                    actor = u;
+                }
+            }
+
+            Actor = actor.Id;
+            actor.CoolDown();
+            OverTime(actor, events);
+            if (actor.IsDead)
+            {
+                // Burned down as its turn began: the turn passes to the next fullest bar, or the
+                // battle is over.
+                Actor = -1;
+                actor.TurnBar = 0;
+                if (CheckOver(events))
+                {
+                    return events;
+                }
+
+                _ = living.Remove(actor);
+                continue;
+            }
+
+            foreach (StatusEffect dropped in actor.CountDown())
+            {
+                events.Add(new EffectDropped(actor.Id, dropped));
+            }
+
+            events.Add(new TurnStarted(actor.Id));
+            return events;
+        }
+
+        return events;
+    }
+
+    // A practice turn: everyone back to full, side 1's turn passing, then side 0's first acting.
+    private List<BattleEvent> BeginPracticeTurn(List<BattleEvent> events)
+    {
+        foreach (BattleUnit u in m_units)
+        {
+            u.Hp = u.MaxHp;
+        }
+
+        foreach (BattleUnit target in m_units.Where(u => u.Team == 1))
+        {
+            OverTime(target, events, practice: true);
+            foreach (StatusEffect dropped in target.CountDown())
+            {
+                events.Add(new EffectDropped(target.Id, dropped));
             }
         }
 
+        BattleUnit actor = m_units.First(u => u.Team == 0);
         Actor = actor.Id;
-        actor.CoolDown();
+        OverTime(actor, events, practice: true);
         foreach (StatusEffect dropped in actor.CountDown())
         {
             events.Add(new EffectDropped(actor.Id, dropped));
@@ -92,6 +156,76 @@ public sealed class Battle
 
         events.Add(new TurnStarted(actor.Id));
         return events;
+    }
+
+    /// Its hit points over time as its turn begins: each Hp effect's share of its max HP, burned
+    /// off (defense ignored) or regained.
+    private static void OverTime(BattleUnit unit, List<BattleEvent> events, bool practice = false)
+    {
+        foreach (ActiveEffect e in unit.Effects.Where(e => e.Effect.Stat == Stat.Hp).ToList())
+        {
+            if (unit.IsDead)
+            {
+                return;
+            }
+
+            int amount = (int)MathF.Round(unit.MaxHp * Math.Abs(e.Effect.Amount) / 100.0f, MidpointRounding.AwayFromZero);
+            if (e.Effect.Amount < 0)
+            {
+                Hurt(unit, amount, events, practice);
+            }
+            else
+            {
+                int healed = Math.Min(unit.MaxHp - unit.Hp, amount);
+                unit.Hp += healed;
+                events.Add(new Healed(unit.Id, healed, unit.Hp));
+            }
+        }
+    }
+
+    /// `amount` off `target` (no more than it has), and its death if that was the last of it.
+    /// In practice it leaves at least 1 HP, though the event tells the whole amount.
+    private static int Hurt(BattleUnit target, int amount, List<BattleEvent> events, bool practice = false)
+    {
+        if (practice)
+        {
+            target.Hp = Math.Max(1, target.Hp - amount);
+            events.Add(new Damaged(target.Id, amount, target.Hp));
+            return amount;
+        }
+
+        int taken = Math.Min(target.Hp, amount);
+        target.Hp -= taken;
+        events.Add(new Damaged(target.Id, taken, target.Hp));
+        if (target.IsDead)
+        {
+            foreach (ActiveEffect e in target.Effects)
+            {
+                events.Add(new EffectDropped(target.Id, e.Effect));
+            }
+
+            target.ClearEffects();
+            events.Add(new Died(target.Id));
+        }
+
+        return taken;
+    }
+
+    /// Whether a side is all dead: the battle over, and its BattleOver event, if so.
+    private bool CheckOver(List<BattleEvent> events)
+    {
+        for (int team = 0; team < 2; team++)
+        {
+            if (!Living(team).Any())
+            {
+                IsOver = true;
+                Winner = 1 - team;
+                events.Add(new BattleOver(Winner));
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// Why `command` may not be played now; null when it may.
@@ -161,26 +295,20 @@ public sealed class Battle
                     reached.Add(target.Id);
                 }
 
-                dealt += Act(actor, target, action, dealt, events);
+                dealt += Act(actor, target, action, dealt, events, Practice);
             }
         }
 
         events.Insert(0, new SkillUsed(actor.Id, command.Skill, aimed.Id, reached));
-        actor.StartCooldown(command.Skill);
+        if (!Practice)
+        {
+            actor.StartCooldown(command.Skill);
+        }
+
         actor.TurnBar = 0;
         Actor = -1;
         Turns++;
-        for (int team = 0; team < 2; team++)
-        {
-            if (!Living(team).Any())
-            {
-                IsOver = true;
-                Winner = 1 - team;
-                events.Add(new BattleOver(Winner));
-                break;
-            }
-        }
-
+        _ = CheckOver(events);
         return events;
     }
 
@@ -216,7 +344,7 @@ public sealed class Battle
 
     // One action on one unit: the damage it dealt (for a later action scaled by it).
     private static int Act(BattleUnit actor, BattleUnit target, SkillAction action, int dealtBefore,
-        List<BattleEvent> events)
+        List<BattleEvent> events, bool practice)
     {
         float basis = action.Scale switch
         {
@@ -230,21 +358,7 @@ public sealed class Battle
         switch (action.Kind)
         {
             case ActionKind.Damage:
-                int taken = Math.Min(target.Hp, BattleGlobals.DamageReceived(amount, target.Defense));
-                target.Hp -= taken;
-                events.Add(new Damaged(target.Id, taken, target.Hp));
-                if (target.IsDead)
-                {
-                    foreach (ActiveEffect e in target.Effects)
-                    {
-                        events.Add(new EffectDropped(target.Id, e.Effect));
-                    }
-
-                    target.ClearEffects();
-                    events.Add(new Died(target.Id));
-                }
-
-                return taken;
+                return Hurt(target, BattleGlobals.DamageReceived(amount, target.Defense), events, practice);
 
             case ActionKind.Heal:
                 int healed = Math.Min(target.MaxHp - target.Hp, Math.Max(0, amount));

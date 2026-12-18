@@ -168,11 +168,21 @@ public sealed partial class BattleManager : SceneBehavior
             case Phase.Starting:
                 if (m_fighters.Count == 0)
                 {
-                    Gather(scene);
-                    if (m_fighters.Count < ExpectedFighters)
+                    if (m_test)
                     {
-                        m_fighters.Clear();
-                        return;
+                        if (!GatherTest(scene))
+                        {
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        Gather(scene);
+                        if (m_fighters.Count < ExpectedFighters)
+                        {
+                            m_fighters.Clear();
+                            return;
+                        }
                     }
 
                     StartBattle();
@@ -191,6 +201,12 @@ public sealed partial class BattleManager : SceneBehavior
 
             case Phase.AiWait:
             case Phase.Choosing:
+                if (m_restart)
+                {
+                    RestartTest(scene);
+                    break;
+                }
+
                 if (m_actor != null)
                 {
                     m_control?.TurnUpdate(scene, m_actor, deltaTime);
@@ -242,7 +258,7 @@ public sealed partial class BattleManager : SceneBehavior
     {
         int seed = (m_seed != 0) ? m_seed : (Environment.TickCount & int.MaxValue) | 1;
         m_seedUsed = seed;
-        m_battle = new Battle(m_fighters.Select(f => (f.Team, f.Slot, f.Card)), (ulong)seed);
+        m_battle = new Battle(m_fighters.Select(f => (f.Team, f.Slot, f.Card)), (ulong)seed, practice: m_test);
         m_aiRng = new BattleRng((ulong)seed ^ 0xA1A1A1A1UL);
         for (int i = 0; i < m_fighters.Count; i++)
         {
@@ -258,7 +274,21 @@ public sealed partial class BattleManager : SceneBehavior
     private void NextTurn()
     {
         Battle battle = m_battle!;
-        Show(battle.BeginTurn());
+        List<BattleEvent> begun = battle.BeginTurn();
+        Show(begun);
+        foreach (Damaged burned in begun.OfType<Damaged>())
+        {
+            m_fighters[burned.Unit].SpawnAt(Moveset.FxBurnTick); // a burn taking its share
+        }
+
+        if (battle.IsOver)
+        {
+            ShowOver(); // the last of a side burned down as its turn began
+            return;
+        }
+
+        SyncPracticeHp();
+
         Fighter actor = m_fighters[battle.Actor];
         float most = MathF.Max(1.0f, UnitOf(actor).TurnBar);
         foreach (Fighter f in m_fighters)
@@ -298,23 +328,35 @@ public sealed partial class BattleManager : SceneBehavior
 
         m_actor = null;
         m_turns = m_battle!.Turns;
+        if (m_restart && (Scene is Scene scene))
+        {
+            RestartTest(scene); // a new pick waited for the move to end
+            return;
+        }
+
         if (m_battle.IsOver)
         {
-            m_won = m_battle.Winner == 0;
-            SetPhase(Phase.Over);
-            HideSkills();
-            SetText("turn-label", m_won ? "Victory!" : "Defeat...");
-            foreach (Fighter f in Living(m_won ? 0 : 1))
-            {
-                f.Celebrate();
-            }
-
-            SetText("hint", "");
-            m_wait = m_outro;
+            ShowOver();
             return;
         }
 
         NextTurn();
+    }
+
+    /// The battle won or lost: the result up, the winners celebrating, the outro to wait out.
+    private void ShowOver()
+    {
+        m_won = m_battle!.Winner == 0;
+        SetPhase(Phase.Over);
+        HideSkills();
+        SetText("turn-label", m_won ? "Victory!" : "Defeat...");
+        foreach (Fighter f in Living(m_won ? 0 : 1))
+        {
+            f.Celebrate();
+        }
+
+        SetText("hint", "");
+        m_wait = m_outro;
     }
 
     /// Plays `command` (from whichever controller decided it): the battle works out what happens,
@@ -540,6 +582,14 @@ public sealed partial class BattleManager : SceneBehavior
         }
 
         _ = Hud("auto")?.AddEventListener(EventType.MouseClick, _ => ToggleAuto());
+        _ = Hud("back")?.AddEventListener(EventType.MouseClick, _ =>
+            Scene?.GetSystem<BehaviorSystem>()?.Emit("BackToTitle", BehaviorValue.FromInt(1)));
+        if (Hud("back") is Button backButton)
+        {
+            backButton.Icon = Icons.IconBack;
+        }
+
+        ShowTestPanel();
         _ = Hud("speed")?.AddEventListener(EventType.MouseClick, _ => NextSpeed());
         if (Hud("auto") is Button autoButton)
         {
@@ -691,9 +741,16 @@ public sealed partial class BattleManager : SceneBehavior
                     break;
 
                 case ActionKind.ApplyEffect when action.Effect is StatusEffect effect:
-                    parts.Add(effect.Stat.ToString().ToLowerInvariant() + " " + ((effect.Amount >= 0) ? "+" : "")
-                        + effect.Amount.ToString(CultureInfo.InvariantCulture) + " on " + whom + " for "
-                        + effect.Turns.ToString(CultureInfo.InvariantCulture) + " turns");
+                    string turns = effect.Turns.ToString(CultureInfo.InvariantCulture) + " turns";
+                    string pct = System.Math.Abs(effect.Amount).ToString(CultureInfo.InvariantCulture) + "% of max HP";
+                    string chance = (action.Chance < 1.0f)
+                        ? (action.Chance * 100.0f).ToString("0", CultureInfo.InvariantCulture) + "% chance: "
+                        : "";
+                    parts.Add(chance + ((effect.Stat == Stat.Hp)
+                        ? ((effect.Amount < 0) ? "burns " + whom + " " + pct : "heals " + whom + " " + pct)
+                            + " a turn for " + turns
+                        : effect.Stat.ToString().ToLowerInvariant() + " " + ((effect.Amount >= 0) ? "+" : "")
+                            + effect.Amount.ToString(CultureInfo.InvariantCulture) + " on " + whom + " for " + turns));
                     break;
             }
         }

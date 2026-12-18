@@ -13,6 +13,11 @@ public class AiAndReplayTests
             while (!b.IsOver)
             {
                 b.BeginTurn();
+                if (b.IsOver)
+                {
+                    break;
+                }
+
                 TurnCommand c = BattleAi.Choose(b, ai);
                 Assert.Null(b.Check(c));
                 b.Apply(c);

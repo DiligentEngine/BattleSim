@@ -33,7 +33,7 @@ IDS = {
     # The skill and status icons (icons.py), as the GUI's Image and Button take a texture: "{id}".
     "Icons.cs": {"Icon" + n: ("TextureAsset", "Icon" + n) for n in (
         "Slash", "Bite", "DragonBeam", "Bounce", "GooSpit", "GroundSlam", "RockThrow",
-        "Harden", "Swoop", "Screech", "Drain", "ShellBash", "Guard", "SpinAttack", "LeafSwipe", "Heal", "PollenPuff", "Splash", "Soak", "TidalWave", "StatusSpeedDown", "StatusDefenseDown", "RoleDamage", "RoleTank", "RoleHealer", "RoleSupport", "Auto", "StatusDefenseUp", "StatusAttackDown")},
+        "Harden", "Swoop", "Screech", "Drain", "ShellBash", "Guard", "SpinAttack", "LeafSwipe", "Heal", "PollenPuff", "Splash", "Soak", "TidalWave", "Flick", "FireSpit", "Flare", "StatusBurn", "StatusSpeedDown", "StatusDefenseDown", "RoleDamage", "RoleTank", "RoleHealer", "RoleSupport", "Auto", "Back", "StatusDefenseUp", "StatusAttackDown")},
     "Moves.cs": dict(
         [("Pip" + const, ("AnimationClipAsset", clip, "Models/Pip/Pip")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
@@ -56,8 +56,11 @@ IDS = {
         + [("Ripple" + const, ("AnimationClipAsset", clip, "Models/Ripple/Ripple")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
             ("Walk", "MoveForward"), ("Splash", "Splash"), ("Soak", "Soak"), ("TidalWave", "TidalWave"))]
+        + [("Ember" + const, ("AnimationClipAsset", clip, "Models/Ember/Ember")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Walk", "MoveForward"), ("Flick", "Flick"), ("FireSpit", "FireSpit"), ("Flare", "Flare"))]
         + [(fx, ("PrefabDocument", fx, "Effects")) for fx in (
-            "FxWaterBall", "FxWaterSplash", "FxSoak", "FxTidalWave", "FxHeal", "FxPollen", "FxLeafBurst", "FxScreech", "FxDrain", "FxSlam", "FxRockHit", "FxGolemFist", "FxHarden", "FxGuardAura", "FxCrumble", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
+            "FxEmberBolt", "FxFireball", "FxFireHit", "FxFlare", "FxBurnTick", "FxWaterBall", "FxWaterSplash", "FxSoak", "FxTidalWave", "FxHeal", "FxPollen", "FxLeafBurst", "FxScreech", "FxDrain", "FxSlam", "FxRockHit", "FxGolemFist", "FxHarden", "FxGuardAura", "FxCrumble", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
 }
 
 # An entry is (type, name) where the name is the project's alone, or (type, name, group) where it

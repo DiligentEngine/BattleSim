@@ -9,9 +9,11 @@ using Action = System.Action;
 /// battle and stopped when it ended; this adds the screens around it.
 ///
 /// - Title: the Title scene (the stage, the fighters idling) under the title screen: Fight! loads
-///   the Battle scene, Quit leaves.
+///   the Battle scene, Test the Test scene, Quit leaves.
 /// - Battle: the Battle scene, whose BattleManager runs the battle and its HUD; "BattleOver"
 ///   (1 won, 0 lost) ends it.
+/// - Test: the Test scene, a practice battle over any unit and target (BattleManager's test mode).
+/// - Back on the HUD of either ("BackToTitle") loads the Title scene and its screen again.
 /// - Result: the Win or Lose screen over the battle's last frame: Play again loads the Battle
 ///   scene afresh, Quit leaves.
 public sealed class BattleSimGame : RunBehavior
@@ -25,16 +27,21 @@ public sealed class BattleSimGame : RunBehavior
 
     private static readonly Guid BattleScene = new Guid("6905da78-9e1f-4443-bb64-c3b2b2cdacc5");
 
+    private static readonly Guid TitleScene = new Guid("2a283ad0-7eec-4f6a-bc4c-7b5d0cd1e1c4");
+
+    private static readonly Guid TestScene = new Guid("ac4f8b75-280d-41aa-acac-400a94136898");
+
     private enum Phase
     {
         Title,
         Battle,
         Result,
+        Test,
     }
 
     private Phase m_phase = Phase.Title;
 
-    /// 0 the title, 1 the battle, 2 a result, for a playtest.
+    /// 0 the title, 1 the battle, 2 a result, 3 the test scene, for a playtest.
     [BehaviorProperty]
     private int m_phaseNumber;
 
@@ -53,8 +60,14 @@ public sealed class BattleSimGame : RunBehavior
     /// scene's own tick.
     private int m_ended = -1;
 
-    public BattleSimGame() =>
+    /// Back was clicked: the title comes at the run's next update.
+    private bool m_back;
+
+    public BattleSimGame()
+    {
         Messages.Subscribe("BattleOver", value => m_ended = (int)value.AsInt());
+        Messages.Subscribe("BackToTitle", _ => m_back = true);
+    }
 
     private RunGui? Gui => FindService<RunGui>();
 
@@ -66,6 +79,15 @@ public sealed class BattleSimGame : RunBehavior
 
     public override void OnUpdate(float deltaTime)
     {
+        if (m_back)
+        {
+            m_back = false;
+            m_ended = -1;
+            _ = Run?.LoadScene(TitleScene);
+            ShowTitle();
+            return;
+        }
+
         if ((m_phase == Phase.Battle) && (m_ended >= 0))
         {
             ShowResult(m_ended == 1);
@@ -82,7 +104,15 @@ public sealed class BattleSimGame : RunBehavior
         Screens?.Clear();
         Screen? screen = Screens?.PushDocument(TitleDoc);
         Wire(screen, "fight-btn", StartBattle);
+        Wire(screen, "test-btn", StartTest);
         Wire(screen, "quit-btn", Quit);
+    }
+
+    private void StartTest()
+    {
+        SetPhase(Phase.Test);
+        Screens?.Clear();
+        _ = Run?.LoadScene(TestScene); // its BattleManager (test on) pushes the HUD as it starts
     }
 
     private void StartBattle()

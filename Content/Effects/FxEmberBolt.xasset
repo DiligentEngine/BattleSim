@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">cf84bf45-63c7-4945-9d78-6e8fac4e5436</string>
+	<string name="typeName">Diligent.Scenes.Resource.PrefabDocument</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16808521968715413185</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="name">FxEmberBolt</string>
+		</object>
+	</object>
+</root>

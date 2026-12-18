@@ -189,6 +189,26 @@ MODELS = {
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },
     },
+    "Ember": {
+        "toon": {
+            "Ember_Skin": ((0.07, 0.05, 0.084), (0.034, 0.023, 0.042)),
+            "Ember_Belly": ((1.0, 0.347, 0.102), (0.745, 0.195, 0.042)),
+            "Ember_Eye": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+        },
+        "textured": [],
+        "unlit": {"Ember_Spot": (1.0, 0.254, 0.023, 1.0), "Ember_SpotHi": (1.0, 0.651, 0.156, 1.0), "Ember_Glint": (1.0, 1.0, 1.0, 1.0), "Ember_Blush": (1.0, 0.195, 0.06, 1.0), "Ember_Mouth": (1.0, 0.651, 0.156, 1.0), "Ember_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 18)]),
+            "Flick": (False, [("windup", 7), ("projectile", 12), ("recovered", 22)]),
+            "FireSpit": (False, [("windup", 10), ("projectile", 14), ("recovered", 26)]),
+            "Flare": (False, [("windup", 10), ("hit", 18), ("recovered", 30)]),
+            "Die": (False, [("hit_ground", 20), ("settled", 36)]),
+            "Celebrate": (True, [("jump", 4), ("land", 16)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
     # Rock Throw's projectile: the Golem's right fist on its own (exported beside the Golem).
     "GolemFist": {
         "dir": "Golem",

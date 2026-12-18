@@ -91,6 +91,10 @@ public enum Stat
     Attack,
     Defense,
     Speed,
+
+    /// Hit points over time: as each of its holder's turns begins, Amount per cent of its max HP
+    /// (a burn when negative, regeneration when positive), defense ignored.
+    Hp,
 }
 
 /// A buff or debuff (the old games' StatusEffectType rows): it moves Stat by Amount until Turns of
@@ -115,6 +119,8 @@ public static class Effects
 
     public static readonly StatusEffect Slowed =
         new StatusEffect("slowed", "Slowed", Stat.Speed, -15, 2);
+    public static readonly StatusEffect Burned =
+        new StatusEffect("burned", "Burned", Stat.Hp, -8, 2);
     public static readonly StatusEffect Soaked =
         new StatusEffect("soaked", "Soaked", Stat.Defense, -15, 2);
 }
@@ -199,7 +205,19 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         new Skill("Tidal Wave", "Calls a wave over every enemy.", SkillTarget.AllEnemies, 1.4f, 30, cooldown: 4),
     ]);
 
-    public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple];
+    /// Ember, the fire salamander (damage over time): Flick its basic attack, Fire Spit sets one
+    /// enemy burning, Flare scorches every enemy and may set them burning.
+    public static readonly Card Ember = new Card("Ember", 170, 52, 32, 50,
+    [
+        new Skill("Flick", "Flicks a glowing ember at the enemy.", SkillTarget.SingleEnemy, 1.7f, 31),
+        new Skill("Fire Spit", "Spits fire at the enemy: it burns for two turns.", SkillTarget.SingleEnemy,
+            [SkillAction.Hit(1.5f), SkillAction.Apply(Effects.Burned, ActionTarget.Aimed)], 32, Cooldown: 3),
+        new Skill("Flare", "Flares up, scorching every enemy: each may catch fire.", SkillTarget.AllEnemies,
+            [SkillAction.Hit(1.0f), new SkillAction(ActionKind.ApplyEffect, ActionTarget.AllEnemies, 0.0f, ActionScale.Flat, 0.5f, Effects.Burned)],
+            33, Cooldown: 4),
+    ]);
+
+    public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple, Ember];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -210,6 +228,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Bramble" => Bramble,
         "Fennel" => Fennel,
         "Ripple" => Ripple,
+        "Ember" => Ember,
         _ => Slime,
     };
 }

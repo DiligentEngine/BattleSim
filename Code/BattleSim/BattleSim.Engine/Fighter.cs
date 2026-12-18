@@ -191,6 +191,24 @@ public sealed partial class Fighter : EntityBehavior
         }
     }
 
+    /// Its hit points set as they are, its bar there at once (a practice battle's refill, a new
+    /// practice).
+    public void ResetHp(int hp)
+    {
+        Hp = System.Math.Clamp(hp, 0, BattleGlobals.MaxHp);
+        m_shownHp = (BaseHp > 0) ? (float)Hp / BaseHp : 0.0f;
+    }
+
+    /// An effect at its hit point, left where it was spawned (a burn's flames).
+    public void SpawnAt(Guid prefab)
+    {
+        Scene? scene = Scene;
+        if ((scene != null) && (prefab != Guid.Empty))
+        {
+            _ = scene.GetSystem<PrefabSpawnSystem>()?.Spawn(prefab, HitPoint);
+        }
+    }
+
     /// Shows a heal the battle gave: `amount` back, `hpAfter` now.
     public void ShowHeal(int amount, int hpAfter)
     {
