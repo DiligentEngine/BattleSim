@@ -7,17 +7,17 @@ none of this is game content. To build the project again, in this order:
 1. Build the code (Project > Build and Reload Code, or `code_reload`), then `behaviors.py`: a
    behaviour class asset per class the game's code registers (Fighter, BattleManager,
    BattleSimGame, ClipRelay, FxLifetime, ModelVariant).
-2a. `effects.py`: the attack effects (Effects): the particle effects (BeamCharge, BeamFire,
-   BeamImpact, ClawSlash, GooBlob and GooSplat in blue and green) and the prefabs a move spawns
-   (FxBeamImpact, FxClaw, FxGooBlobBlue/Green, FxGooSplatBlue/Green, each with FxLifetime), their
+2a. `markers.py`: the ground markers' textures (Markers: TurnMark, TargetMark), drawn into
+   `marker_textures/`; the scenes press them onto the arena as decals.
+2b. `effects.py`: the attack effects (Effects): the particle effects (BeamCharge, BeamFire,
+   BeamImpact, ClawSlash, BiteSnap, GooBlob and GooSplat in blue and green) and the prefabs a move spawns
+   (FxBeamImpact, FxClaw, FxBite, FxGooBlobBlue/Green, FxGooSplatBlue/Green, each with FxLifetime), their
    textures drawn into `fx_textures/`. Needs the Particles plugin (enabled in the project).
-2b. `units.py import`: the animated fighters' models, made in Blender (Pip, Slime; the glTF from
+2c. `units.py import`: the animated fighters' models, made in Blender (Pip, Slime; the glTF from
    `C:/DEV/Blender/<Name>/<Name>.glb`, or `BATTLESIM_ART`), imported into Models/<Name>; then
    their materials put on the Toon shader (`Sources/Shaders/Toon.hlsl`) and their clips' events
    and loop flags written, which an import does not bring and resets. Run it (without `import`
    to skip the import) after every import. A model not imported yet is fought as its placeholder.
-2c. `markers.py`: the ground markers' textures (Markers: TurnMark, TargetMark), drawn into
-   `marker_textures/`; the scenes press them onto the arena as decals.
 2d. `controls.py`: the input map (Controls, made the project's default): Pick, a left click or a
    touch, which the battle reads with the pointer to pick a target by the ray under it.
 2. `importui.py`: the screens (`ui/Title.xml`, `Hud.xml`, `Win.xml`, `Lose.xml`), the fighters'

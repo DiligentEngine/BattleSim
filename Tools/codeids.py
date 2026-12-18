@@ -38,7 +38,7 @@ IDS = {
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
             ("Walk", "MoveForward"), ("Bounce", "Bounce"), ("GooSpit", "GooSpit"))]
         + [(fx, ("PrefabDocument", fx, "Effects")) for fx in (
-            "FxClaw", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
+            "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
 }
 
 # An entry is (type, name) where the name is the project's alone, or (type, name, group) where it

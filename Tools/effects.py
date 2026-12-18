@@ -4,12 +4,13 @@ that carry them), written through the editor's MCP (after Snowline's Tools/parti
 - BeamCharge, BeamFire: Pip's Dragon Beam (they ride a socket on the beam bone, under the fighter).
 - BeamImpact (prefab FxBeamImpact): where the beam meets its target, for as long as it fires.
 - ClawSlash (prefab FxClaw): Pip's Slash, on the target.
+- BiteSnap (prefab FxBite): Pip's Bite, on the target: two rows of teeth snapping shut on it, a\n  flash, a shockwave ring, shards and sparks.
 - GooBlob (prefab FxGooBlob): the Slime's Goo Spit in flight; GooSplat (prefab FxGooSplat): where
   it lands, and on a Bounce's target.
 No lights: every glow is a particle. The textures are drawn here, into fx_textures/, and imported.
 The prefabs carry FxLifetime, which removes them once their effect has played out.
 
-Run after behaviors.py (FxLifetime's class asset). Safe to run again: it writes over what it made.
+Run after behaviors.py (FxLifetime's class asset) and markers.py (the ring the bite's shockwave uses). Safe to run again: it writes over what it made.
 """
 import copy, math, os, struct, sys, zlib
 import xml.etree.ElementTree as ET
@@ -235,6 +236,47 @@ def rotation(lo, hi):
     return module("RotationInitializer", el("f32", "min", float(lo)), el("f32", "max", float(hi)), el("f32", "min", 0.0), el("f32", "max", 0.0))
 
 CLAW = "Effects/ClawMarks"  # drawn and imported by write_claw() (main)
+BITE = "Effects/BiteMarks"  # drawn and imported by write_bite() (main)
+
+def bite_texture(n=256):
+    """Two rows of teeth facing each other across a gap, the upper pointing down and the lower up,
+    a longer fang at each end of the upper row: a white-hot core, a red-orange rim and a soft warm
+    glow. The colour is baked in; the particle stays white. Drawn at four times the size and
+    brought down, the glow a blur of it."""
+    from PIL import Image, ImageDraw, ImageFilter
+    big = 4 * n
+    mask = Image.new("L", (big, big), 0)
+    d = ImageDraw.Draw(mask)
+    def row(y0, bend, direction, teeth, length, fangs):
+        for i in range(teeth):
+            u0, u1 = 0.18 + 0.64 * i / teeth, 0.18 + 0.64 * (i + 1) / teeth
+            uc = (u0 + u1) / 2
+            def arc(u): return y0 + bend * ((u - 0.5) / 0.32) ** 2
+            fang = fangs and (i == 1 or i == teeth - 2)
+            tip = length * (1.45 if fang else 1.0) * (0.75 + 0.25 * math.cos((uc - 0.5) * 2.4))
+            pad = 0.006
+            pts = [(u0 + pad, arc(u0)), (u1 - pad, arc(u1)), (uc, arc(uc) + direction * tip)]
+            d.polygon([(x * big, y * big) for x, y in pts], fill=255)
+    row(0.30, 0.10, +1, 6, 0.15, True)    # the upper jaw, its ends dropping: teeth down
+    row(0.70, -0.10, -1, 6, 0.12, False)  # the lower jaw, its ends rising: teeth up
+    core = mask.resize((n, n), Image.LANCZOS)
+    rim = core.filter(ImageFilter.GaussianBlur(n * 0.012))
+    glow = core.filter(ImageFilter.GaussianBlur(n * 0.04))
+    c, r, g = core.load(), rim.load(), glow.load()
+    img = [[(0, 0, 0, 0)] * n for _ in range(n)]
+    for y in range(n):
+        for x in range(n):
+            k, e, w = c[x, y] / 255.0, r[x, y] / 255.0, g[x, y] / 255.0
+            a = max(k, 0.9 * e, 0.5 * w)
+            hot = smooth(0.35, 0.9, k)  # the core white, the edge and the glow red-orange
+            img[y][x] = (255, int(110 + 145 * hot), int(80 + 165 * hot), int(min(1.0, a) * 255 + 0.5))
+    return img
+
+def write_bite():
+    os.makedirs(TEX, exist_ok=True); p = os.path.join(TEX, "BiteMarks.png")
+    img = bite_texture()
+    png(p, 256, lambda x, y: img[y][x])
+    asset("BiteMarks", "TextureAsset", source=p, group="Effects")
 
 def claw(t):
     return [
@@ -248,6 +290,39 @@ def claw(t):
                                  velocity((0, 0.6, 0), (2.4, 2.0, 2.4), outward=1.5, kind=1, radius=0.05),
                                  size((0.02, 0.02), (0.035, 0.035)), color(ORANGE, HOT)],
                [gravity(1.5), drag(2.5), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, space=WORLD, burst=22),
+    ]
+
+
+RED = (1.0, 0.36, 0.22, 1.0)
+
+RING = "Markers/TurnMark"  # markers.py's soft ring, here a shockwave
+
+def bite(t):
+    """The teeth: wide open, then snapped shut on the target in a tenth of a second (shrinking in),
+    a jolt past and back, held and faded, over a dark red shadow of themselves (alpha blended) so
+    they read on a pale body or a dark one. As they close: a flash, a red shockwave ring thrown out,
+    white shards and a spray of red-orange sparks."""
+    snap = size_over_life((0, 1.6), (0.16, 0.8), (0.26, 0.92), (1, 0.9))
+    hold = alpha_over_life((0, 0.7), (0.15, 1), (0.6, 1), (1, 0))
+    return [
+        system(t, "Shadow", 2, [position(), lifetime(0.5, 0.5), velocity((0, 0, 0), (0, 0, 0)), size((1.12, 1.12), (1.12, 1.12)),
+                                color((0.32, 0.0, 0.02, 0.9)), rotation(0.0, 0.0)],
+               [snap, hold], texture=BITE, burst=1, space=WORLD, blend=ALPHA),
+        system(t, "Teeth", 2, [position(), lifetime(0.5, 0.5), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)),
+                               color(WHITE), rotation(0.0, 0.0)],
+               [snap, hold], texture=BITE, burst=1, space=WORLD),
+        system(t, "Flash", 2, [position(), lifetime(0.18, 0.18), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(HOT)],
+               [size_over_life((0, 0.2), (0.45, 0.9), (1, 1.1)), alpha_over_life((0, 0), (0.4, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Shockwave", 2, [position(), lifetime(0.32, 0.32), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(RED)],
+               [size_over_life((0, 0.1), (0.25, 0.35), (1, 1.7)), alpha_over_life((0, 0), (0.25, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Shards", 12, [position(kind=1, radius=0.06), lifetime(0.18, 0.3),
+                                 velocity((0, 0, 0), (3.0, 3.0, 3.0), outward=3.5, kind=1, radius=0.06),
+                                 size((0.05, 0.05), (0.08, 0.08)), color(WHITE, HOT)],
+               [drag(4.0), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, space=WORLD, burst=10),
+        system(t, "Sparks", 50, [position(kind=1, radius=0.08), lifetime(0.25, 0.5),
+                                 velocity((0, 0.5, 0), (2.6, 2.2, 2.6), outward=2.2, kind=1, radius=0.08),
+                                 size((0.03, 0.03), (0.05, 0.05)), color(RED, HOT)],
+               [gravity(1.5), drag(2.2), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, space=WORLD, burst=40),
     ]
 
 
@@ -328,7 +403,7 @@ def prefab(name, effect_guid, lifetime_class, seconds):
 
 
 def main():
-    soft_dot(); write_claw()
+    soft_dot(); write_claw(); write_bite()
     lifetime_class = {a["name"]: a["guid"] for a in assets()
                       if a["type"].endswith("BehaviorClassAsset")}.get("FxLifetime")
     if lifetime_class is None:
@@ -336,6 +411,7 @@ def main():
     effect("BeamCharge", charge); effect("BeamFire", fire)
     prefab("FxBeamImpact", effect("BeamImpact", impact), lifetime_class, 1.8)
     prefab("FxClaw", effect("ClawSlash", claw), lifetime_class, 1.0)
+    prefab("FxBite", effect("BiteSnap", bite), lifetime_class, 1.0)
     for variant, (light, dark) in GOO.items():
         prefab("FxGooBlob" + variant, effect("GooBlob" + variant, goo_blob(light, dark)), lifetime_class, 3.0)
         prefab("FxGooSplat" + variant, effect("GooSplat" + variant, goo_splat(light, dark)), lifetime_class, 1.2)

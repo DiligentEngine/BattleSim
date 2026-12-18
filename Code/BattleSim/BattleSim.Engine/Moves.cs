@@ -46,6 +46,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid SlimeGooSpit = new Guid("4cd39d8a-7988-42ea-b4b5-29c5425d532a");
 
     private static readonly Guid FxClaw = new Guid("442e7fd0-d111-482c-9eff-2a38b176491d");
+    private static readonly Guid FxBite = new Guid("11d5f6e3-e590-4df6-93ad-4207bf6ae0e6");
     private static readonly Guid FxGooBlobBlue = new Guid("df6824bf-5a05-488f-a4f1-9e152fcc21c2");
     private static readonly Guid FxGooBlobGreen = new Guid("30acf1e9-74e7-4d33-a6a9-355d1b58ffea");
     private static readonly Guid FxGooSplatBlue = new Guid("0df50683-cf95-44e2-bed0-014a7ac9c2c3");
@@ -68,7 +69,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                     PipCelebrate, PipWalk,
                     [
                         new Move(PipSlash, MoveKind.Melee, FxClaw),
-                        new Move(PipBite, MoveKind.Melee, FxClaw),
+                        new Move(PipBite, MoveKind.Melee, FxBite),
                         new Move(PipDragonBeam, MoveKind.Beam, FxBeamImpact),
                     ], 0.42f, 0.2f)) : null;
 

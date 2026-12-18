@@ -368,10 +368,17 @@ public sealed partial class Fighter : EntityBehavior
     }
 
     /// A ground ring shown: its size (as the scene made it) breathing, turning at `spin`.
-    /// The ground marks: the turn mark breathing, the target mark's chevrons turning (bigger,
+    /// The ground marks: the turn mark breathing under the actor wherever it is, the target mark's chevrons turning (bigger,
     /// quicker and brighter under the pointer).
     private void Marks(Scene scene)
     {
+        // The turn mark goes with the actor as it walks up to strike and back.
+        if (m_marker.IsAssigned && m_model.IsAssigned)
+        {
+            Float3 at = scene.GetLocalTransform(m_model).Position;
+            scene.SetLocalPosition(m_marker, new Float3(at.X, 0.0f, at.Z));
+        }
+
         Pulse(scene, m_marker, m_markerScale, 0.0f, 0.04f, 4.0f);
         Pulse(scene, m_ring, m_hovered ? m_ringScale * 1.3f : m_ringScale,
             m_hovered ? 1.6f : 0.5f, m_hovered ? 0.08f : 0.04f, m_hovered ? 10.0f : 5.0f);
@@ -490,9 +497,34 @@ public sealed partial class Fighter : EntityBehavior
             boards.Edit(m_plate).Visible = false;
         }
 
-        if (m_model.IsAssigned && (m_moves == null))
+        if (m_model.IsAssigned)
         {
-            scene.SetActive(m_model, false); // an animated body stays down, its Die held
+            scene.SetActive(m_model, false);
+        }
+    }
+
+    /// Every mesh under `entity` dithered out by `fade` (0 solid, 1 gone), its tint untouched.
+    private static void Fade(Scene scene, EntityHandle entity, float fade)
+    {
+        MeshComponentManager? meshes = scene.GetSystem<MeshComponentManager>();
+        if (meshes != null)
+        {
+            FadeUnder(scene, meshes, entity, fade);
+        }
+    }
+
+    private static void FadeUnder(Scene scene, MeshComponentManager meshes, EntityHandle entity,
+        float fade)
+    {
+        if (meshes.Has(entity))
+        {
+            meshes.Edit(entity).Fade = fade;
+        }
+
+        for (EntityHandle child = scene.GetFirstChild(entity); child.IsAssigned;
+            child = scene.GetNextSibling(child))
+        {
+            FadeUnder(scene, meshes, child, fade);
         }
     }
 

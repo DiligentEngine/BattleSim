@@ -20,7 +20,8 @@ using Math = System.Math;
 /// clip's "hit" (its effect spawned on the target) and walks back after "recovered"; a beam lands
 /// at "fire_start" and fires until "fire_stop", aimed at the target, an impact effect where it
 /// meets it; a projectile leaves at "projectile" and lands when it arrives. A hit taken plays
-/// TakeHit (back to Idle at its "recovered"), a death Die (held; the plate goes at "settled").
+/// TakeHit (back to Idle at its "recovered"), a death Die, the body fading out (a dither) once it
+/// has "settled", then gone with its plate.
 /// Each stage also ends on a timeout, so a clip whose events are missing cannot stall the battle.
 public sealed partial class Fighter
 {
@@ -37,9 +38,14 @@ public sealed partial class Fighter
     private const float HitTimeout = 1.2f;
     private const float DieTimeout = 2.5f;
 
-    // A one-shot effect on a target is brought this far toward the camera, so the body does not
-    // hide the half of the billboard behind its middle.
-    private const float TowardCamera = 0.35f;
+    /// After Die settles: a moment down, then the body dithers away.
+    private const float FadeOutDelay = 0.3f;
+    private const float FadeOutTime = 0.8f;
+
+    // A one-shot effect on a target is brought out of its body toward the camera (its body's radius,
+    // a little more for a boxy one, and this beyond), so the body hides none of the billboard.
+    private const float TowardCamera = 0.15f;
+    private const float BodyClearance = 1.2f;
 
     // Where the beam meets the target: a little in from its surface, then out toward the camera.
     private const float ImpactInset = 0.05f;
@@ -87,8 +93,12 @@ public sealed partial class Fighter
     private float m_hitClip = -1.0f;
     private float m_dieClip = -1.0f;
 
+    /// Seconds into the fade after Die settles, or -1.
+    private float m_fadeOut = -1.0f;
+
     private bool ClipBusy =>
-        (m_stage != Stage.None) || (m_blobTime >= 0.0f) || (m_hitClip >= 0.0f) || (m_dieClip >= 0.0f);
+        (m_stage != Stage.None) || (m_blobTime >= 0.0f) || (m_hitClip >= 0.0f) || (m_dieClip >= 0.0f)
+        || (m_fadeOut >= 0.0f);
 
     /// Where a hit lands on this fighter: over its feet at its body's middle (the model's height
     /// for it, as the scene scales the model).
@@ -285,7 +295,7 @@ public sealed partial class Fighter
                 if (m_dieClip >= 0.0f)
                 {
                     m_dieClip = -1.0f;
-                    Gone(scene);
+                    m_fadeOut = 0.0f;
                 }
 
                 break;
@@ -420,6 +430,18 @@ public sealed partial class Fighter
             if (m_dieClip >= DieTimeout)
             {
                 OnClip("settled");
+            }
+        }
+
+        if (m_fadeOut >= 0.0f)
+        {
+            m_fadeOut += deltaTime;
+            float fade = Math.Clamp((m_fadeOut - FadeOutDelay) / FadeOutTime, 0.0f, 1.0f);
+            Fade(scene, m_model, fade);
+            if (fade >= 1.0f)
+            {
+                m_fadeOut = -1.0f;
+                Gone(scene);
             }
         }
     }
@@ -566,7 +588,8 @@ public sealed partial class Fighter
     {
         if (target != null)
         {
-            _ = Spawn(scene, prefab, TowardTheCamera(scene, target.HitPoint, TowardCamera));
+            _ = Spawn(scene, prefab, TowardTheCamera(scene, target.HitPoint,
+                (target.BodyRadius * BodyClearance) + TowardCamera));
         }
     }
 
