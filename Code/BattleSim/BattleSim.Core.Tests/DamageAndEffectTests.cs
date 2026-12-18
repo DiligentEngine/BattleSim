@@ -64,7 +64,7 @@ public class DamageAndEffectTests
         // Its next turn: one left. The one after: gone, said before the turn starts.
         TestBattles.TurnOf(b, 0, x => new TurnCommand(x.Actor, 0, 0));
         Assert.True(b.Unit(0).Has("hardened"));
-        b.Apply(new TurnCommand(0, 1, 1));
+        b.Apply(new TurnCommand(0, 1, 1)); // Rock Throw, its basic attack
         b.BeginTurn();
         while (b.Actor != 0)
         {
@@ -92,32 +92,39 @@ public class DamageAndEffectTests
                 return;
             }
 
-            b.Apply(new TurnCommand(b.Actor, 0, 1 - b.Actor));
+            b.Apply(new TurnCommand(b.Actor, (b.Actor == 0) ? 1 : 0, 1 - b.Actor));
         }
 
         Assert.Fail("Harden never wore off");
     }
 
     [Fact]
-    public void HardenAgainRenewsItAndDoesNotStack()
+    public void AnEffectPutOnAgainRenewsAndDoesNotStack()
     {
-        Battle b = new Battle([(0, 0, Card.Golem), (1, 0, Dummy)], 1);
+        // Harden waits out its cooldown, so a guard with none puts the same effect on twice.
+        Skill guard = new Skill("Guard", "", SkillTarget.Self, [SkillAction.Apply(Effects.Hardened)], 0);
+        Card guarder = TestBattles.Make("Guarder", 100, 10, 50, 50, guard);
+        Battle b = new Battle([(0, 0, guarder), (1, 0, Dummy)], 1);
         b.BeginTurn();
-        b.Apply(new TurnCommand(0, 2, 0));
+        b.Apply(new TurnCommand(0, 0, 0));
         TestBattles.TurnOf(b, 0, x => new TurnCommand(x.Actor, 0, 0));
-        b.Apply(new TurnCommand(0, 2, 0));
+        Assert.Equal(1, b.Unit(0).Effects[0].TurnsLeft);
+        b.Apply(new TurnCommand(0, 0, 0));
         Assert.Single(b.Unit(0).Effects);
         Assert.Equal(2, b.Unit(0).Effects[0].TurnsLeft);
-        Assert.Equal(Card.Golem.Defense + 30, b.Unit(0).Defense);
+        Assert.Equal(50 + 30, b.Unit(0).Defense);
     }
 
     [Fact]
     public void HardenTakesTheEdgeOffAHit()
     {
-        Card hitter = TestBattles.Make("Hitter", 100, 100, 0, 1, TestBattles.Hit(1));
+        // As fast as the Golem: the Golem (the first id) acts first and hardens, then the hitter.
+        Card hitter = TestBattles.Make("Hitter", 100, 100, 0, Card.Golem.Speed, TestBattles.Hit(1));
         Battle b = new Battle([(0, 0, Card.Golem), (1, 0, hitter)], 1);
-        TestBattles.TurnOf(b, 1, x => new TurnCommand(x.Actor, 2, 0));
-        Assert.True(b.Unit(0).Has("hardened"));
+        b.BeginTurn();
+        b.Apply(new TurnCommand(0, 2, 0));
+        b.BeginTurn();
+        Assert.Equal(1, b.Actor);
         Damaged d = b.Apply(new TurnCommand(1, 0, 0)).OfType<Damaged>().Single();
         Assert.Equal(100 - (Card.Golem.Defense + 30), d.Amount);
     }
@@ -125,9 +132,13 @@ public class DamageAndEffectTests
     [Fact]
     public void ADeathDropsItsEffects()
     {
-        Card hitter = TestBattles.Make("Hitter", 100, 200, 0, 1, TestBattles.Hit(5));
+        Skill flurry = new Skill("Flurry", "", SkillTarget.SingleEnemy,
+            [SkillAction.Hit(5.0f), SkillAction.Hit(5.0f), SkillAction.Hit(5.0f)], 0);
+        Card hitter = TestBattles.Make("Hitter", 100, 200, 0, Card.Golem.Speed, flurry);
         Battle b = new Battle([(0, 0, Card.Golem), (1, 0, hitter)], 1);
-        TestBattles.TurnOf(b, 1, x => new TurnCommand(x.Actor, 2, 0));
+        b.BeginTurn();
+        b.Apply(new TurnCommand(0, 2, 0));
+        b.BeginTurn();
         var events = b.Apply(new TurnCommand(1, 0, 0));
         int dropped = events.FindIndex(e => e is EffectDropped { Unit: 0 });
         Assert.True(dropped >= 0);

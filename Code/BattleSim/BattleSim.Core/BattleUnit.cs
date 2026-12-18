@@ -18,6 +18,7 @@ public sealed class ActiveEffect(StatusEffect effect, int source, int turnsLeft)
 public sealed class BattleUnit
 {
     private readonly List<ActiveEffect> m_effects = [];
+    private readonly int[] m_cooldowns;
 
     internal BattleUnit(int id, int team, int slot, Card card)
     {
@@ -27,6 +28,7 @@ public sealed class BattleUnit
         Card = card;
         MaxHp = Math.Clamp(card.Hp, 1, BattleGlobals.MaxHp);
         Hp = MaxHp;
+        m_cooldowns = new int[card.Skills.Length];
     }
 
     /// Its place in the battle's units, the id commands and events name it by.
@@ -55,6 +57,26 @@ public sealed class BattleUnit
     public int Defense => Math.Max(0, Card.Defense + Bonus(Stat.Defense));
 
     public int Speed => Math.Max(1, Card.Speed + Bonus(Stat.Speed));
+
+    /// How many more of its turns begin before skill `index` is ready (0: ready).
+    public int CooldownLeft(int index) => m_cooldowns[index];
+
+    public bool IsReady(int index) => m_cooldowns[index] == 0;
+
+    /// Skill `index` was used: it waits its cooldown.
+    internal void StartCooldown(int index) => m_cooldowns[index] = Card.Skills[index].Cooldown;
+
+    /// One of its turns begins: its skills' cooldowns count down.
+    internal void CoolDown()
+    {
+        for (int i = 0; i < m_cooldowns.Length; i++)
+        {
+            if (m_cooldowns[i] > 0)
+            {
+                m_cooldowns[i]--;
+            }
+        }
+    }
 
     public bool Has(string effectId) => m_effects.Any(e => e.Effect.Id == effectId);
 

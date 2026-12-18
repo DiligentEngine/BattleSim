@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// The AI's decision for a turn (the enemy's, and the player's side's under Auto; later a server's
-/// for a player who lets the clock run out): any of its skills, an animated model's moves being
-/// worth seeing, but not one whose effect it already has; aimed at itself for a skill on its user,
+/// for a player who lets the clock run out): any of its ready skills, the basic attack when nothing
+/// else is ready, but not one whose effect it already has; aimed at itself for a skill on its user,
 /// else at a random living enemy. Its own generator, so its choices do not move the battle's.
 public static class BattleAi
 {
@@ -13,14 +13,18 @@ public static class BattleAi
         BattleUnit actor = battle.Unit(battle.Actor);
         Skill[] skills = actor.Card.Skills;
         int skill;
-        if ((forcedSkill >= 0) && (forcedSkill < skills.Length))
+        if ((forcedSkill >= 0) && (forcedSkill < skills.Length) && actor.IsReady(forcedSkill))
         {
             skill = forcedSkill;
         }
         else
         {
             List<int> usable = Enumerable.Range(0, skills.Length)
-                .Where(i => (skills[i].Effect is not StatusEffect e) || !actor.Has(e.Id)).ToList();
+                .Where(i => actor.IsReady(i) && ((skills[i].Effect is not StatusEffect e) || !actor.Has(e.Id))).ToList();
+            if (usable.Count == 0)
+            {
+                usable = Enumerable.Range(0, skills.Length).Where(i => skills[i].IsBasic).ToList();
+            }
             skill = usable[rng.Next(usable.Count)];
         }
 

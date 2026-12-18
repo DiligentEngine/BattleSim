@@ -8,9 +8,10 @@ using System.Linq;
 ///
 /// - BeginTurn: every living unit's turn bar grows by twice its speed and the fullest acts (on a
 ///   tie, the first in id order: side 0 first, then by row; the original's rule). The actor's
-///   effects count down as its turn begins.
-/// - Apply(command): the actor's skill, checked (Check), its actions resolved in order on the
-///   seeded generator; the actor's bar back to nought; the battle over when a side is all dead.
+///   skills' cooldowns and its effects count down as its turn begins.
+/// - Apply(command): the actor's skill, checked (Check: its turn, a ready skill, a fit target),
+///   its actions resolved in order on the seeded generator; the skill's cooldown started; the
+///   actor's bar back to nought; the battle over when a side is all dead.
 ///
 /// Each returns what it decided as events (BattleEvents.cs) for the game to show. From its seed and
 /// its commands (Commands) a battle replays exactly.
@@ -83,6 +84,7 @@ public sealed class Battle
         }
 
         Actor = actor.Id;
+        actor.CoolDown();
         foreach (StatusEffect dropped in actor.CountDown())
         {
             events.Add(new EffectDropped(actor.Id, dropped));
@@ -109,6 +111,11 @@ public sealed class Battle
         if ((command.Skill < 0) || (command.Skill >= actor.Card.Skills.Length))
         {
             return "no such skill";
+        }
+
+        if (!actor.IsReady(command.Skill))
+        {
+            return "that skill is cooling down";
         }
 
         if ((command.Target < 0) || (command.Target >= m_units.Count))
@@ -159,6 +166,7 @@ public sealed class Battle
         }
 
         events.Insert(0, new SkillUsed(actor.Id, command.Skill, aimed.Id, reached));
+        actor.StartCooldown(command.Skill);
         actor.TurnBar = 0;
         Actor = -1;
         Turns++;

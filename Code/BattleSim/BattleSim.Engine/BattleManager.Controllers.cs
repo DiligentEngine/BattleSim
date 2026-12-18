@@ -14,15 +14,15 @@ public sealed partial class BattleManager
         void TurnEnded(Fighter actor);
     }
 
-    /// The player's hand: the actor's skills on the HUD (the first chosen, as the original chose
-    /// it), a click on a skill choosing it and a click on a target using it.
+    /// The player's hand: the actor's skills on the HUD (the first ready one chosen, as the original
+    /// chose its first), a click on a ready skill choosing it and a click on a target using it.
     private sealed class PlayerController(BattleManager battle) : ITurnController
     {
         public void TurnStarted(Fighter actor)
         {
             battle.SetPhase(Phase.Choosing);
             battle.ShowSkills(actor);
-            battle.Choose(0);
+            battle.Choose(battle.FirstReady(actor));
         }
 
         public void TurnUpdate(Scene scene, Fighter actor, float deltaTime) => battle.Point(scene);

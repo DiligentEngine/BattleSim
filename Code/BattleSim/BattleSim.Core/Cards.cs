@@ -61,15 +61,22 @@ public sealed record SkillAction(ActionKind Kind, ActionTarget Target, float Val
 
 /// A skill (the original's Skill): its name, its description, whom it is aimed at, and its
 /// actions in order. The icon id is the original's frame in its skill sheet, kept for the record.
-public sealed record Skill(string Name, string Description, SkillTarget Target, SkillAction[] Actions, int IconId)
+///
+/// Cooldown: it is ready every Cooldown of its user's own turns (used on one turn, ready again
+/// Cooldown turns later); 0 is a basic attack, always ready. Every card has one, so a unit always
+/// has something to do.
+public sealed record Skill(string Name, string Description, SkillTarget Target, SkillAction[] Actions, int IconId,
+    int Cooldown = 0)
 {
     /// A skill of one hit of `modifier` times the attack (the original's every skill).
-    public Skill(string name, string description, SkillTarget target, float modifier, int iconId)
+    public Skill(string name, string description, SkillTarget target, float modifier, int iconId, int cooldown = 0)
         : this(name, description, target,
             [SkillAction.Hit(modifier, (target == SkillTarget.AllEnemies) ? ActionTarget.AllEnemies : ActionTarget.Aimed)],
-            iconId)
+            iconId, cooldown)
     {
     }
+
+    public bool IsBasic => Cooldown == 0;
 
     /// Its first hit's modifier, for its description (0 for a skill that deals nothing).
     public float Modifier => Actions.FirstOrDefault(a => a.Kind == ActionKind.Damage)?.Value ?? 0.0f;
@@ -101,55 +108,58 @@ public static class Effects
         new StatusEffect("hardened", "Hardened", Stat.Defense, 30, 2);
 }
 
-/// A fighter's card (the original's Card and its five subclasses in Cards/): base stats and four
-/// skills, with the original's numbers, names and modifiers.
+/// A fighter's card (the original's Card and its five subclasses in Cards/): base stats and up to
+/// four skills, its basic attack (cooldown 0) among them. The numbers began as the original's and
+/// are tuned with the battle simulator (BattleSim.Core.Tests' BalanceTests): in random 3-against-3
+/// battles of the roster with the AI on both sides, no card should win much more than half.
 public sealed record Card(string Name, int Hp, int Attack, int Defense, int Speed, Skill[] Skills)
 {
-    private const string CrushText = "Deals a heavy blow to the target.";
-
-    private static Skill Crush(int icon) =>
-        new Skill("Crush", CrushText, SkillTarget.SingleEnemy, 2.0f, icon);
-
-    /// Pip, the little dragon, in Julius's place (Julius's numbers): the first of the roster the
-    /// new models bring, which replace the original's cards one by one as they are made.
-    public static readonly Card Pip = new Card("Pip", 150, 50, 50, 50,
+    /// Pip, the little dragon, in Julius's place (a quick striker): Slash its basic attack, Bite
+    /// every other turn, the Dragon Beam its big one.
+    public static readonly Card Pip = new Card("Pip", 160, 50, 30, 50,
     [
-        new Skill("Slash", "Rakes the enemy with its claws.", SkillTarget.SingleEnemy, 2.0f, 3),
-        new Skill("Bite", "Bites the enemy.", SkillTarget.SingleEnemy, 2.2f, 7),
+        new Skill("Slash", "Rakes the enemy with its claws.", SkillTarget.SingleEnemy, 1.6f, 3),
+        new Skill("Bite", "Bites the enemy.", SkillTarget.SingleEnemy, 2.0f, 7, cooldown: 2),
         new Skill("Dragon Beam", "Charges a beam of fire and lets it loose on the enemy.",
-            SkillTarget.SingleEnemy, 3.0f, 8),
+            SkillTarget.SingleEnemy, 2.8f, 8, cooldown: 3),
     ]);
 
-    public static readonly Card Thor = new Card("Thor", 140, 55, 55, 55,
+    /// Thor (a placeholder model; a bruiser): Crush, and Ragnarok on every enemy, which is rare.
+    public static readonly Card Thor = new Card("Thor", 180, 50, 38, 42,
     [
+        new Skill("Crush", "Deals a heavy blow to the target.", SkillTarget.SingleEnemy, 1.8f, 13),
         new Skill("Ragnarok", "Attacks all enemies with brimstone and fire.",
-            SkillTarget.AllEnemies, 3.0f, 6),
-        Crush(13), Crush(14), Crush(15),
+            SkillTarget.AllEnemies, 1.4f, 6, cooldown: 4),
     ]);
 
-    /// The Slime, now animated: the original's Lick became Bounce (its modifier kept), and its
-    /// three Crushes one Goo Spit.
-    public static readonly Card Slime = new Card("Slime", 100, 35, 35, 35,
+    /// The Slime: the original's Lick became Bounce (its modifier kept), and its three Crushes one
+    /// Goo Spit.
+    public static readonly Card Slime = new Card("Slime", 195, 46, 36, 46,
     [
-        new Skill("Bounce", "Bounces into the enemy.", SkillTarget.SingleEnemy, 1.5f, 4),
-        new Skill("Goo Spit", "Spits a glob of goo at the enemy.", SkillTarget.SingleEnemy, 2.0f, 10),
+        new Skill("Bounce", "Bounces into the enemy.", SkillTarget.SingleEnemy, 1.7f, 4),
+        new Skill("Goo Spit", "Spits a glob of goo at the enemy.", SkillTarget.SingleEnemy, 2.3f, 10, cooldown: 2),
     ]);
 
-    /// The Rune Golem, now animated: Ground Slam shakes every enemy, Rock Throw flings a fist at one.
-    /// Harden guards it: defense up for its next two turns.
-    public static readonly Card Golem = new Card("Golem", 120, 45, 50, 25,
+    /// The Rune Golem: Ground Slam shakes every enemy, Rock Throw (its basic attack) flings a fist at
+    /// one, Harden guards it: defense up for its next two turns.
+    public static readonly Card Golem = new Card("Golem", 220, 48, 52, 30,
     [
-        new Skill("Ground Slam", "Hammers the ground: a quake under every enemy.", SkillTarget.AllEnemies, 1.5f, 5),
-        new Skill("Rock Throw", "Flings a stone fist at the enemy.", SkillTarget.SingleEnemy, 2.2f, 16),
+        new Skill("Ground Slam", "Hammers the ground: a quake under every enemy.", SkillTarget.AllEnemies, 1.2f, 5,
+            cooldown: 3),
+        new Skill("Rock Throw", "Flings a stone fist at the enemy.", SkillTarget.SingleEnemy, 1.8f, 16),
         new Skill("Harden", "Hardens its stone: defense up for two turns.", SkillTarget.Self,
-            [SkillAction.Apply(Effects.Hardened)], 17),
+            [SkillAction.Apply(Effects.Hardened)], 17, Cooldown: 3),
     ]);
 
-    public static readonly Card Bat = new Card("Bat", 100, 40, 25, 40,
+    /// The Bat (no model yet; fast and fragile).
+    public static readonly Card Bat = new Card("Bat", 150, 54, 24, 60,
     [
-        new Skill("Bite", "Bites the enemy to inflict damage.", SkillTarget.SingleEnemy, 1.1f, 2),
-        Crush(19), Crush(20), Crush(21),
+        new Skill("Bite", "Bites the enemy to inflict damage.", SkillTarget.SingleEnemy, 1.6f, 2),
+        new Skill("Crush", "Deals a heavy blow to the target.", SkillTarget.SingleEnemy, 2.2f, 19, cooldown: 2),
     ]);
+
+    /// The cards the roster has, for the simulator.
+    public static readonly Card[] Roster = [Pip, Thor, Slime, Golem, Bat];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -167,7 +177,7 @@ public static class BattleGlobals
 {
     public const int MinDamage = 5;
     public const int MaxDamage = 200;
-    public const int MaxHp = 300;
+    public const int MaxHp = 999;
 
     /// What a hit of `damage` takes from a target of `defense` (the original's GetDamageReceived).
     public static int DamageReceived(int damage, int defense) =>

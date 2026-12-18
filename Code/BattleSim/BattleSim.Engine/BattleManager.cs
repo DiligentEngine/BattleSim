@@ -364,6 +364,11 @@ public sealed partial class BattleManager : SceneBehavior
             return;
         }
 
+        if (!UnitOf(actor).IsReady(index))
+        {
+            return; // cooling down: its button shows how long
+        }
+
         m_skill = index;
         Skill skill = actor.Card.Skills[index];
         for (int i = 0; i < 4; i++)
@@ -395,6 +400,11 @@ public sealed partial class BattleManager : SceneBehavior
                 + effect.Turns.ToString(CultureInfo.InvariantCulture) + " turns"
             : "x" + skill.Modifier.ToString("0.#", CultureInfo.InvariantCulture)
                 + ((skill.Target == SkillTarget.AllEnemies) ? ", all enemies" : ", one enemy");
+        if (!skill.IsBasic)
+        {
+            terms += ", ready every " + skill.Cooldown.ToString(CultureInfo.InvariantCulture) + " turns";
+        }
+
         SetText("skill-desc", skill.Name + ": " + skill.Description + "  (" + terms + ")");
         SetText("hint", skill.Target switch
         {
@@ -580,12 +590,27 @@ public sealed partial class BattleManager : SceneBehavior
                 b.Displayed = has;
                 if (has)
                 {
-                    b.Text = actor.Card.Skills[i].Name;
+                    // A skill cooling down: greyed, with the turns until it is ready.
+                    int left = UnitOf(actor).CooldownLeft(i);
+                    b.Text = actor.Card.Skills[i].Name
+                        + ((left > 0) ? " (" + left.ToString(CultureInfo.InvariantCulture) + ")" : "");
                     b.Icon = Icons.ForSkill(actor.Card.Skills[i].Name);
+                    if (left > 0)
+                    {
+                        b.AddClass("cooling");
+                    }
+                    else
+                    {
+                        b.RemoveClass("cooling");
+                    }
                 }
             }
         }
     }
+
+    /// The first of `actor`'s skills that is ready (its basic attack at the latest).
+    private int FirstReady(Fighter actor) =>
+        Enumerable.Range(0, actor.Card.Skills.Length).First(i => UnitOf(actor).IsReady(i));
 
     private void HideSkills()
     {
