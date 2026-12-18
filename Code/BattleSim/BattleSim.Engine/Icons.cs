@@ -30,4 +30,11 @@ public static class Icons
         "Harden" => IconHarden,
         _ => "",
     };
+
+    /// A status effect's icon, by its id ("" for one it has none for).
+    public static string ForEffect(StatusEffect effect) => effect.Id switch
+    {
+        "hardened" => IconStatusDefenseUp,
+        _ => effect.IsDebuff ? IconStatusAttackDown : IconStatusDefenseUp,
+    };
 }

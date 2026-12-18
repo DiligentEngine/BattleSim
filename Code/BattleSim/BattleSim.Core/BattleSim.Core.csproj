@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The battle's rules with nothing of the engine in them: cards, skills and their actions,
+       status effects, the Battle (turns, commands, events), its seeded generator and the AI. The
+       game's Engine part shows what it decides; a server (a plain console project) and tests can
+       reference this alone. -->
+
+</Project>

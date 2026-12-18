@@ -79,8 +79,13 @@ stronger (Ragnarok alone fells both slimes), as it was in the original once its 
 
 - `Project.xml`: the start scene (Title), the run behaviour (BattleSimGame), the GUI sheet and font,
   and the render target (1280x720, letterboxed).
-- `Code/BattleSim/`: the game's plugin package; `BattleSim.Engine/` holds the behaviours
-  (`Fighter`, `BattleManager`, `BattleSimGame`) and the cards (`Cards.cs`).
+- `Code/BattleSim/`: the game's plugin package.
+  - `BattleSim.Core/`: the battle's rules with no engine in them: cards, skills as lists of
+    actions, status effects, `Battle` (turns, commands checked and applied, events out), its seeded
+    generator (`BattleRng`) and the AI (`BattleAi`). From a seed and its commands a battle replays
+    exactly. A server (a plain console project) or tests reference this alone.
+  - `BattleSim.Engine/`: the Engine part, which references the core and shows it: the behaviours
+    (`Fighter`, `BattleManager` and its turn controllers, `BattleSimGame`), moves, clips and icons.
 - `Sources/`, `Content/`: the imported sources and the asset envelopes: the primitive meshes, the
   materials, the models (prefabs), the environment profile, the two scenes, the screens.
 - `Tools/`: the authoring scripts (see `Tools/README.md`).

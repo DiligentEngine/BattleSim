@@ -14,7 +14,9 @@ using Action = System.Action;
 using Random = System.Random;
 
 /// BattleManager: the battle scene's behaviour (its Level), the original's BattleManager, its
-/// player and AI controllers and its BattleScript, over the scene's six Fighters.
+/// player and AI controllers and its BattleScript, over the scene's six Fighters. The rules are
+/// BattleSim.Core's Battle: this asks it for each turn, hands it each turn's command, and plays
+/// the events it returns on the Fighters (the attack's move, then the hits where it lands).
 ///
 /// - Turns: at every turn's end each living fighter's turn bar grows by twice its speed, and the
 ///   fighter with the fullest bar acts (on a tie, the player's team first, then by row), its bar
@@ -79,6 +81,14 @@ public sealed partial class BattleManager : SceneBehavior
     [BehaviorProperty]
     private string m_actorName = "";
 
+    /// The battle's seed (0, the default: a new one each battle), and the one it used, for a
+    /// playtest to replay. With the commands, a battle's seed is the whole battle.
+    [BehaviorProperty]
+    private int m_seed;
+
+    [BehaviorProperty]
+    private int m_seedUsed;
+
     /// The hit points of the player's team and the enemy's, for a playtest.
     [BehaviorProperty]
     private int m_playerHp;
@@ -97,8 +107,11 @@ public sealed partial class BattleManager : SceneBehavior
 
     private const int ExpectedFighters = 6;
 
+    // The fighters in the battle's unit order (side, then row): a fighter's index is its unit's id.
     private readonly List<Fighter> m_fighters = [];
     private readonly Random m_random = new Random();
+    private Battle? m_battle;
+    private BattleRng m_aiRng = new BattleRng(1);
     private Phase m_phase = Phase.Starting;
     private float m_wait;
     private Fighter? m_actor;
@@ -150,6 +163,7 @@ public sealed partial class BattleManager : SceneBehavior
                         return;
                     }
 
+                    StartBattle();
                     PickArena(scene);
                     ShowHud();
                     m_wait = m_intro;
@@ -211,27 +225,36 @@ public sealed partial class BattleManager : SceneBehavior
             .ThenBy(f => f.Slot));
     }
 
+    /// The battle over the gathered fighters, seeded by `seed` or afresh.
+    private void StartBattle()
+    {
+        int seed = (m_seed != 0) ? m_seed : (Environment.TickCount & int.MaxValue) | 1;
+        m_seedUsed = seed;
+        m_battle = new Battle(m_fighters.Select(f => (f.Team, f.Slot, f.Card)), (ulong)seed);
+        m_aiRng = new BattleRng((ulong)seed ^ 0xA1A1A1A1UL);
+        for (int i = 0; i < m_fighters.Count; i++)
+        {
+            m_fighters[i].UnitId = i; // the battle sorts its units as m_fighters is sorted
+        }
+    }
+
+    private BattleUnit UnitOf(Fighter f) => m_battle!.Unit(f.UnitId);
+
     private IEnumerable<Fighter> Living(int team) =>
-        m_fighters.Where(f => (f.Team == team) && !f.IsDead);
+        m_fighters.Where(f => (f.Team == team) && !UnitOf(f).IsDead);
 
     private void NextTurn()
     {
-        // The original's UpdateTurnBars, then its GetCurrentTurnBattleCard: the fullest bar acts,
-        // the first in the list on a tie.
-        List<Fighter> living = m_fighters.Where(f => !f.IsDead).ToList();
-        foreach (Fighter f in living)
-        {
-            f.TurnBar += f.Card.Speed * 2;
-        }
-
-        Fighter actor = living.OrderByDescending(f => f.TurnBar).First();
-        float most = MathF.Max(1.0f, actor.TurnBar);
+        Battle battle = m_battle!;
+        Show(battle.BeginTurn());
+        Fighter actor = m_fighters[battle.Actor];
+        float most = MathF.Max(1.0f, UnitOf(actor).TurnBar);
         foreach (Fighter f in m_fighters)
         {
-            f.ShowTurnShare(f.IsDead ? 0.0f : f.TurnBar / most);
+            BattleUnit u = UnitOf(f);
+            f.ShowTurnShare(u.IsDead ? 0.0f : u.TurnBar / most);
         }
 
-        actor.BeginTurn(); // a guard counts down as its turn begins
         m_actor = actor;
         m_actorName = (actor.IsPlayer ? "Ally " : "Enemy ") + actor.Name
             + (actor.Slot + 1).ToString(CultureInfo.InvariantCulture);
@@ -255,16 +278,13 @@ public sealed partial class BattleManager : SceneBehavior
             m_control?.TurnEnded(actor);
             m_control = null;
             actor.SetTurn(false);
-            actor.TurnBar = 0;
         }
 
         m_actor = null;
-        m_turns++;
-        bool playerAlive = Living(0).Any();
-        bool enemyAlive = Living(1).Any();
-        if (!playerAlive || !enemyAlive)
+        m_turns = m_battle!.Turns;
+        if (m_battle.IsOver)
         {
-            m_won = playerAlive;
+            m_won = m_battle.Winner == 0;
             SetPhase(Phase.Over);
             HideSkills();
             SetText("turn-label", m_won ? "Victory!" : "Defeat...");
@@ -281,21 +301,21 @@ public sealed partial class BattleManager : SceneBehavior
         NextTurn();
     }
 
-    /// `actor` uses its skill `index` on `target` (and, for a skill for all, on every living
-    /// enemy): its attack (Fighter.Attack: a placeholder's lunge, an animated model's move), the
-    /// hits landing where it lands.
-    private void Use(Fighter actor, int index, Fighter target)
+    /// Plays `command` (from whichever controller decided it): the battle works out what happens,
+    /// the actor's move plays toward its target, and what happened shows where the move lands.
+    private void Submit(TurnCommand command)
     {
-        Skill skill = actor.Card.Skills[index];
-        if (skill.Target == SkillTarget.Self)
+        Battle battle = m_battle!;
+        if (battle.Check(command) != null)
         {
-            Guard(actor, index, skill);
             return;
         }
 
-        List<Fighter> targets = (skill.Target == SkillTarget.AllEnemies)
-            ? Living(target.Team).ToList()
-            : [target];
+        List<BattleEvent> events = battle.Apply(command);
+        Fighter actor = m_fighters[command.Actor];
+        Fighter target = m_fighters[command.Target];
+        Skill skill = actor.Card.Skills[command.Skill];
+        List<Fighter> reached = events.OfType<SkillUsed>().First().Targets.Select(id => m_fighters[id]).ToList();
         foreach (Fighter f in m_fighters)
         {
             f.SetTargetable(false);
@@ -304,28 +324,33 @@ public sealed partial class BattleManager : SceneBehavior
         HideSkills();
         SetPhase(Phase.Acting);
         SetText("hint", actor.Name + " uses " + skill.Name + "!");
-        int damage = BattleGlobals.DamageDealt(actor.Card.Attack, skill.Modifier);
-        actor.Attack(index, target, targets, () =>
-        {
-            foreach (Fighter t in targets)
-            {
-                _ = t.TakeDamage(damage);
-            }
-        });
+        actor.Attack(command.Skill, target, reached, () => Show(events));
     }
 
-    // A skill on its user: its move on itself, the guard taking hold where it lands.
-    private void Guard(Fighter actor, int index, Skill skill)
+    /// The battle's events on the fighters: hits, heals, effects (deaths are hits to nought).
+    private void Show(List<BattleEvent> events)
     {
-        foreach (Fighter f in m_fighters)
+        foreach (BattleEvent e in events)
         {
-            f.SetTargetable(false);
-        }
+            switch (e)
+            {
+                case Damaged d:
+                    m_fighters[d.Unit].ShowHit(d.Amount, d.HpAfter);
+                    break;
 
-        HideSkills();
-        SetPhase(Phase.Acting);
-        SetText("hint", actor.Name + " uses " + skill.Name + "!");
-        actor.Attack(index, actor, [actor], () => actor.Guard(skill.DefenseUp, skill.Turns));
+                case Healed h:
+                    m_fighters[h.Unit].ShowHeal(h.Amount, h.HpAfter);
+                    break;
+
+                case EffectApplied a:
+                    m_fighters[a.Unit].ShowEffects(UnitOf(m_fighters[a.Unit]).Effects);
+                    break;
+
+                case EffectDropped d:
+                    m_fighters[d.Unit].ShowEffects(UnitOf(m_fighters[d.Unit]).Effects);
+                    break;
+            }
+        }
     }
 
     // ---- the player's choice ----
@@ -364,9 +389,10 @@ public sealed partial class BattleManager : SceneBehavior
             f.SetTargetable(CanTarget(actor, skill, f));
         }
 
-        string terms = (skill.Target == SkillTarget.Self)
-            ? "defense +" + skill.DefenseUp.ToString(CultureInfo.InvariantCulture) + ", "
-                + skill.Turns.ToString(CultureInfo.InvariantCulture) + " turns"
+        string terms = (skill.Effect is StatusEffect effect)
+            ? effect.Stat.ToString().ToLowerInvariant() + " " + ((effect.Amount >= 0) ? "+" : "")
+                + effect.Amount.ToString(CultureInfo.InvariantCulture) + ", "
+                + effect.Turns.ToString(CultureInfo.InvariantCulture) + " turns"
             : "x" + skill.Modifier.ToString("0.#", CultureInfo.InvariantCulture)
                 + ((skill.Target == SkillTarget.AllEnemies) ? ", all enemies" : ", one enemy");
         SetText("skill-desc", skill.Name + ": " + skill.Description + "  (" + terms + ")");
@@ -412,28 +438,6 @@ public sealed partial class BattleManager : SceneBehavior
         m_arenaShown = scene.GetEntityName(chosen);
     }
 
-    /// The skill an enemy uses (the original always used its first): any of them, an animated
-    /// model's moves being worth seeing, but not a guard it already has; `aiSkill` when set.
-    private int AiSkill(Fighter actor)
-    {
-        Skill[] skills = actor.Card.Skills;
-        if (!actor.IsPlayer && (m_aiSkill >= 0) && (m_aiSkill < skills.Length))
-        {
-            return m_aiSkill;
-        }
-
-        List<int> usable = Enumerable.Range(0, skills.Length)
-            .Where(i => (skills[i].Target != SkillTarget.Self) || (actor.GuardTurns == 0)).ToList();
-        return usable[m_random.Next(usable.Count)];
-    }
-
-    /// A random living fighter of the other side's, or null.
-    private Fighter? AiTarget(Fighter actor)
-    {
-        List<Fighter> targets = Living(actor.Team == 0 ? 1 : 0).ToList();
-        return (targets.Count > 0) ? targets[m_random.Next(targets.Count)] : null;
-    }
-
     // ---- the pointer ----
 
     /// On the player's turn: the enemy under the pointer lit, and used on when Pick is pressed.
@@ -460,8 +464,8 @@ public sealed partial class BattleManager : SceneBehavior
     }
 
     /// Whether `actor`'s `skill` can be aimed at `f`: a living enemy, or itself for a skill on its user.
-    private static bool CanTarget(Fighter actor, Skill skill, Fighter f) =>
-        !f.IsDead && ((skill.Target == SkillTarget.Self) ? ReferenceEquals(f, actor) : (f.Team != actor.Team));
+    private bool CanTarget(Fighter actor, Skill skill, Fighter f) =>
+        Battle.CanAim(UnitOf(actor), skill, UnitOf(f));
 
     private void Hover(Fighter? over)
     {
@@ -485,7 +489,7 @@ public sealed partial class BattleManager : SceneBehavior
             return;
         }
 
-        Use(actor, m_skill, picked);
+        Submit(new TurnCommand(actor.UnitId, m_skill, picked.UnitId));
     }
 
     // ---- the HUD ----
@@ -619,7 +623,10 @@ public sealed partial class BattleManager : SceneBehavior
 
     private void Tally()
     {
-        m_playerHp = m_fighters.Where(f => f.Team == 0).Sum(f => f.Hp);
-        m_enemyHp = m_fighters.Where(f => f.Team == 1).Sum(f => f.Hp);
+        if (m_battle != null)
+        {
+            m_playerHp = m_battle.Units.Where(u => u.Team == 0).Sum(u => u.Hp);
+            m_enemyHp = m_battle.Units.Where(u => u.Team == 1).Sum(u => u.Hp);
+        }
     }
 }

@@ -1,0 +1,35 @@
+using System.Collections.Generic;
+using System.Linq;
+
+/// The AI's decision for a turn (the enemy's, and the player's side's under Auto; later a server's
+/// for a player who lets the clock run out): any of its skills, an animated model's moves being
+/// worth seeing, but not one whose effect it already has; aimed at itself for a skill on its user,
+/// else at a random living enemy. Its own generator, so its choices do not move the battle's.
+public static class BattleAi
+{
+    /// `forcedSkill` (a playtest's) is used whenever the actor has it.
+    public static TurnCommand Choose(Battle battle, BattleRng rng, int forcedSkill = -1)
+    {
+        BattleUnit actor = battle.Unit(battle.Actor);
+        Skill[] skills = actor.Card.Skills;
+        int skill;
+        if ((forcedSkill >= 0) && (forcedSkill < skills.Length))
+        {
+            skill = forcedSkill;
+        }
+        else
+        {
+            List<int> usable = Enumerable.Range(0, skills.Length)
+                .Where(i => (skills[i].Effect is not StatusEffect e) || !actor.Has(e.Id)).ToList();
+            skill = usable[rng.Next(usable.Count)];
+        }
+
+        if (skills[skill].Target == SkillTarget.Self)
+        {
+            return new TurnCommand(actor.Id, skill, actor.Id);
+        }
+
+        List<BattleUnit> enemies = battle.Enemies(actor).ToList();
+        return new TurnCommand(actor.Id, skill, enemies[rng.Next(enemies.Count)].Id);
+    }
+}

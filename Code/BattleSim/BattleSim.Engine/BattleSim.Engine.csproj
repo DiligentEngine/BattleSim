@@ -14,6 +14,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The battle's rules, shared with a server and tests. -->
+    <ProjectReference Include="../BattleSim.Core/BattleSim.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Diligent.Game" Version="$(DiligentVersion)" />
     <PackageReference Include="Particles.Engine" Version="$(DiligentVersion)" />
   </ItemGroup>

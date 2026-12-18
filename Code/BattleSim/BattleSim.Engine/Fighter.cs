@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Diligent.Behavior;
 using Diligent.Core;
 using Diligent.Engine.GUI;
@@ -102,7 +103,8 @@ public sealed partial class Fighter : EntityBehavior
         private set => m_hpNow = value;
     }
 
-    public int TurnBar { get; set; }
+    /// Its unit in the battle (Battle.Units), which decides everything it shows.
+    public int UnitId { get; set; } = -1;
 
     public bool IsDead => Hp <= 0;
 
@@ -133,7 +135,6 @@ public sealed partial class Fighter : EntityBehavior
         Card = Card.Named(m_card);
         BaseHp = Card.Hp;
         Hp = Math.Clamp(Card.Hp, 0, BattleGlobals.MaxHp);
-        TurnBar = 0;
         m_time = m_slot * 0.9f + m_team * 0.4f;
         m_model = scene.FindChildByName(Entity, "Model");
         m_plate = scene.FindChildByName(Entity, "Plate");
@@ -166,36 +167,52 @@ public sealed partial class Fighter : EntityBehavior
 
     // ---- what the battle asks of it ----
 
-    /// Takes a hit of `damage` (before its defense): the hit points it lost.
-    public int TakeDamage(int damage)
+    /// Shows a hit the battle dealt: `taken` off, `hpAfter` left (nought: it dies).
+    public void ShowHit(int taken, int hpAfter)
     {
-        int taken = BattleGlobals.DamageReceived(damage, Card.Defense + DefenseBonus);
-        Hp = Math.Clamp(Hp - taken, 0, BattleGlobals.MaxHp);
+        Hp = Math.Clamp(hpAfter, 0, BattleGlobals.MaxHp);
+        ShowNumber("-" + taken.ToString(CultureInfo.InvariantCulture), false);
         m_hit = 0.0f;
-        m_number = 0.0f;
-        if (Plate("dmg") is Label number)
-        {
-            number.Text = "-" + taken.ToString(CultureInfo.InvariantCulture);
-        }
-
         if (IsDead)
         {
-            DropGuard();
+            ShowEffects([]);
         }
 
         if (m_moves != null)
         {
             m_hit = -1.0f;
             ClipHit(IsDead);
-            return taken;
+            return;
         }
 
         if (IsDead)
         {
             m_death = 0.0f;
         }
+    }
 
-        return taken;
+    /// Shows a heal the battle gave: `amount` back, `hpAfter` now.
+    public void ShowHeal(int amount, int hpAfter)
+    {
+        Hp = Math.Clamp(hpAfter, 0, BattleGlobals.MaxHp);
+        ShowNumber("+" + amount.ToString(CultureInfo.InvariantCulture), true);
+    }
+
+    private void ShowNumber(string text, bool heal)
+    {
+        m_number = 0.0f;
+        if (Plate("dmg") is Label number)
+        {
+            number.Text = text;
+            if (heal)
+            {
+                number.AddClass("heal");
+            }
+            else
+            {
+                number.RemoveClass("heal");
+            }
+        }
     }
 
     /// Lunges at `target` (a point on the ground) and back; `impact` is called at the far end.
@@ -282,50 +299,36 @@ public sealed partial class Fighter : EntityBehavior
         _ => "hp-critical",
     };
 
-    // The status icons under its name (the plate's status-0..2 slots): what holds now, in order.
+    // The status icons under its name (the plate's status-0..2 slots), and a buff's glow round it.
     private const int StatusSlots = 3;
 
-    private void ShowStatuses()
-    {
-        List<string> shown = [];
-        if (GuardTurns > 0)
-        {
-            shown.Add(Icons.IconStatusDefenseUp);
-        }
+    private EntityHandle m_aura = EntityHandle.Invalid;
 
+    /// Shows the effects it holds now: their icons on its card, the card's border while a buff
+    /// holds, and the glow round it (Moveset.FxGuardAura) while one does.
+    public void ShowEffects(IReadOnlyList<ActiveEffect> effects)
+    {
         for (int i = 0; i < StatusSlots; i++)
         {
             if (Plate("status-" + i.ToString(CultureInfo.InvariantCulture)) is Image slot)
             {
-                slot.Displayed = i < shown.Count;
-                if (i < shown.Count)
+                slot.Displayed = i < effects.Count;
+                if (i < effects.Count)
                 {
-                    slot.Source = shown[i];
+                    slot.Source = Icons.ForEffect(effects[i].Effect);
                 }
             }
         }
-    }
 
-    // ---- its guard (a skill on itself) ----
-
-    /// Defense its guard adds, and how many more of its turns begin before the guard drops.
-    public int DefenseBonus { get; private set; }
-
-    public int GuardTurns { get; private set; }
-
-    private EntityHandle m_aura = EntityHandle.Invalid;
-
-    /// Guards it: defense up by `amount` until `turns` of its own turns have begun (a second guard
-    /// renews the first; they do not stack). Its plate shows it, and a glow surrounds it.
-    public void Guard(int amount, int turns)
-    {
-        DefenseBonus = amount;
-        GuardTurns = turns;
-        SetClass("guarded", true);
-        ShowStatuses();
-
+        bool buffed = effects.Any(e => !e.Effect.IsDebuff);
+        SetClass("guarded", buffed);
         Scene? scene = Scene;
-        if ((scene != null) && !m_aura.IsAssigned && (Moveset.FxGuardAura != Guid.Empty))
+        if (scene == null)
+        {
+            return;
+        }
+
+        if (buffed && !m_aura.IsAssigned && (Moveset.FxGuardAura != Guid.Empty))
         {
             m_aura = scene.GetSystem<PrefabSpawnSystem>()?.Spawn(Moveset.FxGuardAura, HitPoint)
                 ?? EntityHandle.Invalid;
@@ -334,36 +337,15 @@ public sealed partial class Fighter : EntityBehavior
                 scene.SetParent(m_aura, Entity, true); // it moves with the fighter
             }
         }
-    }
-
-    /// One of its turns begins: a guard counts down, and drops at its last.
-    public void BeginTurn()
-    {
-        if (GuardTurns <= 0)
+        else if (!buffed && m_aura.IsAssigned)
         {
-            return;
-        }
+            if (scene.IsValid(m_aura))
+            {
+                scene.DestroyEntity(m_aura);
+            }
 
-        GuardTurns--;
-        if (GuardTurns == 0)
-        {
-            DropGuard();
+            m_aura = EntityHandle.Invalid;
         }
-    }
-
-    private void DropGuard()
-    {
-        DefenseBonus = 0;
-        GuardTurns = 0;
-        SetClass("guarded", false);
-        ShowStatuses();
-        Scene? scene = Scene;
-        if (m_aura.IsAssigned && (scene != null) && scene.IsValid(m_aura))
-        {
-            scene.DestroyEntity(m_aura);
-        }
-
-        m_aura = EntityHandle.Invalid;
     }
 
     private void SetClass(string name, bool on)
@@ -600,7 +582,7 @@ public sealed partial class Fighter : EntityBehavior
         m_wired = true;
         root.AddClass(m_size);
         root.AddClass(IsPlayer ? "ally" : "enemy");
-        ShowStatuses(); // none yet: the slots hidden
+        ShowEffects([]); // none yet: the slots hidden
         if (root.FindElement("name") is Label name)
         {
             name.Text = Card.Name;

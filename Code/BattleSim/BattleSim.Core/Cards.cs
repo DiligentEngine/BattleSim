@@ -1,21 +1,105 @@
 using System;
+using System.Linq;
 
-/// Who a skill hits (the original's SkillTarget; only the two the cards use are played).
+/// Who a skill is aimed at (the original's SkillTarget): what the player clicks, the AI picks
+/// and the move plays toward. What it then does is its actions'.
 public enum SkillTarget
 {
     SingleEnemy,
     AllEnemies,
 
-    /// Its user (a guard: DefenseUp for Turns of its own turns).
+    /// Its user (a guard).
     Self,
 }
 
-/// A skill (the original's Skill): its name, its description, who it hits, and its modifier, the
-/// attack's multiplier. The icon id is the original's frame in its skill sheet, kept for the
-/// record: the buttons here show the skill's name. A skill on its user (Self) deals nothing: it
-/// raises its user's defense by DefenseUp until Turns of its own turns have begun.
-public sealed record Skill(string Name, string Description, SkillTarget Target, float Modifier,
-    int IconId, int DefenseUp = 0, int Turns = 0);
+/// Whom one of a skill's actions acts on.
+public enum ActionTarget
+{
+    /// The one the skill is aimed at (for a skill on all enemies: every living enemy).
+    Aimed,
+    AllEnemies,
+    Caster,
+    AllAllies,
+    RandomEnemy,
+}
+
+public enum ActionKind
+{
+    Damage,
+    Heal,
+
+    /// Puts a status effect (Effect) on.
+    ApplyEffect,
+}
+
+/// What an action's Value is a share of.
+public enum ActionScale
+{
+    CasterAttack,
+    CasterMaxHp,
+    TargetMaxHp,
+
+    /// The damage the skill's actions before it dealt.
+    DamageDealt,
+
+    /// Value itself.
+    Flat,
+}
+
+/// One step of a skill (the old GameOfCards' SkillAction): on whom, what, how much (Value times
+/// its Scale), with what chance (rolled on the battle's seeded generator), and for ApplyEffect
+/// the effect. "Bite, then heal for a tenth of the damage" or "two to five hits" are rows of these.
+public sealed record SkillAction(ActionKind Kind, ActionTarget Target, float Value,
+    ActionScale Scale = ActionScale.CasterAttack, float Chance = 1.0f, StatusEffect? Effect = null)
+{
+    public static SkillAction Hit(float modifier, ActionTarget target = ActionTarget.Aimed) =>
+        new SkillAction(ActionKind.Damage, target, modifier);
+
+    public static SkillAction Apply(StatusEffect effect, ActionTarget target = ActionTarget.Caster) =>
+        new SkillAction(ActionKind.ApplyEffect, target, 0.0f, ActionScale.Flat, 1.0f, effect);
+}
+
+/// A skill (the original's Skill): its name, its description, whom it is aimed at, and its
+/// actions in order. The icon id is the original's frame in its skill sheet, kept for the record.
+public sealed record Skill(string Name, string Description, SkillTarget Target, SkillAction[] Actions, int IconId)
+{
+    /// A skill of one hit of `modifier` times the attack (the original's every skill).
+    public Skill(string name, string description, SkillTarget target, float modifier, int iconId)
+        : this(name, description, target,
+            [SkillAction.Hit(modifier, (target == SkillTarget.AllEnemies) ? ActionTarget.AllEnemies : ActionTarget.Aimed)],
+            iconId)
+    {
+    }
+
+    /// Its first hit's modifier, for its description (0 for a skill that deals nothing).
+    public float Modifier => Actions.FirstOrDefault(a => a.Kind == ActionKind.Damage)?.Value ?? 0.0f;
+
+    /// The first effect it puts on, if it puts one on.
+    public StatusEffect? Effect => Actions.FirstOrDefault(a => a.Kind == ActionKind.ApplyEffect)?.Effect;
+}
+
+/// A stat an effect moves.
+public enum Stat
+{
+    Attack,
+    Defense,
+    Speed,
+}
+
+/// A buff or debuff (the old games' StatusEffectType rows): it moves Stat by Amount until Turns of
+/// its holder's own turns have begun. One of the same Id put on again renews it (they do not
+/// stack). The game shows it by its Id (an icon on the holder's card: Icons.ForEffect).
+public sealed record StatusEffect(string Id, string Name, Stat Stat, int Amount, int Turns)
+{
+    public bool IsDebuff => Amount < 0;
+}
+
+/// The effects the skills put on.
+public static class Effects
+{
+    public static readonly StatusEffect Hardened =
+        new StatusEffect("hardened", "Hardened", Stat.Defense, 30, 2);
+}
 
 /// A fighter's card (the original's Card and its five subclasses in Cards/): base stats and four
 /// skills, with the original's numbers, names and modifiers.
@@ -57,8 +141,8 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
     [
         new Skill("Ground Slam", "Hammers the ground: a quake under every enemy.", SkillTarget.AllEnemies, 1.5f, 5),
         new Skill("Rock Throw", "Flings a stone fist at the enemy.", SkillTarget.SingleEnemy, 2.2f, 16),
-        new Skill("Harden", "Hardens its stone: defense up for two turns.", SkillTarget.Self, 0.0f, 17,
-            DefenseUp: 30, Turns: 2),
+        new Skill("Harden", "Hardens its stone: defense up for two turns.", SkillTarget.Self,
+            [SkillAction.Apply(Effects.Hardened)], 17),
     ]);
 
     public static readonly Card Bat = new Card("Bat", 100, 40, 25, 40,

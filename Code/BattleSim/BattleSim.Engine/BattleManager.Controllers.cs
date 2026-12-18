@@ -30,15 +30,14 @@ public sealed partial class BattleManager
         public void TurnEnded(Fighter actor) => battle.Release();
     }
 
-    /// The AI: a skill and a target chosen as the turn starts and the target marked while it
-    /// thinks, so the player sees what is coming (a guard on itself marks nothing), then used after
-    /// `aiWait` of scene time (the original compared the clock's seconds, which wrap every minute,
-    /// and stalled at the turn of one).
+    /// The AI (BattleAi): its command chosen as the turn starts and its target marked while it
+    /// thinks, so the player sees what is coming (a guard on itself marks nothing), then played
+    /// after `aiWait` of scene time (the original compared the clock's seconds, which wrap every
+    /// minute, and stalled at the turn of one). An enemy uses `aiSkill` when a playtest sets it.
     private sealed class AiController(BattleManager battle) : ITurnController
     {
         private float m_wait;
-        private int m_choice;
-        private Fighter? m_target;
+        private TurnCommand m_command;
 
         public void TurnStarted(Fighter actor)
         {
@@ -46,11 +45,10 @@ public sealed partial class BattleManager
             battle.HideSkills();
             battle.SetText("hint", actor.Name + " is thinking...");
             m_wait = battle.m_aiWait;
-            m_choice = battle.AiSkill(actor);
-            m_target = (actor.Card.Skills[m_choice].Target == SkillTarget.Self) ? actor : battle.AiTarget(actor);
-            if (!ReferenceEquals(m_target, actor))
+            m_command = BattleAi.Choose(battle.m_battle!, battle.m_aiRng, actor.IsPlayer ? -1 : battle.m_aiSkill);
+            if (m_command.Target != m_command.Actor)
             {
-                m_target?.SetTargetable(true);
+                battle.m_fighters[m_command.Target].SetTargetable(true);
             }
         }
 
@@ -62,19 +60,10 @@ public sealed partial class BattleManager
                 return;
             }
 
-            Fighter? target = ((m_target != null) && !m_target.IsDead) ? m_target : battle.AiTarget(actor);
-            m_target = null;
-            if (target != null)
-            {
-                battle.Use(actor, m_choice, target);
-            }
+            battle.Submit(m_command);
         }
 
-        public void TurnEnded(Fighter actor)
-        {
-            m_target = null;
-            battle.Release();
-        }
+        public void TurnEnded(Fighter actor) => battle.Release();
     }
 
     /// A turn let go of: nothing marked or lit, the skills put away.
