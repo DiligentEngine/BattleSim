@@ -15,6 +15,9 @@ public static class Icons
     public const string IconSwoop = "{ad705ee5-c910-4ef2-9483-8274ad53eb83}";
     public const string IconScreech = "{949dbbd9-bd5b-42e2-ab7b-76a87600d7ea}";
     public const string IconDrain = "{493cd219-e63a-40fe-93c9-b73450d9a498}";
+    public const string IconShellBash = "{83c206d4-d5fc-420f-8df2-24f75557ebea}";
+    public const string IconGuard = "{3742a5c3-4799-4292-83d3-5e31e1afd426}";
+    public const string IconSpinAttack = "{873453e6-f527-4b0f-95ea-ff52657720e9}";
     public const string IconStatusDefenseUp = "{d933a629-39c8-415e-b50c-cc5f4740a64d}";
     public const string IconStatusAttackDown = "{a2479f7e-10fb-47af-972b-c2458f57fae1}";
 
@@ -34,6 +37,9 @@ public static class Icons
         "Swoop" => IconSwoop,
         "Screech" => IconScreech,
         "Drain" => IconDrain,
+        "Shell Bash" => IconShellBash,
+        "Guard" => IconGuard,
+        "Spin Attack" => IconSpinAttack,
         _ => "",
     };
 
@@ -42,6 +48,7 @@ public static class Icons
     {
         "hardened" => IconStatusDefenseUp,
         "weakened" => IconStatusAttackDown,
+        "shielded" => IconStatusDefenseUp,
         _ => effect.IsDebuff ? IconStatusAttackDown : IconStatusDefenseUp,
     };
 }

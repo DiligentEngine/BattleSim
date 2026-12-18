@@ -35,11 +35,11 @@ cyl("StumpTop", wood, arena, 1.0, 0.06, (0, 0, -0.03), (FLOOR_RX + 0.05, FLOOR_R
 ring_band("BarkRim", bark_dark, arena, FLOOR_RX + 0.12, FLOOR_RY + 0.12, 0.28, -0.005, height=0.04)
 for k in (0.16, 0.3, 0.45, 0.6, 0.74, 0.87):
     wob = rnd.uniform(-0.02, 0.02)
-    ring_band("GrowthRing", ring_m, arena, FLOOR_RX * (k + wob) + 0.08, FLOOR_RY * (k + wob), 0.05, 0.0, height=0.004)
-cyl("Heart", heart, arena, 1.0, 0.012, (0.15, 0.05, 0.0), (FLOOR_RX * 0.1, FLOOR_RY * 0.1, 1), verts=24)
+    ring_band("GrowthRing", ring_m, arena, FLOOR_RX * (k + wob) + 0.08, FLOOR_RY * (k + wob), 0.05, -0.004, height=0.016)  # its top 12 mm over the wood
+cyl("Heart", heart, arena, 1.0, 0.03, (0.15, 0.05, 0.0), (FLOOR_RX * 0.1, FLOOR_RY * 0.1, 1), verts=24)
 for i, (x0, y0, x1, y1) in enumerate(((0.6, 0.1, 3.2, 1.3), (3.2, 1.3, 4.9, 1.6), (-1.0, -0.8, -3.6, -2.4))):
     L = math.hypot(x1 - x0, y1 - y0)
-    box("Crack", bark_dark, arena, (L, 0.06, 0.012), ((x0 + x1) / 2, (y0 + y1) / 2, 0.0), (0, 0, math.atan2(y1 - y0, x1 - x0)))
+    box("Crack", bark_dark, arena, (L, 0.06, 0.05), ((x0 + x1) / 2, (y0 + y1) / 2, 0.0), (0, 0, math.atan2(y1 - y0, x1 - x0)))
 # Moss creeping over the rim.
 for a, s in ((2.5, 1.0), (0.7, 0.8), (4.1, 0.9), (1.55, 0.7)):
     x, y = on_oval(FLOOR_RX * 0.98, FLOOR_RY * 0.98, a)

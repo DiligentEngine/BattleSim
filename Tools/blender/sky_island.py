@@ -49,15 +49,15 @@ def slab(k0, k1, a0, a1, m, gap=0.06, steps=6):
     f = bm.faces.new(vs)
     r = bmesh.ops.extrude_face_region(bm, geom=[f])
     for v in [e for e in r["geom"] if isinstance(e, bmesh.types.BMVert)]:
-        v.co.z = 0.02
+        v.co.z = 0.03  # 2 cm over the ring floor under the gaps
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = bpy.data.meshes.new("RingSlab"); bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new("RingSlab", me); arena.objects.link(ob); ob.data.materials.append(m)
 for i in range(24):
     a0 = 2 * math.pi * i / 24
     slab(0.3, 0.92, a0, a0 + 2 * math.pi / 24, ring_stone if i % 3 else ring_heart)
-cyl("RingHeart", ring_heart, arena, 1.0, 0.06, (0, 0, -0.01), (FLOOR_RX * 0.27, FLOOR_RY * 0.27, 1), verts=48)
-ring_band("RingInlay", gold, arena, FLOOR_RX * 0.2, FLOOR_RY * 0.2, 0.08, 0.02, height=0.01)
+cyl("RingHeart", ring_heart, arena, 1.0, 0.08, (0, 0, -0.01), (FLOOR_RX * 0.27, FLOOR_RY * 0.27, 1), verts=48)
+ring_band("RingInlay", gold, arena, FLOOR_RX * 0.2, FLOOR_RY * 0.2, 0.08, 0.02, height=0.025)  # sunk in the heart, its top 1.5 cm over it
 # Grass tufts and flowers around the ring.
 for i in range(60):
     a = rnd.uniform(0, 2 * math.pi); k = rnd.uniform(0.98, 1.12)

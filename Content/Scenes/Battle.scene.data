@@ -1330,7 +1330,7 @@
 							<object>
 								<u64 name="nameHash">13069813977888539999</u64>
 								<u8 name="kind">4</u8>
-								<string name="text">Slime</string>
+								<string name="text">Bramble</string>
 							</object>
 							<object>
 								<u64 name="nameHash">18024489754618217260</u64>
@@ -1345,7 +1345,7 @@
 							<object>
 								<u64 name="nameHash">5614464919154503228</u64>
 								<u8 name="kind">4</u8>
-								<string name="text">small</string>
+								<string name="text">medium</string>
 							</object>
 							<object>
 								<u64 name="nameHash">3281776824220312678</u64>
@@ -1599,8 +1599,8 @@
 				</array>
 				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
 				<object name="size">
-					<f32 name="x">1.426</f32>
-					<f32 name="y">1.426</f32>
+					<f32 name="x">1.84</f32>
+					<f32 name="y">1.84</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -1624,8 +1624,8 @@
 				</array>
 				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
 				<object name="size">
-					<f32 name="x">1.55</f32>
-					<f32 name="y">1.55</f32>
+					<f32 name="x">2</f32>
+					<f32 name="y">2</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -2555,7 +2555,7 @@
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
 		<array name="componentOps" count="0"/>
-		<string name="prefab">7a0f46de-0751-4cf2-bc83-b0ab769665a4</string>
+		<string name="prefab">575db1fd-6c10-448a-b2db-4d72551145a7</string>
 		<string name="parent">b91c5795-428d-5c4b-a34c-7c36cf3d8ba6</string>
 		<object name="position">
 			<f32 name="x">0</f32>
@@ -2569,9 +2569,9 @@
 			<f32 name="w">0.8571673</f32>
 		</object>
 		<object name="scale">
-			<f32 name="x">2</f32>
-			<f32 name="y">2</f32>
-			<f32 name="z">2</f32>
+			<f32 name="x">1.6</f32>
+			<f32 name="y">1.6</f32>
+			<f32 name="z">1.6</f32>
 		</object>
 		<string name="rootLive">d5ad92ef-47c2-5bf3-9ff1-ddbda9b5da7c</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
@@ -2579,14 +2579,14 @@
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
-			<string name="src">0b5a086c-f0d8-4fc6-ac3b-8d42eab74be8</string>
+			<string name="src">ebf323b1-0ef3-45db-b367-93f2a7dafe3c</string>
 			<string name="live">d5ad92ef-47c2-5bf3-9ff1-ddbda9b5da7c</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
 		<array name="componentOps" count="1">
 			<object>
-				<string name="src">0b5a086c-f0d8-4fc6-ac3b-8d42eab74be8</string>
+				<string name="src">ebf323b1-0ef3-45db-b367-93f2a7dafe3c</string>
 				<string name="type">behavior</string>
 				<u8 name="op">1</u8>
 				<u8 name="form">1</u8>

@@ -961,7 +961,7 @@
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
 		<array name="componentOps" count="0"/>
-		<string name="prefab">7a0f46de-0751-4cf2-bc83-b0ab769665a4</string>
+		<string name="prefab">575db1fd-6c10-448a-b2db-4d72551145a7</string>
 		<string name="parent">67dd9146-6e6d-5d32-9348-c8ca3dd914d4</string>
 		<object name="position">
 			<f32 name="x">0</f32>
@@ -975,9 +975,9 @@
 			<f32 name="w">0.8571673</f32>
 		</object>
 		<object name="scale">
-			<f32 name="x">2</f32>
-			<f32 name="y">2</f32>
-			<f32 name="z">2</f32>
+			<f32 name="x">1.6</f32>
+			<f32 name="y">1.6</f32>
+			<f32 name="z">1.6</f32>
 		</object>
 		<string name="rootLive">597914e2-3360-5fbb-b4a2-98347634ca7b</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
@@ -985,14 +985,14 @@
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
-			<string name="src">0b5a086c-f0d8-4fc6-ac3b-8d42eab74be8</string>
+			<string name="src">ebf323b1-0ef3-45db-b367-93f2a7dafe3c</string>
 			<string name="live">597914e2-3360-5fbb-b4a2-98347634ca7b</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
 		<array name="componentOps" count="1">
 			<object>
-				<string name="src">0b5a086c-f0d8-4fc6-ac3b-8d42eab74be8</string>
+				<string name="src">ebf323b1-0ef3-45db-b367-93f2a7dafe3c</string>
 				<string name="type">behavior</string>
 				<u8 name="op">1</u8>
 				<u8 name="form">1</u8>

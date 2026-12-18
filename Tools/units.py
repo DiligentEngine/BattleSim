@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""units.py [import] [Pip|Slime|Golem|GolemFist|Bat ...]: the animated fighters' models (made in Blender, exported as
+"""units.py [import] [Pip|Slime|Golem|GolemFist|Bat|Bramble ...]: the animated fighters' models (made in Blender, exported as
 glTF), imported into Models/<Name>, and what an import leaves to do:
 
 - materials: the Toon shader (Sources/Shaders/Toon.hlsl, made here if missing) with each flat
@@ -115,6 +115,30 @@ MODELS = {
             "Drain": (False, [("windup", 6), ("hit", 12), ("recovered", 32)]),
             "Die": (False, [("hit_ground", 16), ("settled", 34)]),
             "Celebrate": (True, [("jump", 10), ("land", 28)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
+    "Bramble": {
+        "toon": {
+            "Bramble_Shell": ((0.275, 0.521, 0.144), (0.112, 0.296, 0.061)),
+            "Bramble_Moss": ((0.078, 0.342, 0.042), (0.033, 0.156, 0.019)),
+            "Bramble_Skin": ((0.905, 0.68, 0.323), (0.694, 0.423, 0.133)),
+            "Bramble_Rim": ((0.761, 0.539, 0.212), (0.479, 0.287, 0.078)),
+            "Bramble_Cap": ((0.807, 0.12, 0.076), (0.479, 0.051, 0.028)),
+            "Bramble_Spot": ((1.0, 0.88, 0.672), (0.823, 0.694, 0.479)),
+            "Bramble_Eye": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+        },
+        "textured": [],
+        "unlit": {"Bramble_Glint": (1.0, 1.0, 1.0, 1.0), "Bramble_Blush": (1.0, 0.328, 0.434, 1.0), "Bramble_Ink": (0.014, 0.01, 0.018, 1.0), "Bramble_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 18)]),
+            "ShellBash": (False, [("windup", 7), ("hit", 13), ("recovered", 26)]),
+            "Guard": (False, [("windup", 6), ("shell", 14), ("recovered", 30)]),
+            "SpinAttack": (False, [("windup", 8), ("hit", 18), ("recovered", 36)]),
+            "Die": (False, [("hit_ground", 18), ("settled", 40)]),
+            "Celebrate": (True, [("jump", 4), ("land", 14)]),
             "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },

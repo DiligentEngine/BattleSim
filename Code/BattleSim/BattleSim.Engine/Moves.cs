@@ -71,6 +71,15 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid BatSwoop = new Guid("9d601b5f-077d-401f-8516-68263a285ae4");
     private static readonly Guid BatScreech = new Guid("8577b557-d6a1-4c8f-9210-dd06b007b915");
     private static readonly Guid BatDrain = new Guid("c24fe202-d7cf-4f6b-8932-1113bc4a3394");
+    private static readonly Guid BrambleIdle = new Guid("34f7c87f-3d0a-4d75-99e2-dedb8da93626");
+    private static readonly Guid BrambleTakeHit = new Guid("03bc8c93-b779-47a0-a013-b0b6ff789678");
+    private static readonly Guid BrambleDie = new Guid("3e79cfdd-ad84-494f-90bf-af0c843a984c");
+    private static readonly Guid BrambleCelebrate = new Guid("a30982d6-2923-440d-b6f9-4fa311ad1b04");
+    private static readonly Guid BrambleWalk = new Guid("4e562265-aeab-4338-9679-692bcbcfcec2");
+    private static readonly Guid BrambleShellBash = new Guid("c1b5f6c8-1fa4-4d89-91a4-2588f388aba9");
+    private static readonly Guid BrambleGuard = new Guid("7fdc4ede-c6bd-4b60-8a9e-fe5fc25e27ad");
+    private static readonly Guid BrambleSpinAttack = new Guid("8610e479-5cf3-480a-96d8-0246cc57c2f3");
+    private static readonly Guid FxLeafBurst = new Guid("48b1b99f-311d-4cb0-a443-ab2e62d91b7c");
     private static readonly Guid FxScreech = new Guid("4f063c57-2a46-438d-90b3-6db2038d69bb");
     private static readonly Guid FxDrain = new Guid("7f672ab3-cac0-4738-b227-96929d31210e");
 
@@ -97,6 +106,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_slimeGreen;
     private static Moveset? s_golem;
     private static Moveset? s_bat;
+    private static Moveset? s_bramble;
 
     /// The moveset of a card's model (its variant for the Slime: "Green" the enemy's), or none.
     public static Moveset? For(string card, string variant)
@@ -146,6 +156,15 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(BatScreech, MoveKind.Slam, FxScreech, Shake: 0.3f),
                         new Move(BatDrain, MoveKind.Melee, FxDrain),
                     ], 0.62f, 0.25f)) : null;
+
+            case "Bramble":
+                return Ready(BrambleIdle) ? (s_bramble ??= new Moveset(BrambleIdle, BrambleTakeHit, BrambleDie,
+                    BrambleCelebrate, BrambleWalk,
+                    [
+                        new Move(BrambleShellBash, MoveKind.Melee, FxLeafBurst),
+                        new Move(BrambleGuard, MoveKind.Guard, FxHarden),
+                        new Move(BrambleSpinAttack, MoveKind.Slam, FxLeafBurst, Shake: 0.5f),
+                    ], 0.4f, 0.42f)) : null;
 
             default:
                 return null;

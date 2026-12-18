@@ -109,6 +109,9 @@ public static class Effects
 
     public static readonly StatusEffect Weakened =
         new StatusEffect("weakened", "Weakened", Stat.Attack, -10, 2);
+
+    public static readonly StatusEffect Shielded =
+        new StatusEffect("shielded", "Shielded", Stat.Defense, 20, 2);
 }
 
 /// A fighter's card (the original's Card and its five subclasses in Cards/): base stats and up to
@@ -137,7 +140,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
 
     /// The Slime: the original's Lick became Bounce (its modifier kept), and its three Crushes one
     /// Goo Spit.
-    public static readonly Card Slime = new Card("Slime", 195, 46, 36, 46,
+    public static readonly Card Slime = new Card("Slime", 195, 48, 36, 46,
     [
         new Skill("Bounce", "Bounces into the enemy.", SkillTarget.SingleEnemy, 1.7f, 4),
         new Skill("Goo Spit", "Spits a glob of goo at the enemy.", SkillTarget.SingleEnemy, 2.3f, 10, cooldown: 2),
@@ -166,8 +169,18 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
             21, Cooldown: 3),
     ]);
 
+    /// Bramble, the mossy turtle (the tank): Shell Bash its basic attack, Guard shields every ally,
+    /// Spin Attack whirls into every enemy.
+    public static readonly Card Bramble = new Card("Bramble", 230, 46, 44, 38,
+    [
+        new Skill("Shell Bash", "Rams the enemy with its shell.", SkillTarget.SingleEnemy, 1.7f, 22),
+        new Skill("Guard", "Braces its shell: every ally's defense up for two turns.", SkillTarget.Self,
+            [SkillAction.Apply(Effects.Shielded, ActionTarget.AllAllies)], 23, Cooldown: 4),
+        new Skill("Spin Attack", "Spins in its shell into every enemy.", SkillTarget.AllEnemies, 1.2f, 24, cooldown: 3),
+    ]);
+
     /// The cards the roster has, for the simulator.
-    public static readonly Card[] Roster = [Pip, Thor, Slime, Golem, Bat];
+    public static readonly Card[] Roster = [Pip, Thor, Slime, Golem, Bat, Bramble];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -176,6 +189,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Thor" => Thor,
         "Golem" => Golem,
         "Bat" => Bat,
+        "Bramble" => Bramble,
         _ => Slime,
     };
 }

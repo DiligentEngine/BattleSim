@@ -7,6 +7,7 @@ that carry them), written through the editor's MCP (after Snowline's Tools/parti
 - BiteSnap (prefab FxBite): Pip's Bite, on the target: two rows of teeth snapping shut on it, a\n  flash, a shockwave ring, shards and sparks.
 - GooBlob (prefab FxGooBlob): the Slime's Goo Spit in flight; GooSplat (prefab FxGooSplat): where
   it lands, and on a Bounce's target.
+- BrambleLeafBurst (prefab FxLeafBurst): Bramble's Shell Bash and Spin Attack where they land.
 - BatScreech (prefab FxScreech): the Bat's Screech, on each enemy; BatDrain (prefab FxDrain): its
   Drain, on its target.
 No lights: every glow is a particle. The textures are drawn here, into fx_textures/, and imported.
@@ -496,6 +497,25 @@ def drain(t):
     ]
 
 
+LEAF = (0.49, 0.8, 0.35, 1.0); LEAF_DARK = (0.3, 0.6, 0.22, 1.0); LEAF_PALE = (0.85, 1.0, 0.7, 1.0)
+
+def leaf_burst(t):
+    """Bramble's Shell Bash and Spin Attack where they land: a pale green flash, a ring thrown out,
+    leaves (alpha blended, so they read on a pale body) tossed up and drifting down, and a dust puff."""
+    return [
+        system(t, "Flash", 2, [position(), lifetime(0.18, 0.18), velocity((0, 0, 0), (0, 0, 0)), size((1.2, 1.2), (1.2, 1.2)), color(LEAF_PALE)],
+               [size_over_life((0, 0.3), (0.4, 1.0), (1, 1.1)), alpha_over_life((0, 0), (0.3, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Ring", 2, [position(), lifetime(0.35, 0.35), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(LEAF)],
+               [size_over_life((0, 0.2), (0.3, 0.8), (1, 1.9)), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Leaves", 30, [position(kind=1, radius=0.15), lifetime(0.8, 1.2),
+                                 velocity((0, 1.8, 0), (1.6, 0.8, 1.6), outward=1.6, kind=1, radius=0.15),
+                                 size((0.08, 0.08), (0.14, 0.14)), color(LEAF, LEAF_DARK), rotation(0.0, 6.28)],
+               [gravity(1.0), drag(2.4), alpha_over_life((0, 1), (0.8, 1), (1, 0))], texture=DOT, burst=22, space=WORLD, blend=ALPHA),
+        system(t, "Dust", 12, [position(kind=1, radius=0.2), lifetime(0.5, 0.8), velocity((0, 0.3, 0), (0.5, 0.2, 0.5), outward=1.0, kind=1, radius=0.2),
+                               size((0.3, 0.3), (0.5, 0.5)), color(DUST)],
+               [drag(2.0), size_over_life((0, 0.6), (1, 1.4)), alpha_over_life((0, 0), (0.15, 0.6), (1, 0))], texture=DOT, burst=8, space=WORLD, blend=ALPHA),
+    ]
+
 def looping_prefab(name, effect_guid):
     """An effect that plays until whoever made it removes it (no FxLifetime)."""
     from bsgen import Doc
@@ -566,6 +586,7 @@ def main():
     prefab("FxHarden", effect("GolemHarden", harden), lifetime_class, 1.0)
     prefab("FxCrumble", effect("GolemCrumble", crumble), lifetime_class, 2.0)
     looping_prefab("FxGuardAura", effect("GuardAura", guard_aura))
+    prefab("FxLeafBurst", effect("BrambleLeafBurst", leaf_burst), lifetime_class, 1.4)
     prefab("FxScreech", effect("BatScreech", screech), lifetime_class, 1.2)
     prefab("FxDrain", effect("BatDrain", drain), lifetime_class, 1.4)
     fist = [a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Models/GolemFist/GolemFist"]
