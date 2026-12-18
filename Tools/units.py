@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""units.py [import] [Pip|Slime ...]: the animated fighters' models (made in Blender, exported as
+"""units.py [import] [Pip|Slime|Golem|GolemFist ...]: the animated fighters' models (made in Blender, exported as
 glTF), imported into Models/<Name>, and what an import leaves to do:
 
 - materials: the Toon shader (Sources/Shaders/Toon.hlsl, made here if missing) with each flat
@@ -72,6 +72,44 @@ MODELS = {
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },
     },
+    "Golem": {
+        "toon": {
+            "Golem_Stone": ((0.509, 0.468, 0.604), (0.262, 0.235, 0.381)),
+            "Golem_Dark": ((0.156, 0.138, 0.246), (0.084, 0.072, 0.144)),
+            "Golem_Moss": ((0.238, 0.552, 0.147), (0.112, 0.323, 0.068)),
+            "Golem_Crystal": ((0.342, 0.831, 1.0), (0.093, 0.485, 0.768)),
+            "Golem_Petal": ((1.0, 1.0, 1.0), (0.716, 0.672, 0.791)),
+            "Golem_FlowerMid": ((1.0, 0.658, 0.107), (0.745, 0.352, 0.03)),
+        },
+        "textured": [],
+        "unlit": {"Golem_Glow": (0.486, 0.969, 0.894, 1.0), "Golem_Glint": (1.0, 1.0, 1.0, 1.0), "Golem_Ink": (0.11, 0.09, 0.13, 1.0), "Golem_Outline": (0.11, 0.09, 0.13, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 16)]),
+            "GroundSlam": (False, [("windup", 8), ("hit", 20), ("recovered", 32)]),
+            "RockThrow": (False, [("windup", 8), ("projectile", 14), ("catch", 30), ("recovered", 34)]),
+            "Harden": (False, [("charge_start", 4), ("shell", 14), ("recovered", 30)]),
+            "Die": (False, [("hit_ground", 30), ("settled", 40)]),
+            "Celebrate": (True, [("jump", 6), ("land", 14)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
+    # Rock Throw's projectile: the Golem's right fist on its own (exported beside the Golem).
+    "GolemFist": {
+        "dir": "Golem",
+        "toon": {k: v for k, v in [
+            ("Golem_Stone", ((0.509, 0.468, 0.604), (0.262, 0.235, 0.381))),
+            ("Golem_Dark", ((0.156, 0.138, 0.246), (0.084, 0.072, 0.144))),
+            ("Golem_Moss", ((0.238, 0.552, 0.147), (0.112, 0.323, 0.068))),
+            ("Golem_Crystal", ((0.342, 0.831, 1.0), (0.093, 0.485, 0.768))),
+            ("Golem_Petal", ((1.0, 1.0, 1.0), (0.716, 0.672, 0.791))),
+            ("Golem_FlowerMid", ((1.0, 0.658, 0.107), (0.745, 0.352, 0.03))),
+        ] if k in ("Golem_Stone", "Golem_Dark")},
+        "textured": [],
+        "unlit": {"Golem_Outline": (0.11, 0.09, 0.13, 1.0)},
+        "clips": {},
+    },
 }
 
 
@@ -93,7 +131,7 @@ def toon_shader():
 
 
 def import_model(name):
-    src = os.path.join(ART, name, MODELS[name].get("file", name + ".glb"))
+    src = os.path.join(ART, MODELS[name].get("dir", name), MODELS[name].get("file", name + ".glb"))
     tmp = os.path.join(tempfile.gettempdir(), "battlesim-units", name + ".glb")
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
     shutil.copyfile(src, tmp)

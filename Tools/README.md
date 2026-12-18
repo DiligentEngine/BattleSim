@@ -18,10 +18,16 @@ none of this is game content. To build the project again, in this order:
    their materials put on the Toon shader (`Sources/Shaders/Toon.hlsl`) and their clips' events
    and loop flags written, which an import does not bring and resets. Run it (without `import`
    to skip the import) after every import. A model not imported yet is fought as its placeholder.
+2f. The Golem: `blender/golem/golem_model.py` then `golem_anim.py` (run in a background Blender:
+   `blender -b -P golem_model.py`, then `blender -b Golem.blend -P golem_anim.py`) build it, its
+   clips and Rock Throw's flying fist (GolemFist.glb); `units.py import Golem GolemFist` imports
+   them, and effects.py makes FxSlam, FxRockHit and FxGolemFist from them.
 2e. `arenas.py`: the arenas (RuneRuins, StumpGlade, SkyIsland), modelled in Blender
    (`Tools/blender`: `rune_ruins.py`, `stump_glade.py` and `sky_island.py`, run as
    `blender -b -P <script>`, build each in a background Blender, its parts joined by material, and export the glTF), imported into
    Models/Arenas/<Name> (from BATTLESIM_ARENA_ART, by default C:/DEV/Blender/Arena). Without them the scenes fall back to the primitive stage.
+   For a playtest, scenes.py reads BATTLESIM_AI_SKILL (the skill every enemy uses) and
+   BATTLESIM_ARENA (the arena) from the environment.
 2d. `controls.py`: the input map (Controls, made the project's default): Pick, a left click or a
    touch, which the battle reads with the pointer to pick a target by the ray under it.
 2. `importui.py`: the screens (`ui/Title.xml`, `Hud.xml`, `Win.xml`, `Lose.xml`), the fighters'

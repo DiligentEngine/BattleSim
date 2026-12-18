@@ -63,6 +63,10 @@ public sealed class BattleManager : SceneBehavior
     [BehaviorProperty]
     private string m_arena = "";
 
+    /// The skill (by index) every enemy uses on its turn, for a playtest; -1 (the default) a random one.
+    [BehaviorProperty]
+    private int m_aiSkill = -1;
+
     /// The arena this battle is fought in, for a playtest.
     [BehaviorProperty]
     private string m_arenaShown = "";
@@ -159,7 +163,8 @@ public sealed class BattleManager : SceneBehavior
                     {
                         // Any of its skills (the original always used its first): an animated
                         // model's moves are worth seeing.
-                        Use(m_actor, m_random.Next(m_actor.Card.Skills.Length), target);
+                        Use(m_actor, ((m_aiSkill >= 0) && (m_aiSkill < m_actor.Card.Skills.Length))
+                            ? m_aiSkill : m_random.Next(m_actor.Card.Skills.Length), target);
                     }
                 }
 
@@ -302,7 +307,7 @@ public sealed class BattleManager : SceneBehavior
         SetPhase(Phase.Acting);
         SetText("hint", actor.Name + " uses " + skill.Name + "!");
         int damage = BattleGlobals.DamageDealt(actor.Card.Attack, skill.Modifier);
-        actor.Attack(index, target, () =>
+        actor.Attack(index, target, targets, () =>
         {
             foreach (Fighter t in targets)
             {

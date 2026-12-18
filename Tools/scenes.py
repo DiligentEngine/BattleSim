@@ -53,6 +53,7 @@ ENEMY = [
 ANIMATED = {
     "Pip": {"scale": 1.5, "socket": "beam", "placeholder": {"": "Julius"}},
     "Slime": {"scale": 2.0, "socket": "cast", "placeholder": {"": "SlimeBlue", "Green": "SlimeGreen"}},
+    "Golem": {"scale": 2.6, "socket": "cast", "placeholder": {"": "Golem"}},
 }
 FACING = {0: 62.0, 1: -62.0}  # the player's face +X (toward the enemy), turned a little to the camera
 # The rows zigzag (the middle fighter wider out), so a front fighter's plate does not hide the one
@@ -282,7 +283,14 @@ def main():
             for entry in row:
                 fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle)
         if battle:
-            d.level_script(cls["BattleManager"])
+            # Playtest settings, from the environment: BATTLESIM_AI_SKILL (the skill every enemy
+            # uses) and BATTLESIM_ARENA (the arena, by name). Unset, the battle picks.
+            playtest = {}
+            if os.environ.get("BATTLESIM_AI_SKILL"):
+                playtest["aiSkill"] = int(os.environ["BATTLESIM_AI_SKILL"])
+            if os.environ.get("BATTLESIM_ARENA"):
+                playtest["arena"] = os.environ["BATTLESIM_ARENA"]
+            d.level_script(cls["BattleManager"], **playtest)
         else:
             bat = d.entity("Bat", (0.0, 1.0, -1.4))
             d.instance(prefabs["Bat"], rot=yaw(0.0), parent=bat)

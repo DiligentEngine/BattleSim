@@ -1,0 +1,122 @@
+<root>
+	<string name="guid">7e29a670-a1be-4963-b8f2-cd51ebe2c072</string>
+	<string name="typeName">Diligent.ModelImporter.ModelManifestAsset</string>
+	<string name="source">Models/GolemFist/GolemFist/GolemFist.glb</string>
+	<array name="dataVersions" count="1">
+		<u64 name="type">8403447224351198480</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="fileName">Models/GolemFist/GolemFist/GolemFist.glb</string>
+			<array name="dataVersions" count="1">
+				<u64 name="type">6498421922803685230</u64>
+				<u32 name="version">4</u32>
+			</array>
+			<object>
+				<array name="meshGuid" count="2">
+					<string>8cc5de29-15bb-4348-8e36-2f46c95fe614</string>
+					<string>5c515f34-e1a6-41a7-8cb6-46b989057a8e</string>
+				</array>
+				<array name="meshSkinned" count="2">
+					<bool>false</bool>
+					<bool>false</bool>
+				</array>
+				<array name="meshMaterial" count="2">
+					<i32>0</i32>
+					<i32>2</i32>
+				</array>
+				<array name="meshMaterialSlot" count="3">
+					<i32>0</i32>
+					<i32>1</i32>
+					<i32>2</i32>
+				</array>
+				<array name="meshSlotStart" count="2">
+					<i32>0</i32>
+					<i32>2</i32>
+				</array>
+				<array name="meshSlotCount" count="2">
+					<i32>2</i32>
+					<i32>1</i32>
+				</array>
+				<array name="materialGuid" count="3">
+					<string>8368a4d5-1876-49fb-bd87-d6242353935c</string>
+					<string>013ee8a6-550e-47f5-b4b4-0c46cbe9af5c</string>
+					<string>f1928d3c-e05e-49c6-9cf0-ac6a85d4bfa5</string>
+				</array>
+				<array name="materialAlbedo" count="3">
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+				</array>
+				<array name="nodeName" count="2">
+					<string>GolemFist_Fist</string>
+					<string>GolemFist_Knuckles</string>
+				</array>
+				<array name="nodeParent" count="2">
+					<i32>-1</i32>
+					<i32>-1</i32>
+				</array>
+				<array name="nodeTranslation" count="2">
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+					</object>
+				</array>
+				<array name="nodeRotation" count="2">
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+				</array>
+				<array name="nodeScale" count="2">
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+				</array>
+				<array name="nodeMesh" count="2">
+					<i32>0</i32>
+					<i32>1</i32>
+				</array>
+				<string name="skeletonGuid">00000000-0000-0000-0000-000000000000</string>
+				<array name="animationGuid" count="0"/>
+				<object name="boundsMin">
+					<f32 name="x">-0.14797796</f32>
+					<f32 name="y">-0.1427483</f32>
+					<f32 name="z">-0.13253447</f32>
+				</object>
+				<object name="boundsMax">
+					<f32 name="x">0.14761616</f32>
+					<f32 name="y">0.14265925</f32>
+					<f32 name="z">0.13278544</f32>
+				</object>
+				<i32 name="skeletonParentNode">-2</i32>
+				<array name="extraContributor" count="0"/>
+				<array name="extraMesh" count="0"/>
+				<array name="extraGuid" count="0"/>
+			</object>
+			<array name="entries" count="0"/>
+		</object>
+	</object>
+</root>

@@ -389,6 +389,65 @@ def goo_splat(light, dark):
     return build
 
 
+# The Golem's: teal rune light and grey stone. Ground Slam's quake on each enemy: a teal flash and
+# a wide shockwave ring, stone chips thrown up and falling, a cloud of dust (alpha) rolling out,
+# teal sparks. Rock Throw's: the fist in flight trails teal motes; where it lands, a smaller burst
+# of the same.
+TEAL = (0.49, 0.97, 0.89, 1.0); PALE_TEAL = (0.85, 1.0, 0.97, 1.0)
+STONE = (0.62, 0.58, 0.70, 1.0); STONE_DARK = (0.40, 0.37, 0.50, 1.0); DUST = (0.86, 0.83, 0.90, 0.75)
+
+def quake(scale, chips, dust):
+    def build(t):
+        return [
+            system(t, "Dust", dust + 4, [position(kind=1, radius=0.25 * scale), lifetime(0.6, 0.9),
+                                         velocity((0, 0.25, 0), (0.6, 0.2, 0.6), outward=1.2 * scale, kind=1, radius=0.25 * scale),
+                                         size((0.35 * scale, 0.35 * scale), (0.6 * scale, 0.6 * scale)), color(DUST)],
+                   [drag(2.0), size_over_life((0, 0.6), (1, 1.5)), alpha_over_life((0, 0), (0.15, 0.8), (1, 0))],
+                   texture=DOT, burst=dust, space=WORLD, blend=ALPHA),
+            system(t, "Flash", 2, [position(), lifetime(0.2, 0.2), velocity((0, 0, 0), (0, 0, 0)), size((1.1 * scale, 1.1 * scale), (1.1 * scale, 1.1 * scale)), color(PALE_TEAL)],
+                   [size_over_life((0, 0.3), (0.4, 1.0), (1, 1.2)), alpha_over_life((0, 0), (0.3, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+            system(t, "Shockwave", 2, [position(), lifetime(0.4, 0.4), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(TEAL)],
+                   [size_over_life((0, 0.2 * scale), (0.3, 1.0 * scale), (1, 2.2 * scale)), alpha_over_life((0, 0), (0.2, 1), (1, 0))],
+                   texture=RING, burst=1, space=WORLD),
+            system(t, "Chips", chips + 4, [position(kind=1, radius=0.12 * scale), lifetime(0.5, 0.8),
+                                            velocity((0, 2.2 * scale, 0), (1.6, 0.8, 1.6), outward=1.6 * scale, kind=1, radius=0.12 * scale),
+                                            size((0.07 * scale, 0.07 * scale), (0.13 * scale, 0.13 * scale)), color(STONE, STONE_DARK)],
+                   [gravity(3.0), drag(0.6), alpha_over_life((0, 1), (0.8, 1), (1, 0))],
+                   texture=DOT, burst=chips, space=WORLD, blend=ALPHA),
+            system(t, "Sparks", 40, [position(kind=1, radius=0.1), lifetime(0.25, 0.45),
+                                     velocity((0, 0.8, 0), (2.2, 1.6, 2.2), outward=2.4 * scale, kind=1, radius=0.1),
+                                     size((0.03, 0.03), (0.05, 0.05)), color(TEAL, PALE_TEAL)],
+                   [gravity(1.2), drag(2.0), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, space=WORLD, burst=30),
+        ]
+    return build
+
+def fist_trail(t):
+    return [
+        system(t, "Glow", 30, [position(kind=1, radius=0.02), lifetime(0.08, 0.1), velocity((0, 0, 0), (0, 0, 0)),
+                               size((0.9, 0.9), (1.0, 1.0)), color((0.49, 0.97, 0.89, 0.45))],
+               [alpha_over_life((0, 0.6), (1, 0))], texture=DOT, rate=60.0),
+        system(t, "Motes", 120, [position(kind=1, radius=0.18), lifetime(0.25, 0.45), velocity((0, 0, 0), (0.3, 0.3, 0.3)),
+                                 size((0.06, 0.06), (0.12, 0.12)), color(TEAL, PALE_TEAL)],
+               [size_over_life((0, 1), (1, 0.3)), alpha_over_life((0, 1), (1, 0))], texture=DOT, space=WORLD, rate=160.0),
+    ]
+
+
+def fist_prefab(name, fist_model, trail_guid, lifetime_class, seconds, scale):
+    """Rock Throw's projectile: the stone fist (its model's prefab, as `Body`, which the flight hides
+    where it lands) in its teal trail."""
+    from bsgen import Doc
+    have = {a["name"]: a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Effects"}
+    d = Doc(name)
+    r = d.entity(name)
+    d.add(r, "particle_effect", effect=trail_guid)
+    d.script(r, (lifetime_class, {"lifetime": float(seconds)}))
+    body = d.entity("Body", parent=r)
+    d.instance(fist_model, scale=(scale, scale, scale), parent=body)
+    g = d.write(have.get(name), prefab=True, group="Effects")
+    print("prefab %-14s %s" % (name, g))
+    return g
+
+
 def prefab(name, effect_guid, lifetime_class, seconds):
     """A one-shot effect prefab: the effect, and FxLifetime to remove it after `seconds`."""
     from bsgen import Doc
@@ -415,6 +474,13 @@ def main():
     for variant, (light, dark) in GOO.items():
         prefab("FxGooBlob" + variant, effect("GooBlob" + variant, goo_blob(light, dark)), lifetime_class, 3.0)
         prefab("FxGooSplat" + variant, effect("GooSplat" + variant, goo_splat(light, dark)), lifetime_class, 1.2)
+    prefab("FxSlam", effect("GolemSlam", quake(1.0, 14, 10)), lifetime_class, 1.4)
+    prefab("FxRockHit", effect("GolemRockHit", quake(0.7, 10, 6)), lifetime_class, 1.2)
+    fist = [a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Models/GolemFist/GolemFist"]
+    if fist:
+        fist_prefab("FxGolemFist", fist[0], effect("GolemFistTrail", fist_trail), lifetime_class, 3.0, 2.6)
+    else:
+        print("no GolemFist model yet (units.py import GolemFist): FxGolemFist skipped")
     print(mcp("asset_cook", {}))
 
 

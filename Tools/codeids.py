@@ -37,8 +37,11 @@ IDS = {
         + [("Slime" + const, ("AnimationClipAsset", clip, "Models/Slime/Slime")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
             ("Walk", "MoveForward"), ("Bounce", "Bounce"), ("GooSpit", "GooSpit"))]
+        + [("Golem" + const, ("AnimationClipAsset", clip, "Models/Golem/Golem")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Walk", "MoveForward"), ("GroundSlam", "GroundSlam"), ("RockThrow", "RockThrow"))]
         + [(fx, ("PrefabDocument", fx, "Effects")) for fx in (
-            "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
+            "FxSlam", "FxRockHit", "FxGolemFist", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
 }
 
 # An entry is (type, name) where the name is the project's alone, or (type, name, group) where it

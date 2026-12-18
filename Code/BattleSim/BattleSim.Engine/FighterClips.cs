@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Diligent.Behavior;
 using Diligent.Core;
 using Diligent.Engine.Animation;
@@ -76,6 +77,7 @@ public sealed partial class Fighter
     private float m_stageTime;
     private Move? m_move;
     private Fighter? m_target;
+    private List<Fighter> m_targets = [];
     private Action? m_land;
     private Float3 m_reachTo;
     private Float3 m_reachFrom;
@@ -155,7 +157,7 @@ public sealed partial class Fighter
 
     /// Uses skill `index` on `target`: `impact` is called where it lands (for a skill for all,
     /// it hits them all; the effect shows on `target`).
-    public void Attack(int index, Fighter target, Action impact)
+    public void Attack(int index, Fighter target, IReadOnlyList<Fighter> targets, Action impact)
     {
         Scene? scene = Scene;
         if ((m_moves == null) || (scene == null))
@@ -166,6 +168,7 @@ public sealed partial class Fighter
 
         m_move = m_moves.Skills[Math.Min(index, m_moves.Skills.Length - 1)];
         m_target = target;
+        m_targets = [.. targets];
         m_land = impact;
         m_stageTime = 0.0f;
         m_attacked = true;
@@ -241,6 +244,16 @@ public sealed partial class Fighter
                     Land();
                     SpawnOn(scene, m_move.Effect, m_target);
                 }
+                else if ((m_stage == Stage.Strike) && (m_move?.Kind == MoveKind.Slam))
+                {
+                    Land();
+                    foreach (Fighter t in m_targets)
+                    {
+                        SpawnOn(scene, m_move.Effect, t);
+                    }
+
+                    StartShake(scene, SlamShake);
+                }
 
                 break;
 
@@ -271,6 +284,12 @@ public sealed partial class Fighter
                         : scene.GetWorldPosition(Entity) + new Float3(0.0f, m_moves.HitHeight, 0.0f);
                     m_blob = Spawn(scene, m_move.Effect, m_blobFrom);
                     m_blobTime = 0.0f;
+                    if (m_blob.IsAssigned && (m_target != null))
+                    {
+                        // Turned to face where it flies (its model faces +Z): a fist knuckles-first.
+                        Float3 d = m_target.HitPoint - m_blobFrom;
+                        scene.SetLocalRotation(m_blob, Quaternion.FromAxisAngle(Float3.UnitY, MathF.Atan2(d.X, d.Z)));
+                    }
                 }
 
                 break;
@@ -414,6 +433,7 @@ public sealed partial class Fighter
         }
 
         Fly(scene, deltaTime);
+        Shake(scene, deltaTime);
 
         if (m_hitClip >= 0.0f)
         {
@@ -473,11 +493,69 @@ public sealed partial class Fighter
         if (m_blob.IsAssigned && scene.IsValid(m_blob))
         {
             Effects()?.Stop(m_blob);
+            EntityHandle body = scene.FindChildByName(m_blob, "Body"); // a solid projectile's model
+            if (body.IsAssigned)
+            {
+                scene.SetActive(body, false);
+            }
         }
 
         m_blob = EntityHandle.Invalid;
         SpawnOn(scene, m_move?.Splat ?? default, m_target);
         Land();
+    }
+
+    // ---- camera shake ----
+
+    // A heavy landing shakes the camera: a jolt that dies away (its strength in metres), the
+    // camera put back where it was at the end.
+    private const float SlamShake = 0.16f;
+    private const float ShakeTime = 0.45f;
+    private const float ShakeRate = 38.0f;
+
+    private EntityHandle m_shakeCamera = EntityHandle.Invalid;
+    private Float3 m_shakeHome;
+    private float m_shakeTime = -1.0f;
+    private float m_shakeStrength;
+
+    private void StartShake(Scene scene, float strength)
+    {
+        if (m_shakeTime < 0.0f)
+        {
+            m_shakeCamera = scene.FindEntityByName("Camera");
+            if (!m_shakeCamera.IsAssigned)
+            {
+                return;
+            }
+
+            m_shakeHome = scene.GetWorldPosition(m_shakeCamera); // the camera has no parent: its local position
+        }
+
+        m_shakeTime = 0.0f;
+        m_shakeStrength = strength;
+    }
+
+    private void Shake(Scene scene, float deltaTime)
+    {
+        if ((m_shakeTime < 0.0f) || !m_shakeCamera.IsAssigned || !scene.IsValid(m_shakeCamera))
+        {
+            return;
+        }
+
+        m_shakeTime += deltaTime;
+        if (m_shakeTime >= ShakeTime)
+        {
+            scene.SetLocalPosition(m_shakeCamera, m_shakeHome);
+            m_shakeTime = -1.0f;
+            return;
+        }
+
+        // Decaying, mostly vertical (a ground quake), two unrelated rates so it does not read as a wobble.
+        float fall = 1.0f - (m_shakeTime / ShakeTime);
+        float a = m_shakeStrength * fall * fall;
+        float x = MathF.Sin(m_shakeTime * ShakeRate * 1.3f) * 0.5f;
+        float y = MathF.Sin((m_shakeTime * ShakeRate) + 1.7f);
+        scene.SetLocalPosition(m_shakeCamera, m_shakeHome + new Float3(x * a, y * a, 0.0f));
     }
 
     // ---- the beam ----

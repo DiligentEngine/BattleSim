@@ -47,10 +47,12 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         new Skill("Goo Spit", "Spits a glob of goo at the enemy.", SkillTarget.SingleEnemy, 2.0f, 10),
     ]);
 
+    /// The Rune Golem, now animated: Ground Slam shakes every enemy, Rock Throw flings a fist at one.
+    /// (Harden, its third, waits on a skill that targets its user.)
     public static readonly Card Golem = new Card("Golem", 120, 45, 50, 25,
     [
-        new Skill("Rock edge", "Hits the enemy with rocks.", SkillTarget.SingleEnemy, 1.3f, 5),
-        Crush(16), Crush(17), Crush(18),
+        new Skill("Ground Slam", "Hammers the ground: a quake under every enemy.", SkillTarget.AllEnemies, 1.5f, 5),
+        new Skill("Rock Throw", "Flings a stone fist at the enemy.", SkillTarget.SingleEnemy, 2.2f, 16),
     ]);
 
     public static readonly Card Bat = new Card("Bat", 100, 40, 25, 40,

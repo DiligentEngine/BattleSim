@@ -12,6 +12,10 @@ public enum MoveKind
 
     /// From where it stands: at "projectile" a blob leaves the CastSocket and lands on the target.
     Projectile,
+
+    /// From where it stands: lands at its "hit" on every target, its effect on each (the Golem's
+    /// Ground Slam).
+    Slam,
 }
 
 /// One skill's attack: its clip, how it reaches, and the one-shot effect (an Fx prefab) where it
@@ -45,6 +49,17 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid SlimeBounce = new Guid("fcf0b0ec-185d-435c-8bf0-ddc1a41de2ba");
     private static readonly Guid SlimeGooSpit = new Guid("4cd39d8a-7988-42ea-b4b5-29c5425d532a");
 
+    private static readonly Guid GolemIdle = new Guid("bbda4b7d-045c-41d8-85e0-dbeed9e94439");
+    private static readonly Guid GolemTakeHit = new Guid("0bd84c8c-13c8-4da6-83bd-a665060f894f");
+    private static readonly Guid GolemDie = new Guid("eba03aa6-f634-4e6e-8151-f4b23d234b6f");
+    private static readonly Guid GolemCelebrate = new Guid("f1a13551-77a2-4e9e-9cb4-39e23714f0a1");
+    private static readonly Guid GolemWalk = new Guid("13362c3d-c5a2-41b5-bcfa-3e389370cdd3");
+    private static readonly Guid GolemGroundSlam = new Guid("71a34b5c-f0dd-4426-ab91-b281b2760169");
+    private static readonly Guid GolemRockThrow = new Guid("7cc81a46-7c03-4a42-9bf1-c2f4e8e59981");
+
+    private static readonly Guid FxSlam = new Guid("86900949-64e7-482b-95ac-d7a2eb8edc15");
+    private static readonly Guid FxRockHit = new Guid("04d8761e-7629-480a-babb-3b46d65774f9");
+    private static readonly Guid FxGolemFist = new Guid("140bf3e2-7af2-4174-a0e5-bd4d4c3ef66a");
     private static readonly Guid FxClaw = new Guid("442e7fd0-d111-482c-9eff-2a38b176491d");
     private static readonly Guid FxBite = new Guid("11d5f6e3-e590-4df6-93ad-4207bf6ae0e6");
     private static readonly Guid FxGooBlobBlue = new Guid("df6824bf-5a05-488f-a4f1-9e152fcc21c2");
@@ -58,6 +73,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_pip;
     private static Moveset? s_slimeBlue;
     private static Moveset? s_slimeGreen;
+    private static Moveset? s_golem;
 
     /// The moveset of a card's model (its variant for the Slime: "Green" the enemy's), or none.
     public static Moveset? For(string card, string variant)
@@ -89,6 +105,14 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(SlimeGooSpit, MoveKind.Projectile, blob, splat),
                     ], 0.2f, 0.24f);
                 return green ? (s_slimeGreen ??= Make()) : (s_slimeBlue ??= Make());
+
+            case "Golem":
+                return Ready(GolemIdle) ? (s_golem ??= new Moveset(GolemIdle, GolemTakeHit, GolemDie,
+                    GolemCelebrate, GolemWalk,
+                    [
+                        new Move(GolemGroundSlam, MoveKind.Slam, FxSlam),
+                        new Move(GolemRockThrow, MoveKind.Projectile, FxGolemFist, FxRockHit),
+                    ], 0.45f, 0.3f)) : null; // in its own units: HitHeight, BodyRadius
 
             default:
                 return null;

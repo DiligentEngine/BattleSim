@@ -1,0 +1,122 @@
+<root>
+	<u32 name="magic">3586350318</u32>
+	<u32 name="version">3</u32>
+	<string name="name">FxGolemFist</string>
+	<array name="entities" count="2">
+		<string name="id">5caf3c1e-95c2-59d0-988e-6d5f2821180d</string>
+		<string name="name">FxGolemFist</string>
+		<u8 name="active">1</u8>
+		<string name="parent">00000000-0000-0000-0000-000000000000</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">1b5a1ce5-5c5c-5582-bed9-b12af74ce91d</string>
+		<string name="name">Body</string>
+		<u8 name="active">1</u8>
+		<string name="parent">5caf3c1e-95c2-59d0-988e-6d5f2821180d</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+	</array>
+	<array name="components" count="2">
+		<object>
+			<string name="owner">5caf3c1e-95c2-59d0-988e-6d5f2821180d</string>
+			<string name="type">behavior</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">17472135722874785959</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<array name="behaviors" count="1">
+					<object>
+						<string name="class">dd92dc42-508a-4702-b382-50b47ce1fe1f</string>
+						<bool name="enabled">true</bool>
+						<f32 name="updateInterval">0</f32>
+						<array name="overrides" count="1">
+							<object>
+								<u64 name="nameHash">17408443252967694094</u64>
+								<u8 name="kind">3</u8>
+								<f32 name="float">3</f32>
+							</object>
+						</array>
+					</object>
+				</array>
+			</object>
+		</object>
+		<object>
+			<string name="owner">5caf3c1e-95c2-59d0-988e-6d5f2821180d</string>
+			<string name="type">particle_effect</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16394791849041494097</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<string name="effect">549a88ea-aa1b-4c80-a1cc-8d65c0e0624c</string>
+				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
+				<string name="material">00000000-0000-0000-0000-000000000000</string>
+				<f32 name="meshScale">1</f32>
+				<f32 name="lightIntensity">4</f32>
+				<f32 name="lightRange">4</f32>
+				<bool name="visible">true</bool>
+				<bool name="autoPlay">true</bool>
+			</object>
+		</object>
+	</array>
+	<array name="systemSettings" count="0"/>
+	<u8 name="prefabMode">4</u8>
+	<array name="prefabInstances" count="1">
+		<string name="prefab">6395ef4e-ce43-432e-bb52-00b0706f8cee</string>
+		<string name="parent">1b5a1ce5-5c5c-5582-bed9-b12af74ce91d</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">2.6</f32>
+			<f32 name="y">2.6</f32>
+			<f32 name="z">2.6</f32>
+		</object>
+		<string name="rootLive">95254093-6a7b-52ae-a299-2f1089cd7a30</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="0"/>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="0"/>
+	</array>
+</root>
