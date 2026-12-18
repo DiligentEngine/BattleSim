@@ -20,8 +20,8 @@ using Random = System.Random;
 /// - The player's fighter: the marker over it, its four skills on the HUD (the first chosen, as
 ///   the original chose it), the living enemies ringed; a click on a skill chooses it, a click on
 ///   a ringed enemy uses it. A skill for all enemies rings them all and hits them all.
-/// - The enemy's: after a second (of scene time) its first skill on a random living fighter of
-///   the player's.
+/// - The enemy's: after a second (of scene time) a random one of its skills on a random living
+///   fighter of the player's.
 /// - A hit deals the attacker's attack times the skill's modifier, less the target's defense,
 ///   within BattleGlobals' least and most; the attacker lunges and the hit lands at the far end.
 /// - A team all dead ends the battle: "BattleOver" (1 won, 0 lost) once the last death has
@@ -53,7 +53,7 @@ public sealed class BattleManager : SceneBehavior
     [BehaviorProperty]
     private int m_turns;
 
-    /// Who acts now (its side, card and row place, "Ally Julius1"), for a playtest.
+    /// Who acts now (its side, card and row place, "Ally Pip1"), for a playtest.
     [BehaviorProperty]
     private string m_actorName = "";
 
@@ -138,8 +138,10 @@ public sealed class BattleManager : SceneBehavior
                     List<Fighter> targets = Living(m_actor.Team == 0 ? 1 : 0).ToList();
                     if (targets.Count > 0)
                     {
+                        // Any of its skills (the original always used its first): an animated
+                        // model's moves are worth seeing.
                         Fighter target = targets[m_random.Next(targets.Count)];
-                        Use(m_actor, 0, target);
+                        Use(m_actor, m_random.Next(m_actor.Card.Skills.Length), target);
                     }
                 }
 
@@ -243,6 +245,11 @@ public sealed class BattleManager : SceneBehavior
             SetPhase(Phase.Over);
             HideSkills();
             SetText("turn-label", m_won ? "Victory!" : "Defeat...");
+            foreach (Fighter f in Living(m_won ? 0 : 1))
+            {
+                f.Celebrate();
+            }
+
             SetText("hint", "");
             m_wait = m_outro;
             return;
@@ -252,10 +259,10 @@ public sealed class BattleManager : SceneBehavior
     }
 
     /// `actor` uses its skill `index` on `target` (and, for a skill for all, on every living
-    /// enemy): a lunge at the target, the hits landing at its far end.
+    /// enemy): its attack (Fighter.Attack: a placeholder's lunge, an animated model's move), the
+    /// hits landing where it lands.
     private void Use(Fighter actor, int index, Fighter target)
     {
-        Scene? scene = Scene;
         Skill skill = actor.Card.Skills[index];
         List<Fighter> targets = (skill.Target == SkillTarget.AllEnemies)
             ? Living(target.Team).ToList()
@@ -269,8 +276,7 @@ public sealed class BattleManager : SceneBehavior
         SetPhase(Phase.Acting);
         SetText("hint", actor.Name + " uses " + skill.Name + "!");
         int damage = BattleGlobals.DamageDealt(actor.Card.Attack, skill.Modifier);
-        Float3 at = (scene != null) ? scene.GetWorldPosition(target.Entity) : default;
-        actor.Lunge(at, () =>
+        actor.Attack(index, target, () =>
         {
             foreach (Fighter t in targets)
             {

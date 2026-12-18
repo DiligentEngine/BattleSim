@@ -8,9 +8,16 @@ Its gameplay is two behaviour classes and a run behaviour, C# in `Code/BattleSim
 
 ## The game
 
-A title screen over the arena (Fight! or Quit), then the battle: the player's team (Julius, Thor
+A title screen over the arena (Fight! or Quit), then the battle: the player's team (Pip, Thor
 and Slime) on the left of a stone arena faces the enemy's (Golem and two Slimes) on the right.
-Each fighter has the original card's hit points, attack, defense, speed and four skills.
+Each fighter has the original card's hit points, attack, defense, speed and skills.
+
+The roster is being rebuilt on animated models made in Blender, one at a time: Pip, a little
+dragon, takes Julius's place (his numbers; Slash, Bite and Dragon Beam), and the Slime (Bounce and
+Goo Spit, the enemy's green) its own. A fighter with an animated model walks up to strike in melee,
+fires its beam from where it stands or spits a blob that arcs over, plays its hit, death and
+celebration clips, and its effects come from its clips' events (Moves.cs, FighterClips.cs); the
+others keep their placeholders and the original's lunge.
 
 - Turns: at each turn's end every living fighter's turn bar grows by twice its speed, and the one
   with the fullest bar acts, its bar then back to nought (on a tie, the player's team first).
@@ -29,8 +36,8 @@ its turn bar (its share of the fullest bar, as the original showed it); the area
 over the fighter's body, is what a click picks it by.
 
 The numbers are the original's (Cards/*.cs): Julius 150 hp, 50 attack, 50 defense, 50 speed, four
-Crush (x2); Thor 140/55/55/55, Ragnarok (x3, all enemies) and three Crush; Slime 100/35/35/35,
-Lick (x1.5) and three Crush; Golem 120/45/50/25, Rock edge (x1.3) and three Crush. The Bat
+Crush (x2), now Pip's with Slash (x2), Bite (x2.2) and Dragon Beam (x3); Thor 140/55/55/55, Ragnarok (x3, all enemies) and three Crush; Slime 100/35/35/35,
+Lick (x1.5) and three Crush, now Bounce (x1.5) and Goo Spit (x2); Golem 120/45/50/25, Rock edge (x1.3) and three Crush. The Bat
 (100/40/25/40, Bite x1.1) is a card the original had but never fielded; it is in the code and its
 model flies over the title, but it does not fight. With these numbers the player's team is much the
 stronger (Ragnarok alone fells both slimes), as it was in the original once its skills count.

@@ -28,6 +28,17 @@ IDS = {
     "BattleManager.cs": {
         "HudDoc": ("GuiDocumentAsset", "Hud"),
     },
+    # The animated fighters' clips (units.py imports them, one group per model) and the attack
+    # effects' prefabs (effects.py).
+    "Moves.cs": dict(
+        [("Pip" + const, ("AnimationClipAsset", clip, "Models/Pip/Pip")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Walk", "MoveForward"), ("Slash", "Slash"), ("Bite", "Bite"), ("DragonBeam", "DragonBeam"))]
+        + [("Slime" + const, ("AnimationClipAsset", clip, "Models/Slime/Slime")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Walk", "MoveForward"), ("Bounce", "Bounce"), ("GooSpit", "GooSpit"))]
+        + [(fx, ("PrefabDocument", fx, "Effects")) for fx in (
+            "FxClaw", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
 }
 
 # An entry is (type, name) where the name is the project's alone, or (type, name, group) where it

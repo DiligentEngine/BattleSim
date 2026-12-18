@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""units.py [import] [Pip|Slime ...]: the animated fighters' models (made in Blender, exported as
+glTF), imported into Models/<Name>, and what an import leaves to do:
+
+- materials: the Toon shader (Sources/Shaders/Toon.hlsl, made here if missing) with each flat
+  material's lit and shade colours, the textured skin's map, and the unlit ones (the ink outline
+  shell, glints, blush, shine) as they are drawn in Blender;
+- clips: their events (the Blender actions' pose markers, which the importer does not bring) and
+  whether each loops (also given to the import as each clip's Loop).
+
+A re-import keeps the clips' settings and events but puts the materials back on the importer's
+default shader, so run this after every import: `units.py import Slime` imports the
+Slime's glTF and sets it up; `units.py Slime` only sets it up. With no name, every model.
+
+The glTF files are Blender's exports (C:/DEV/Blender/<Name>/<Name>.glb, Pip's Pip_v2.glb, or under BATTLESIM_ART);
+the import copies one to the temp folder first, as the editor's MCP imports only from the folders it
+allows. The event times are the Blender frames at 30 fps (<Name>_events.md beside each .blend).
+"""
+import os, re, shutil, struct, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from mcp import call as mcp
+
+ART = os.environ.get("BATTLESIM_ART", r"C:\DEV\Blender")
+FPS = 30.0
+
+# The Blender colours, linear: (lit, shade) for a flat Toon material; an unlit one's colour is as
+# authored (sRGB, which a Color property reads).
+MODELS = {
+    "Pip": {
+        "file": "Pip_v2.glb",
+        "toon": {
+            "Pip2_Green_glTF": ((0.159, 0.651, 0.352), (0.05, 0.386, 0.195)),
+            "Pip2_DarkGreen_glTF": ((0.05, 0.386, 0.195), (0.027, 0.254, 0.122)),
+            "Pip2_Horn_glTF": ((0.922, 0.791, 0.578), (0.694, 0.552, 0.332)),
+            "Pip2_Wing_glTF": ((1.0, 0.347, 0.156), (0.815, 0.175, 0.068)),
+            "Pip2_Eye_glTF": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+        },
+        "textured": ["Pip2_SkinTex_glTF"],
+        "unlit": {"Pip2_Outline_glTF": (0.11, 0.09, 0.13, 1.0), "Pip2_Glint_glTF": (1.0, 1.0, 1.0, 1.0)},
+        # clip: (loops, [(event, frame)])
+        "clips": {
+            "Idle": (True, [("blink", 28)]),
+            "TakeHit": (False, [("recovered", 14)]),
+            "Slash": (False, [("windup", 6), ("hit", 10), ("recovered", 20)]),
+            "Bite": (False, [("lunge", 6), ("hit", 12), ("recovered", 20)]),
+            "DragonBeam": (False, [("charge_start", 1), ("fire_start", 18), ("fire_stop", 46), ("recovered", 56)]),
+            "Die": (False, [("hit_ground", 24), ("settled", 32)]),
+            "Celebrate": (True, [("jump", 6), ("land", 24)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
+    "Slime": {
+        "toon": {
+            "Slime_Body": ((0.209, 0.578, 1.0), (0.072, 0.314, 0.745)),
+            "Slime_Eye": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+            "Slime_Mouth": ((0.195, 0.027, 0.044), (0.112, 0.014, 0.03)),
+        },
+        "textured": [],
+        "unlit": {"Slime_Blush": (1.0, 0.608, 0.69, 1.0), "Slime_Glint": (1.0, 1.0, 1.0, 1.0),
+                  "Slime_Shine": (0.918, 0.969, 1.0, 1.0), "Slime_Outline": (0.11, 0.09, 0.13, 1.0)},
+        "clips": {
+            "Idle": (True, [("blink", 28)]),
+            "TakeHit": (False, [("recovered", 18)]),
+            "Bounce": (False, [("windup", 6), ("hit", 10), ("recovered", 20)]),
+            "GooSpit": (False, [("windup", 6), ("projectile", 14), ("recovered", 24)]),
+            "Die": (False, [("hit_ground", 24), ("settled", 32)]),
+            "Celebrate": (True, [("jump", 6), ("land", 24)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
+}
+
+
+def assets():
+    return mcp("asset_list", {})["assets"]
+
+
+def group_of(name):
+    return "Models/%s/%s" % (name, name)
+
+
+def toon_shader():
+    for a in assets():
+        if a["name"] == "Toon" and a["type"].endswith("ShaderAsset"):
+            return a["guid"]
+    guid = mcp("asset_create", {"creator": "Low-Level Shader", "name": "Toon", "group": "Shaders"})["guid"]
+    print("made Shaders/Toon: put the Toon source in Sources/Shaders/Toon.hlsl")
+    return guid
+
+
+def import_model(name):
+    src = os.path.join(ART, name, MODELS[name].get("file", name + ".glb"))
+    tmp = os.path.join(tempfile.gettempdir(), "battlesim-units", name + ".glb")
+    os.makedirs(os.path.dirname(tmp), exist_ok=True)
+    shutil.copyfile(src, tmp)
+    # Each clip's Loop as the import takes it; a re-import keeps clip settings and events, but
+    # not the materials' shaders and values (materials() puts those back).
+    parts = {clip: {"Loop": loops} for clip, (loops, _) in MODELS[name]["clips"].items()}
+    r = mcp("asset_import", {"source": tmp, "group": "Models/" + name, "parts": parts})
+    print("imported %s: %s" % (name, r.get("guid")))
+
+
+# ---- materials ----
+
+def layout(x):
+    names = re.findall(r"<string>([^<]+)</string>",
+                       re.search(r'<array name="propertyNames".*?</array>', x, re.S).group(0))
+    offs = [int(v) for v in re.findall(r"<u32>(\d+)</u32>",
+                                       re.search(r'<array name="propertyOffsets".*?</array>', x, re.S).group(0))]
+    return dict(zip(names, offs))
+
+
+def set_uniforms(guid, values):
+    """Writes property values into the material's uniform defaults (its block, as bytes)."""
+    x = mcp("asset_data_read", {"guid": guid})["xml"]
+    m = re.search(r'(<array name="uniformDefaults" count="(\d+)">)(.*?)(</array>)', x, re.S)
+    data = bytearray(int(b) for b in re.findall(r"<u8>(\d+)</u8>", m.group(3)))
+    off = layout(x)
+    for k, v in values.items():
+        v = v if isinstance(v, (list, tuple)) else [v]
+        struct.pack_into("<%df" % len(v), data, off[k], *[float(f) for f in v])
+    body = "".join("\n\t\t\t\t\t<u8>%d</u8>" % b for b in data) + "\n\t\t\t\t"
+    mcp("asset_data_write", {"guid": guid, "xml": x[:m.start(3)] + body + x[m.end(3):]})
+
+
+def materials(name, spec, shader):
+    mats = {a["name"]: a["guid"] for a in assets()
+            if a["type"].endswith("MaterialAsset") and a.get("group") == group_of(name)}
+    for n, (lit, shade) in spec["toon"].items():
+        mcp("material_set_shader", {"material": mats[n], "shader": shader})
+        set_uniforms(mats[n], {"BaseColor": (1, 1, 1, 1), "LitColor": lit, "ShadeColor": shade, "UseTexture": 0.0})
+    for n in spec["textured"]:
+        mcp("material_set_shader", {"material": mats[n], "shader": shader})
+        set_uniforms(mats[n], {"BaseColor": (1, 1, 1, 1), "UseTexture": 1.0})
+    for n, colour in spec["unlit"].items():
+        mcp("material_set_shader", {"material": mats[n], "shader": "unlit"})
+        set_uniforms(mats[n], {"BaseColor": colour})
+    print("%s: %d materials" % (name, len(spec["toon"]) + len(spec["textured"]) + len(spec["unlit"])))
+
+
+# ---- clips ----
+
+def array(field, kind, values):
+    if not values:
+        return '<array name="%s" count="0"/>' % field
+    ind = "\n\t\t\t\t"
+    body = "".join(ind + "\t<%s>%s</%s>" % (kind, v, kind) for v in values)
+    return '<array name="%s" count="%d">%s%s</array>' % (field, len(values), body, ind)
+
+
+def clips(name, spec):
+    have = {a["name"]: a["guid"] for a in assets()
+            if a["type"].endswith("AnimationClipAsset") and a.get("group") == group_of(name)}
+    for clip, (loops, events) in spec["clips"].items():
+        guid = have.get(clip)
+        if guid is None:
+            print("  %s has no clip %s" % (name, clip))
+            continue
+        x = mcp("asset_data_read", {"guid": guid})["xml"]
+        x = re.sub(r'<bool name="isLooping">\w+</bool>', '<bool name="isLooping">%s</bool>' % str(loops).lower(), x, count=1)
+        for field, kind, values in (("eventTime", "f32", ["%.5f" % (f / FPS) for _, f in events]),
+                                    ("eventName", "string", [n for n, _ in events])):
+            x, n = re.subn(r'<array name="%s"[^>]*?(/>|>.*?</array>)' % field,
+                           lambda _: array(field, kind, values), x, count=1, flags=re.S)
+            if n != 1:
+                raise SystemExit("%s/%s: no %s array" % (name, clip, field))
+        mcp("asset_data_write", {"guid": guid, "xml": x})
+    print("%s: %d clips" % (name, len(spec["clips"])))
+
+
+def main(argv):
+    do_import = bool(argv) and argv[0] == "import"
+    names = [a for a in argv if a != "import"] or list(MODELS)
+    shader = toon_shader()
+    for name in names:
+        if do_import:
+            import_model(name)
+        materials(name, MODELS[name], shader)
+        clips(name, MODELS[name])
+    print(mcp("asset_cook", {}))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

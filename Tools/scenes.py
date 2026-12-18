@@ -8,8 +8,17 @@ braziers along its back, rocks and trees beyond it, a late afternoon sun (look.p
 profile), and the camera at the arena's front, raised, looking down at both teams.
 
 The two teams face each other across it, as the original's two rows did (its Ally1-3 and
-Enemy1-3 stand points; its fourth of each stood empty and is left out): the player's Julius, Thor
+Enemy1-3 stand points; its fourth of each stood empty and is left out): the player's Pip, Thor
 and Slime on the left, the enemy's Golem and two Slimes on the right.
+
+The animated models (units.py imports them) replace the placeholders one by one as they are made:
+Pip (in Julius's place) and the Slime so far, scaled to the stage. Each is its prefab instance
+under the fighter's Model, ClipRelay and ModelVariant added to the instance's root (its clip events
+to the Fighter; its look for its variant, in the title too), and under that root the sockets its
+moves need: Pip's BeamSocket (on the beam bone) with BeamCharge and BeamFire (idle until the
+Fighter plays them), the Slime's CastSocket (on fx_cast). The enemy's Slimes are its green variant
+(ModelVariant's and the Fighter's `variant`: the look, and the goo's colour). A model not imported
+yet is its placeholder.
 - Battle: each fighter an entity with the Fighter behaviour (its card, team and row slot), its
   model under Model, its plate (a GUI billboard of FighterPlate) under Plate, its target ring
   under Ring and its turn marker (a gold ring) under Marker; the scene's behaviour is
@@ -20,23 +29,31 @@ and Slime on the left, the enemy's Golem and two Slimes on the right.
 Run after art.py, models.py, look.py, behaviors.py and importui.py. A re-run writes over the same
 scenes, keeping their ids.
 """
-import math, os, sys
+import math, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bsgen import Doc, assets, mcp, yaw, pitch
+from bsgen import NIL, Doc, add_op, assets, behaviors_value, mcp, yaw, pitch
 import art, look, models
 
-# (card, model prefab, row slot, position, plate size class, ring radius)
+# (card, model, row slot, position, plate size class, ring radius, variant). The model is an
+# animated one's name (ANIMATED) or a placeholder prefab's (models.py).
 PLAYER = [
-    ("Julius", "Julius", 0, (-2.8, 0.0, -2.2), "medium", 0.62),
-    ("Thor", "Thor", 1, (-4.8, 0.0, 0.2), "medium", 0.66),
-    ("Slime", "SlimeBlue", 2, (-2.6, 0.0, 2.4), "small", 0.62),
+    ("Pip", "Pip", 0, (-2.8, 0.0, -2.2), "medium", 0.62, ""),
+    ("Thor", "Thor", 1, (-4.8, 0.0, 0.2), "medium", 0.66, ""),
+    ("Slime", "Slime", 2, (-2.6, 0.0, 2.4), "small", 0.62, ""),
 ]
 ENEMY = [
-    ("Golem", "Golem", 0, (2.8, 0.0, -2.2), "large", 0.9),
-    ("Slime", "SlimeGreen", 1, (4.8, 0.0, 0.2), "small", 0.62),
-    ("Slime", "SlimeGreen", 2, (2.6, 0.0, 2.4), "small", 0.62),
+    ("Golem", "Golem", 0, (2.8, 0.0, -2.2), "large", 0.9, ""),
+    ("Slime", "Slime", 1, (4.8, 0.0, 0.2), "small", 0.62, "Green"),
+    ("Slime", "Slime", 2, (2.6, 0.0, 2.4), "small", 0.62, "Green"),
 ]
+
+# The animated models: their scale on the stage, their sockets, and the placeholder each stands in
+# for until it is imported (by variant).
+ANIMATED = {
+    "Pip": {"scale": 1.5, "socket": "beam", "placeholder": {"": "Julius"}},
+    "Slime": {"scale": 2.0, "socket": "cast", "placeholder": {"": "SlimeBlue", "Green": "SlimeGreen"}},
+}
 FACING = {0: 62.0, 1: -62.0}  # the player's face +X (toward the enemy), turned a little to the camera
 # The rows zigzag (the middle fighter wider out), so a front fighter's plate does not hide the one
 # behind it.
@@ -122,15 +139,60 @@ class Stage:
             self.mesh("CrownTop%d" % (i + 1), "Cone", "Foliage", (x, 4.1 * s, z), (1.4 * s, 2.0 * s, 1.4 * s))
 
 
-def fighter(d, stage, prefabs, cls, plate, team, entry, battle):
-    card, model, slot, pos, size, ring = entry
+def animated_models():
+    """The imported animated models: name -> (prefab guid, its root's id in the prefab)."""
+    out = {}
+    for a in assets():
+        if a["type"].endswith("PrefabDocument") and a["name"] == "Prefab":
+            group = a.get("group", "")
+            for name in ANIMATED:
+                if group == "Models/%s/%s" % (name, name):
+                    xml = mcp("prefab_read", {"guid": a["guid"]})["xml"]
+                    root = re.search(r'<string name="id">([^<]+)</string>\s*<string name="name">[^<]*</string>\s*'
+                                     r'<u8 name="active">\d</u8>\s*<string name="parent">%s</string>' % NIL, xml)
+                    out[name] = (a["guid"], root.group(1))
+    return out
+
+
+def effect_assets():
+    return {a["name"]: a["guid"] for a in assets() if a["type"].endswith("ParticleEffectAsset")}
+
+
+def model(d, body, prefabs, animated, effects, cls, team, name, variant):
+    """The fighter's model under `body`: the animated one with its relay and sockets, or the
+    placeholder."""
+    if name not in animated:
+        d.instance(prefabs[ANIMATED[name]["placeholder"][variant] if name in ANIMATED else name],
+                   rot=yaw(FACING[team]), parent=body)
+        return
+    spec = ANIMATED[name]
+    prefab, root = animated[name]
+    s = spec["scale"]
+    live = d.instance(prefab, rot=yaw(FACING[team]), scale=(s, s, s), parent=body, root=root,
+                      ops=[add_op(root, "behavior", behaviors=behaviors_value(
+                          (cls["ClipRelay"], {}), (cls["ModelVariant"], {"variant": variant})))])
+    if spec["socket"] == "beam":
+        sock = d.entity("BeamSocket", parent=live)
+        d.add(sock, "bone_attachment", bone="beam")
+        charge = d.entity("BeamCharge", (0.0, 0.09, 0.0), parent=sock)
+        d.add(charge, "particle_effect", effect=effects["BeamCharge"], autoPlay=False)
+        fire = d.entity("BeamFire", (0.0, 0.03, 0.0), parent=sock)
+        d.add(fire, "particle_effect", effect=effects["BeamFire"], autoPlay=False)
+    elif spec["socket"] == "cast":
+        sock = d.entity("CastSocket", parent=live)
+        d.add(sock, "bone_attachment", bone="fx_cast")
+
+
+def fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle):
+    card, name_of_model, slot, pos, size, ring, variant = entry
     name = ("Ally" if team == 0 else "Enemy") + str(slot + 1)
     root = d.entity(name, pos)
     body = d.entity("Model", (0.0, 0.0, 0.0), parent=root)
-    d.instance(prefabs[model], rot=yaw(FACING[team]), parent=body)
+    model(d, body, prefabs, animated, effects, cls, team, name_of_model, variant)
     if not battle:
         return
-    d.script(root, (cls["Fighter"], {"card": card, "team": team, "slot": slot, "size": size}))
+    d.script(root, (cls["Fighter"], {"card": card, "team": team, "slot": slot, "size": size,
+                                     "variant": variant}))
     p = d.entity("Plate", (0.0, 0.0, 0.0), parent=root)
     d.add(p, "gui.Billboard", document=plate, offset={"x": 0.0, "y": 0.0, "z": 0.0},
           orientation=1, scaleMode=1, referenceDistance=10.0, minScale=0.4, maxScale=1.6,
@@ -150,6 +212,9 @@ def main():
         by.setdefault(a["type"], {})[a["name"]] = a["guid"]
     cls = by["BehaviorClassAsset"]
     plate = by["GuiDocumentAsset"]["FighterPlate"]
+    animated = animated_models()
+    effects = effect_assets()
+    print("animated:", ", ".join(sorted(animated)) or "none yet")
 
     for name, battle in (("Title", False), ("Battle", True)):
         guid = by.get("SceneDocument", {}).get(name)
@@ -161,7 +226,7 @@ def main():
         stage.build()
         for team, row in ((0, PLAYER), (1, ENEMY)):
             for entry in row:
-                fighter(d, stage, prefabs, cls, plate, team, entry, battle)
+                fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle)
         if battle:
             d.level_script(cls["BattleManager"])
         else:

@@ -26,7 +26,7 @@
 			<string>fdeec9cb-76d3-4131-91b6-70d899c6fc49</string>
 		</array>
 		<string name="guiLoadingDocumentId">00000000-0000-0000-0000-000000000000</string>
-		<array name="plugins" count="5">
+		<array name="plugins" count="6">
 			<object>
 				<string name="id">battlesim</string>
 				<string name="path">Code/BattleSim</string>
@@ -53,6 +53,12 @@
 			</object>
 			<object>
 				<string name="id">audio</string>
+				<string name="path"/>
+				<array name="platforms" count="0"/>
+				<object name="settings"/>
+			</object>
+			<object>
+				<string name="id">particles</string>
 				<string name="path"/>
 				<array name="platforms" count="0"/>
 				<object name="settings"/>

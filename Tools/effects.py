@@ -1,0 +1,346 @@
+"""effects.py: BattleSim's attack effects (particle effects, their textures and the one-shot prefabs
+that carry them), written through the editor's MCP (after Snowline's Tools/particles.py).
+
+- BeamCharge, BeamFire: Pip's Dragon Beam (they ride a socket on the beam bone, under the fighter).
+- BeamImpact (prefab FxBeamImpact): where the beam meets its target, for as long as it fires.
+- ClawSlash (prefab FxClaw): Pip's Slash, on the target.
+- GooBlob (prefab FxGooBlob): the Slime's Goo Spit in flight; GooSplat (prefab FxGooSplat): where
+  it lands, and on a Bounce's target.
+No lights: every glow is a particle. The textures are drawn here, into fx_textures/, and imported.
+The prefabs carry FxLifetime, which removes them once their effect has played out.
+
+Run after behaviors.py (FxLifetime's class asset). Safe to run again: it writes over what it made.
+"""
+import copy, math, os, struct, sys, zlib
+import xml.etree.ElementTree as ET
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import mcp as _m
+TEX = os.path.join(HERE, "fx_textures")
+
+def mcp(tool, args): return _m.call(tool, args)
+def num(v):
+    if isinstance(v, bool): return "true" if v else "false"
+    if isinstance(v, float): return repr(v)
+    return str(v)
+def fnv(text):
+    h = 14695981039346656037
+    for b in text.encode(): h = ((h ^ b) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+    return h
+def el(kind, name, value=None):
+    e = ET.Element(kind)
+    if name is not None: e.set("name", name)
+    if value is not None: e.text = num(value)
+    return e
+def vec(name, values, keys="xyzw"):
+    o = el("object", name)
+    for k, v in zip(keys, values): o.append(el("f32", k, float(v)))
+    return o
+def module(name, *fields):
+    o = el("object", None); o.append(el("string", "type", "Particles." + name))
+    body = el("object", None)
+    for f in fields: body.append(f)
+    o.append(body); return o
+def shape(kind=0, radius=0.0, extents=(0, 0, 0), angle=0.7853982, arc=1.0, shell=False):
+    return [el("u8", "type", kind), el("f32", "radius", float(radius)), vec("extents", extents),
+            el("f32", "angle", float(angle)), el("f32", "arc", float(arc)), el("bool", "emitFromShell", shell)]
+def position(**s): return module("PositionInitializer", *shape(**s), el("bool", "localSpace", False))
+def lifetime(lo, hi): return module("LifetimeInitializer", el("f32", "min", float(lo)), el("f32", "max", float(hi)))
+def velocity(base, randomness, outward=0.0, **s):
+    return module("VelocityInitializer", vec("baseVelocity", base), vec("randomness", randomness),
+                  el("f32", "shapeDirectionSpeed", float(outward)), el("f32", "velocityInheritance", 0.0), *shape(**s))
+def size(lo, hi): return module("SizeInitializer", vec("min", lo, "xy"), vec("max", hi, "xy"))
+def color(lo, hi=None): return module("ColorInitializer", vec("min", lo), vec("max", hi or lo))
+def gravity(m): return module("GravityBehavior", el("f32", "multiplier", float(m)), vec("direction", (0, -1, 0)))
+def drag(a): return module("DragBehavior", el("f32", "drag", float(a)))
+def attractor(strength, pos=(0, 0, 0), radius=0.0):
+    return module("AttractorBehavior", el("f32", "strength", float(strength)), vec("position", pos), el("f32", "radius", float(radius)))
+def curve(name, keys):
+    out = el("object", name); out.append(el("i32", "keyCount", len(keys)))
+    for t, v in keys:
+        k = el("object", "key")
+        for n, x in (("time", t), ("value", v), ("tangentIn", 0.0), ("tangentOut", 0.0)): k.append(el("f32", n, float(x)))
+        k.append(el("u8", "interpolation", 2)); k.append(el("u8", "tangentMode", 3)); out.append(k)
+    return out
+def alpha_over_life(*keys): return module("AlphaOverLifetimeBehavior", curve("curve", keys))
+def size_over_life(*keys):
+    return module("SizeOverLifetimeBehavior", curve("size", keys), el("bool", "separateAxes", False), curve("sizeY", ()))
+
+ADD = 1
+BILLBOARD, STRETCHED, LIGHT = 0, 1, 6
+WORLD, LOCAL = 0, 1
+
+def system(template, name, count, inits, behaviors, texture=None, render=BILLBOARD, space=LOCAL,
+           rate=0.0, burst=0, blend=ADD):
+    s = copy.deepcopy(template); f = {}
+    for child in s: f.setdefault(child.get("name"), child)
+    f["maxParticles"].text = str(max(count, 1)); f["name"].text = name
+    f["seed"].text = str(fnv("pip.fx::" + name)); f["desiredMode"].text = "0"
+    f["simSpace"].text = str(space); f["blend"].text = str(blend); f["render"].text = str(render)
+    f["textureRef"].text = "00000000-0000-0000-0000-000000000000"; f["soft"].text = "false"
+    em = f["emitter"]; cont = rate > 0.0
+    for n, v in (("mode", 0 if cont else 1), ("spawnRate", rate), ("burstCount", 0 if cont else burst),
+                 ("burstInterval", 0.0), ("burstCycles", 0 if cont else 1), ("isEmitting", True),
+                 ("duration", 0.0), ("looping", cont)):
+        em.find("*[@name='%s']" % n).text = num(v)
+    for key, items in (("initializers", inits), ("behaviors", behaviors)):
+        arr = f[key]
+        for old in list(arr): arr.remove(old)
+        for it in items: arr.append(it)
+        arr.set("count", str(len(items)))
+    return s, texture
+
+def assets(): return mcp("asset_list", {})["assets"]
+def asset(name, short_type, creator=None, source=None, group=None):
+    for a in assets():
+        if a["name"] == name and a["type"].endswith(short_type): return a["guid"]
+    if source: return mcp("asset_import", {"source": source, "group": group})["guid"]
+    return mcp("asset_create", {"creator": creator, "name": name, "group": "Effects"})["guid"]
+
+def png(path, n, fn):
+    rows = b"".join(b"\x00" + bytes(c for x in range(n) for c in fn(x, y)) for y in range(n))
+    def chunk(t, d): return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    open(path, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", n, n, 8, 6, 0, 0, 0))
+                           + chunk(b"IDAT", zlib.compress(rows, 9)) + chunk(b"IEND", b""))
+
+def soft_dot():
+    os.makedirs(TEX, exist_ok=True); p = os.path.join(TEX, "BeamDot.png")
+    def px(x, y, n=64):
+        d = (((x + 0.5) / n - 0.5) ** 2 + ((y + 0.5) / n - 0.5) ** 2) ** 0.5 * 2.0
+        a = max(0.0, 1.0 - d) ** 2.2
+        return (255, 255, 255, int(a * 255 + 0.5))
+    png(p, 64, px)
+    asset("BeamDot", "TextureAsset", source=p, group="Effects")
+    return "Effects/BeamDot"
+
+def effect(name, build):
+    guid = asset(name, "ParticleEffectAsset", creator="Particle Effect")
+    root = ET.fromstring(mcp("asset_data_read", {"guid": guid})["xml"])
+    payload = root.find("object[@name='payload']").find("object")
+    payload.find("string[@name='name']").text = name
+    systems = payload.find("array[@name='systems']")
+    template = copy.deepcopy(systems[0])
+    for old in list(systems): systems.remove(old)
+    built = build(template)
+    for s, _ in built: systems.append(s)
+    systems.set("count", str(len(built)))
+    paths = payload.find("array[@name='texturePaths']")
+    for old in list(paths): paths.remove(old)
+    for _, tex in built: paths.append(el("string", None, tex or ""))
+    paths.set("count", str(len(built)))
+    mcp("asset_data_write", {"guid": guid, "xml": ET.tostring(root, encoding="unicode")})
+    print(name, guid); return guid
+
+DOT = "Effects/BeamDot"  # drawn and imported by soft_dot() (main)
+GOLD = (1.0, 0.78, 0.30, 1.0); HOT = (1.0, 0.93, 0.62, 1.0); WHITE = (1.0, 1.0, 0.96, 1.0); ORANGE = (1.0, 0.52, 0.15, 1.0)
+
+# Charge-up: motes thrown inward from a shell round the mouth, timed to die as they arrive (so they
+# converge rather than overshoot), a glowing orb swelling over the charge, no lights.
+# Local space: it all rides the beam bone.
+def charge(t):
+    return [
+        system(t, "Motes", 300, [position(kind=1, radius=0.6, shell=True), lifetime(0.13, 0.15),
+                                 velocity((0, 0, 0), (0.0, 0.0, 0.0), outward=-4.2, kind=1, radius=0.6, shell=True),
+                                 size((0.035, 0.035), (0.055, 0.055)), color(HOT, WHITE)],
+               [alpha_over_life((0, 0), (0.3, 1), (1, 0.9))], texture=DOT, render=STRETCHED, rate=420.0),
+        system(t, "Embers", 160, [position(kind=1, radius=0.35, shell=True), lifetime(0.3, 0.4),
+                                  velocity((0, 0, 0), (0.05, 0.05, 0.05), outward=-1.0, kind=1, radius=0.35, shell=True),
+                                  size((0.025, 0.025), (0.04, 0.04)), color(ORANGE, GOLD)],
+               [alpha_over_life((0, 0), (0.4, 1), (1, 0.7))], texture=DOT, rate=200.0),
+        system(t, "Orb", 4, [position(), lifetime(0.62, 0.62), velocity((0, 0, 0), (0, 0, 0)),
+                             size((0.05, 0.05), (0.05, 0.05)), color(HOT)],
+               [size_over_life((0, 0.06), (0.75, 0.34), (1, 0.42)), alpha_over_life((0, 0.6), (1, 1))],
+               texture=DOT, burst=1),
+        system(t, "OrbCore", 4, [position(), lifetime(0.62, 0.62), velocity((0, 0, 0), (0, 0, 0)),
+                                 size((0.05, 0.05), (0.05, 0.05)), color(WHITE)],
+               [size_over_life((0, 0.02), (0.75, 0.14), (1, 0.18)), alpha_over_life((0, 0.8), (1, 1))],
+               texture=DOT, burst=1),
+        system(t, "OrbFlicker", 60, [position(kind=1, radius=0.03), lifetime(0.06, 0.1), velocity((0, 0, 0), (0, 0, 0)),
+                                     size((0.18, 0.18), (0.32, 0.32)), color(ORANGE, GOLD)],
+               [alpha_over_life((0, 0.6), (1, 0))], texture=DOT, rate=60.0),
+    ]
+
+# Fire: the beam (fast streaks out along the socket's +Y, an orange-gold sheath round a white core;
+# spawned along a short box so a frame's batch does not travel as a clump; one speed and one life,
+# so where the farthest streak ends is known and the Fighter can stretch it onto its target; no
+# fade at the end, so the beam ends there, on the target's surface, under the impact), a
+# flaring flash at the mouth, sparks thrown off it (world space, falling), no lights.
+def fire(t):
+    return [
+        system(t, "Sheath", 300, [position(kind=3, extents=(0.035, 0.16, 0.035)), lifetime(0.18, 0.18),
+                                  velocity((0, 17.0, 0), (0.3, 0.0, 0.3)), size((0.24, 0.24), (0.3, 0.3)), color(ORANGE, GOLD)],
+               [alpha_over_life((0, 0.75), (1, 0.55))], texture=DOT, render=STRETCHED, rate=900.0),
+        system(t, "Core", 300, [position(kind=3, extents=(0.01, 0.16, 0.01)), lifetime(0.18, 0.18),
+                                velocity((0, 17.0, 0), (0.03, 0.0, 0.03)), size((0.09, 0.09), (0.11, 0.11)), color(WHITE)],
+               [alpha_over_life((0, 1), (1, 1))], texture=DOT, render=STRETCHED, rate=900.0),
+        system(t, "Flash", 30, [position(kind=1, radius=0.02), lifetime(0.06, 0.1), velocity((0, 0.5, 0), (0, 0, 0)),
+                                size((0.34, 0.34), (0.5, 0.5)), color(HOT, WHITE)],
+               [alpha_over_life((0, 1), (1, 0))], texture=DOT, rate=60.0),
+        system(t, "Sparks", 90, [position(kind=1, radius=0.04), lifetime(0.25, 0.45),
+                                 velocity((0, 2.5, 0), (2.2, 1.0, 2.2)), size((0.02, 0.02), (0.035, 0.035)), color(ORANGE, HOT)],
+               [gravity(1.0), drag(1.5), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, space=WORLD, rate=100.0),
+    ]
+
+
+def smooth(a, b, x):
+    t = min(1.0, max(0.0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
+
+def claw_texture(n=256):
+    """Three curved marks, upper right to lower left: a white-hot core, an orange-gold rim, a soft
+    warm glow. The colour is baked in; the particle stays white."""
+    slashes = []
+    perp = (0.86, 0.50)
+    for k, (t0, t1, w) in zip((-1, 0, 1), ((0.12, 0.88, 0.034), (0.02, 0.98, 0.042), (0.12, 0.88, 0.034))):
+        o = (perp[0] * 0.14 * k, perp[1] * 0.14 * k)
+        pts = []
+        for i in range(64):
+            t = t0 + (t1 - t0) * i / 63.0
+            u = 1 - t
+            x = u * u * 0.80 + 2 * u * t * 0.72 + t * t * 0.28 + o[0] - 0.04
+            y = u * u * 0.08 + 2 * u * t * 0.60 + t * t * 0.92 + o[1] - 0.02
+            s = (i / 63.0)
+            pts.append((x, y, w * max(0.0, math.sin(math.pi * s)) ** 0.75))
+        slashes.append(pts)
+    img = [[(0, 0, 0, 0)] * n for _ in range(n)]
+    for y in range(n):
+        v = (y + 0.5) / n
+        for x in range(n):
+            u = (x + 0.5) / n
+            best_d, glow = 9.0, 0.0
+            for pts in slashes:
+                for (ax, ay, aw), (bx, by, bw) in zip(pts, pts[1:]):
+                    if min(abs(u - ax), abs(u - bx)) > 0.14 or min(abs(v - ay), abs(v - by)) > 0.14: continue
+                    ex, ey = bx - ax, by - ay
+                    h = max(0.0, min(1.0, ((u - ax) * ex + (v - ay) * ey) / (ex * ex + ey * ey)))
+                    dx, dy = u - (ax + ex * h), v - (ay + ey * h)
+                    dist = math.sqrt(dx * dx + dy * dy); w = aw + (bw - aw) * h
+                    if w > 0.002: best_d = min(best_d, dist / w)
+                    glow = max(glow, math.exp(-(dist / 0.045) ** 2) * min(1.0, w / 0.02))
+            core = 1.0 - smooth(0.75, 1.15, best_d)
+            rim = smooth(0.25, 0.85, best_d)
+            r, g, b = 255, int(255 - 95 * rim), int(250 - 190 * rim)
+            a = max(core, 0.45 * glow)
+            if core < 0.5: r, g, b = 255, 150, 60
+            img[y][x] = (r, g, b, int(a * 255 + 0.5))
+    return img
+
+def write_claw():
+    os.makedirs(TEX, exist_ok=True); p = os.path.join(TEX, "ClawMarks.png")
+    img = claw_texture()
+    png(p, 256, lambda x, y: img[y][x])
+    asset("ClawMarks", "TextureAsset", source=p, group="Effects")
+    return "Effects/ClawMarks"
+
+def rotation(lo, hi):
+    return module("RotationInitializer", el("f32", "min", float(lo)), el("f32", "max", float(hi)), el("f32", "min", 0.0), el("f32", "max", 0.0))
+
+CLAW = "Effects/ClawMarks"  # drawn and imported by write_claw() (main)
+
+def claw(t):
+    return [
+        system(t, "Marks", 2, [position(), lifetime(0.36, 0.36), velocity((0, 0, 0), (0, 0, 0)), size((0.6, 0.6), (0.6, 0.6)),
+                               color(WHITE), rotation(-0.3, 0.3)],
+               [size_over_life((0, 0.55), (0.1, 0.92), (0.22, 0.84), (1, 0.86)), alpha_over_life((0, 1), (0.45, 1), (1, 0))],
+               texture=CLAW, burst=1, space=WORLD),
+        system(t, "Flash", 2, [position(), lifetime(0.1, 0.1), velocity((0, 0, 0), (0, 0, 0)), size((0.5, 0.5), (0.5, 0.5)), color(HOT)],
+               [size_over_life((0, 0.3), (1, 0.6)), alpha_over_life((0, 0.9), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Sparks", 30, [position(kind=1, radius=0.05), lifetime(0.2, 0.4),
+                                 velocity((0, 0.6, 0), (2.4, 2.0, 2.4), outward=1.5, kind=1, radius=0.05),
+                                 size((0.02, 0.02), (0.035, 0.035)), color(ORANGE, HOT)],
+               [gravity(1.5), drag(2.5), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, space=WORLD, burst=22),
+    ]
+
+
+def impact(t):
+    return [
+        system(t, "Glow", 40, [position(kind=1, radius=0.02), lifetime(0.08, 0.12), velocity((0, 0, 0), (0, 0, 0)),
+                               size((0.42, 0.42), (0.58, 0.58)), color(ORANGE, GOLD)],
+               [size_over_life((0, 0.8), (1, 1.15)), alpha_over_life((0, 0.85), (1, 0))], texture=DOT, rate=60.0),
+        system(t, "Core", 30, [position(kind=1, radius=0.01), lifetime(0.05, 0.08), velocity((0, 0, 0), (0, 0, 0)),
+                               size((0.18, 0.18), (0.26, 0.26)), color(HOT, WHITE)],
+               [alpha_over_life((0, 1), (1, 0))], texture=DOT, rate=60.0),
+        system(t, "Sparks", 160, [position(kind=1, radius=0.04), lifetime(0.18, 0.38),
+                                  velocity((0, 0.8, 0), (1.6, 1.2, 1.6), outward=2.6, kind=1, radius=0.04),
+                                  size((0.018, 0.018), (0.032, 0.032)), color(ORANGE, HOT)],
+               [gravity(1.6), drag(2.2), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED,
+               space=WORLD, rate=260.0),
+        system(t, "Embers", 60, [position(kind=1, radius=0.08), lifetime(0.45, 0.75),
+                                 velocity((0, 0.5, 0), (0.3, 0.25, 0.3), outward=0.4, kind=1, radius=0.08),
+                                 size((0.03, 0.03), (0.05, 0.05)), color(ORANGE, GOLD)],
+               [drag(1.2), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, space=WORLD, rate=45.0),
+    ]
+
+
+# Goo: alpha-blended (goo is not a light), in the Slime's colours. A blob in flight: a solid core
+# of overlapping soft dots riding the entity (local space), a white glint on it, and a trail of
+# droplets left behind in the world, falling. The splat: a blot swelling and fading, droplets
+# thrown out and falling, a few white glints.
+ALPHA = 0
+GOO = {"Blue": ((0.40, 0.72, 1.0, 1.0), (0.20, 0.48, 0.92, 1.0)),
+       "Green": ((0.55, 0.88, 0.40, 1.0), (0.30, 0.66, 0.22, 1.0))}
+
+def goo_blob(light, dark):
+    def build(t):
+        return [
+            system(t, "Body", 40, [position(kind=1, radius=0.015), lifetime(0.07, 0.09), velocity((0, 0, 0), (0, 0, 0)),
+                                   size((0.17, 0.17), (0.19, 0.19)), color(light, dark)],
+                   [alpha_over_life((0, 1), (1, 1))], texture=DOT, rate=90.0, blend=ALPHA),
+            system(t, "Glint", 12, [position(), lifetime(0.07, 0.07), velocity((0, 0, 0), (0, 0, 0)),
+                                    size((0.05, 0.05), (0.05, 0.05)), color((1, 1, 1, 0.9))],
+                   [], texture=DOT, rate=40.0, blend=ALPHA),
+            system(t, "Trail", 80, [position(kind=1, radius=0.04), lifetime(0.25, 0.4), velocity((0, 0, 0), (0.25, 0.2, 0.25)),
+                                    size((0.035, 0.035), (0.07, 0.07)), color(light, dark)],
+                   [gravity(0.9), size_over_life((0, 1), (1, 0.4)), alpha_over_life((0, 0.95), (0.7, 0.8), (1, 0))],
+                   texture=DOT, space=WORLD, rate=110.0, blend=ALPHA),
+        ]
+    return build
+
+def goo_splat(light, dark):
+    def build(t):
+        return [
+            system(t, "Blot", 2, [position(), lifetime(0.3, 0.3), velocity((0, 0, 0), (0, 0, 0)),
+                                  size((0.2, 0.2), (0.2, 0.2)), color(light)],
+                   [size_over_life((0, 0.22), (0.25, 0.42), (1, 0.48)), alpha_over_life((0, 1), (0.5, 0.85), (1, 0))],
+                   texture=DOT, burst=1, space=WORLD, blend=ALPHA),
+            system(t, "Drops", 40, [position(kind=1, radius=0.05), lifetime(0.35, 0.6),
+                                    velocity((0, 1.1, 0), (1.4, 0.8, 1.4), outward=1.8, kind=1, radius=0.05),
+                                    size((0.035, 0.035), (0.075, 0.075)), color(light, dark)],
+                   [gravity(2.2), drag(0.8), alpha_over_life((0, 1), (0.75, 1), (1, 0))],
+                   texture=DOT, burst=28, space=WORLD, blend=ALPHA),
+            system(t, "Glints", 12, [position(kind=1, radius=0.06), lifetime(0.15, 0.25),
+                                     velocity((0, 0.6, 0), (0.8, 0.5, 0.8)), size((0.025, 0.025), (0.04, 0.04)), color((1, 1, 1, 1))],
+                   [alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=8, space=WORLD, blend=ALPHA),
+        ]
+    return build
+
+
+def prefab(name, effect_guid, lifetime_class, seconds):
+    """A one-shot effect prefab: the effect, and FxLifetime to remove it after `seconds`."""
+    from bsgen import Doc
+    have = {a["name"]: a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Effects"}
+    d = Doc(name)
+    r = d.entity(name)
+    d.add(r, "particle_effect", effect=effect_guid)
+    d.script(r, (lifetime_class, {"lifetime": float(seconds)}))
+    g = d.write(have.get(name), prefab=True, group="Effects")
+    print("prefab %-14s %s" % (name, g))
+    return g
+
+
+def main():
+    soft_dot(); write_claw()
+    lifetime_class = {a["name"]: a["guid"] for a in assets()
+                      if a["type"].endswith("BehaviorClassAsset")}.get("FxLifetime")
+    if lifetime_class is None:
+        raise SystemExit("no FxLifetime class asset: build the code and run behaviors.py first")
+    effect("BeamCharge", charge); effect("BeamFire", fire)
+    prefab("FxBeamImpact", effect("BeamImpact", impact), lifetime_class, 1.8)
+    prefab("FxClaw", effect("ClawSlash", claw), lifetime_class, 1.0)
+    for variant, (light, dark) in GOO.items():
+        prefab("FxGooBlob" + variant, effect("GooBlob" + variant, goo_blob(light, dark)), lifetime_class, 3.0)
+        prefab("FxGooSplat" + variant, effect("GooSplat" + variant, goo_splat(light, dark)), lifetime_class, 1.2)
+    print(mcp("asset_cook", {}))
+
+
+if __name__ == "__main__":
+    main()

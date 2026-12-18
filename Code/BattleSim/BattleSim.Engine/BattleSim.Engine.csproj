@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <PackageReference Include="Diligent.Game" Version="$(DiligentVersion)" />
+    <PackageReference Include="Particles.Engine" Version="$(DiligentVersion)" />
   </ItemGroup>
 
 </Project>

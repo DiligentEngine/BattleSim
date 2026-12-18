@@ -22,8 +22,15 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
     private static Skill Crush(int icon) =>
         new Skill("Crush", CrushText, SkillTarget.SingleEnemy, 2.0f, icon);
 
-    public static readonly Card Julius = new Card("Julius", 150, 50, 50, 50,
-        [Crush(3), Crush(7), Crush(8), Crush(9)]);
+    /// Pip, the little dragon, in Julius's place (Julius's numbers): the first of the roster the
+    /// new models bring, which replace the original's cards one by one as they are made.
+    public static readonly Card Pip = new Card("Pip", 150, 50, 50, 50,
+    [
+        new Skill("Slash", "Rakes the enemy with its claws.", SkillTarget.SingleEnemy, 2.0f, 3),
+        new Skill("Bite", "Bites the enemy.", SkillTarget.SingleEnemy, 2.2f, 7),
+        new Skill("Dragon Beam", "Charges a beam of fire and lets it loose on the enemy.",
+            SkillTarget.SingleEnemy, 3.0f, 8),
+    ]);
 
     public static readonly Card Thor = new Card("Thor", 140, 55, 55, 55,
     [
@@ -32,10 +39,12 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         Crush(13), Crush(14), Crush(15),
     ]);
 
+    /// The Slime, now animated: the original's Lick became Bounce (its modifier kept), and its
+    /// three Crushes one Goo Spit.
     public static readonly Card Slime = new Card("Slime", 100, 35, 35, 35,
     [
-        new Skill("Lick", "Licks the enemy.", SkillTarget.SingleEnemy, 1.5f, 4),
-        Crush(10), Crush(11), Crush(12),
+        new Skill("Bounce", "Bounces into the enemy.", SkillTarget.SingleEnemy, 1.5f, 4),
+        new Skill("Goo Spit", "Spits a glob of goo at the enemy.", SkillTarget.SingleEnemy, 2.0f, 10),
     ]);
 
     public static readonly Card Golem = new Card("Golem", 120, 45, 50, 25,
@@ -53,7 +62,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
     {
-        "Julius" => Julius,
+        "Pip" or "Julius" => Pip,
         "Thor" => Thor,
         "Golem" => Golem,
         "Bat" => Bat,

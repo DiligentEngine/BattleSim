@@ -6,21 +6,33 @@ none of this is game content. To build the project again, in this order:
 
 1. Build the code (Project > Build and Reload Code, or `code_reload`), then `behaviors.py`: a
    behaviour class asset per class the game's code registers (Fighter, BattleManager,
-   BattleSimGame).
+   BattleSimGame, ClipRelay, FxLifetime, ModelVariant).
+2a. `effects.py`: the attack effects (Effects): the particle effects (BeamCharge, BeamFire,
+   BeamImpact, ClawSlash, GooBlob and GooSplat in blue and green) and the prefabs a move spawns
+   (FxBeamImpact, FxClaw, FxGooBlobBlue/Green, FxGooSplatBlue/Green, each with FxLifetime), their
+   textures drawn into `fx_textures/`. Needs the Particles plugin (enabled in the project).
+2b. `units.py import`: the animated fighters' models, made in Blender (Pip, Slime; the glTF from
+   `C:/DEV/Blender/<Name>/<Name>.glb`, or `BATTLESIM_ART`), imported into Models/<Name>; then
+   their materials put on the Toon shader (`Sources/Shaders/Toon.hlsl`) and their clips' events
+   and loop flags written, which an import does not bring and resets. Run it (without `import`
+   to skip the import) after every import. A model not imported yet is fought as its placeholder.
 2. `importui.py`: the screens (`ui/Title.xml`, `Hud.xml`, `Win.xml`, `Lose.xml`), the fighters'
    plate (`ui/FighterPlate.xml`, a billboard's document) and their sheet
    (`ui/BattleSimSheet.css`), each checked with `gui_validate`; the sheet made the project's.
 3. `scenes.py`: everything 3D, in one go, from the running editor's `component_schema`
    (`bsgen.py`):
    - `art.py`: the primitive meshes (Meshes) and the material palette (Materials);
-   - `models.py`: the fighters' models, a prefab each (Models: Julius, Thor, SlimeBlue,
-     SlimeGreen, Golem, Bat), built from the primitives;
+   - `models.py`: the placeholder models, a prefab each (Models: Julius, Thor, SlimeBlue,
+     SlimeGreen, Golem, Bat), built from the primitives; an animated model replaces its
+     placeholder in the scenes once `units.py` has imported it (Pip for Julius, the Slime for
+     both slimes, the enemy's in its green variant), with ClipRelay and ModelVariant on its root and its sockets;
    - `look.py`: the environment profile (Profiles/BattleSim Environment) and the post settings;
    - the two scenes, Title and Battle (Scenes), the stage and the six fighters.
    Each of the first three also runs alone.
 4. `fonts.py`: the UI font (Roboto, from the engine's fonts), then `settings.py`: the start
    scene, the run behaviour, the UI font and the render size.
-5. `codeids.py`: the asset ids the C# names (the screens and the Battle scene), written into
+5. `codeids.py`: the asset ids the C# names (the screens, the Battle scene, the animated models'
+   clips and the effect prefabs), written into
    `Code/BattleSim/BattleSim.Engine/*.cs`; then `code_reload` again.
 
 Every script is safe to run again: it writes over what it made, keeping the ids.

@@ -3,7 +3,7 @@
 <Screen class="pops title-screen" back="none" nav-default="fight-btn">
   <Panel class="title">
     <Label class="title-name" text="Battle Sim"/>
-    <Label class="title-sub" text="Julius, Thor and Slime against Golem and two Slimes"/>
+    <Label class="title-sub" text="Pip, Thor and Slime against Golem and two Slimes"/>
     <Panel class="menu">
       <Button id="fight-btn" class="menu-btn go" text="Fight!"/>
       <Button id="quit-btn" class="menu-btn" text="Quit"/>

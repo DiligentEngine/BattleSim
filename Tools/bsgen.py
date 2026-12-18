@@ -84,6 +84,24 @@ def record(owner, wire, **values):
             '%s</object></object>' % (owner, s["wireName"], dv["type"], dv["version"], body))
 
 
+def add_op(src, wire, **values):
+    """A prefab instance's component op that ADDS a component to one of the prefab's entities
+    (`src`, its id in the prefab), as the editor writes one (op 1, form 1, the component's data).
+    """
+    rec = record(NIL, wire, **values)
+    data = rec[rec.index('<object name="data">'):-len("</object>")]
+    return ('<object><string name="src">%s</string><string name="type">%s</string><u8 name="op">1</u8>'
+            '<u8 name="form">1</u8>%s</object>' % (src, schema(wire)["wireName"], data))
+
+
+def behaviors_value(*behaviors):
+    """A behavior component's `behaviors` items: (class guid, {property: value}) pairs."""
+    return ['<object><string name="class">%s</string><bool name="enabled">true</bool>'
+            '<f32 name="updateInterval">0</f32>'
+            '<array name="overrides" count="%d">%s</array></object>' % (g, len(o), "".join(override(k, v) for k, v in o.items()))
+            for g, o in behaviors]
+
+
 def vec(name, xyz, keys="xyz"):
     return '<object name="%s">%s</object>' % (name, "".join('<f32 name="%s">%s</f32>' % (k, num(float(v))) for k, v in zip(keys, xyz)))
 
@@ -175,15 +193,26 @@ class Doc:
         self.settings.append(settings("sceneBehavior", **{"class": guid},
                                       overrides=[override(k, v) for k, v in overrides.items()]))
 
-    def instance(self, prefab, pos=(0, 0, 0), rot=(0, 0, 0, 1), scale=(1, 1, 1), parent=None):
+    def instance(self, prefab, pos=(0, 0, 0), rot=(0, 0, 0, 1), scale=(1, 1, 1), parent=None, ops=(),
+                 root=None):
+        """A prefab instance; `ops` its component ops (add_op). Returns its root's id in the
+        scene, which entities of the scene's own can be parented to when `root` (the root's id in
+        the prefab) is given: the instance's members then name it, so the root respawns under
+        that id (a load gives the members it does not name new ones)."""
+        live = self.stable_id("instance")
+        # The members are src/live pairs, each pair's two strings straight in the array.
+        members = ('<array name="members" count="1"><string name="src">%s</string>'
+                   '<string name="live">%s</string></array>' % (root, live)
+                   if root else '<array name="members" count="0"/>')
         self.instances.append(
             '<string name="prefab">%s</string><string name="parent">%s</string>%s%s%s'
             '<string name="rootLive">%s</string><string name="owner">%s</string>'
             '<string name="nestedSrcRoot">%s</string><string name="nextSibling">%s</string>'
-            '<u8 name="placement">1</u8><array name="members" count="0"/><array name="destroyed" count="0"/>'
-            '<array name="transformOverrides" count="0"/><array name="componentOps" count="0"/>' % (
+            '<u8 name="placement">1</u8>%s<array name="destroyed" count="0"/>'
+            '<array name="transformOverrides" count="0"/><array name="componentOps" count="%d">%s</array>' % (
                 prefab, parent or NIL, vec("position", pos), vec("rotation", rot, "xyzw"), vec("scale", scale),
-                self.stable_id("instance"), NIL, NIL, NIL))
+                live, NIL, NIL, NIL, members, len(ops), "".join(ops)))
+        return live
 
     def xml(self):
         return ('<root><u32 name="magic">3586350318</u32><u32 name="version">3</u32><string name="name">%s</string>'

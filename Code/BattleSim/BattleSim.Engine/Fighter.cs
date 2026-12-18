@@ -21,10 +21,14 @@ using Math = System.Math;
 /// - Ring: a ring on the ground, shown while the fighter can be targeted.
 /// - Marker: a gold ring on the ground, shown while it is this fighter's turn (its plate lit too).
 ///
+/// A card whose model is animated (Moves.cs gives its moveset) plays clips instead: an attack walks
+/// up (or stands and shoots) and lands at its clip's event, a hit plays TakeHit, a death Die (the
+/// body stays down), a win Celebrate; FighterClips.cs. The placeholders keep the procedural moves.
+///
 /// The battle (BattleManager) reads and drives it; nothing here decides anything.
-public sealed class Fighter : EntityBehavior
+public sealed partial class Fighter : EntityBehavior
 {
-    /// The card it fights with: Julius, Thor, Slime, Golem or Bat.
+    /// The card it fights with: Pip, Thor, Slime, Golem or Bat.
     [BehaviorProperty]
     private string m_card = "Slime";
 
@@ -95,7 +99,7 @@ public sealed class Fighter : EntityBehavior
     public bool IsDead => Hp <= 0;
 
     /// An attack, a hit or a death still playing.
-    public bool Busy => (m_lunge >= 0.0f) || (m_hit >= 0.0f) || (m_death >= 0.0f);
+    public bool Busy => (m_lunge >= 0.0f) || (m_hit >= 0.0f) || (m_death >= 0.0f) || ClipBusy;
 
     public string Name => Card.Name;
 
@@ -131,6 +135,7 @@ public sealed class Fighter : EntityBehavior
         m_markerScale = m_marker.IsAssigned ? scene.GetLocalTransform(m_marker).Scale : default;
         SetShown(m_ring, false);
         SetShown(m_marker, false);
+        StartClips(scene);
         _ = s_all.RemoveAll(f => f.Scene == null); // a stopped scene's, should one not have said
         s_all.Add(this);
     }
@@ -163,6 +168,13 @@ public sealed class Fighter : EntityBehavior
         if (Plate("dmg") is Label number)
         {
             number.Text = "-" + taken.ToString(CultureInfo.InvariantCulture);
+        }
+
+        if (m_moves != null)
+        {
+            m_hit = -1.0f;
+            ClipHit(IsDead);
+            return taken;
         }
 
         if (IsDead)
@@ -228,6 +240,14 @@ public sealed class Fighter : EntityBehavior
 
     private void Animate(Scene scene, float deltaTime)
     {
+        if (m_moves != null)
+        {
+            AnimateClips(scene, deltaTime);
+            Pulse(scene, m_marker, m_markerScale, 2.0f, 0.05f, 4.0f);
+            Pulse(scene, m_ring, m_ringScale, 0.0f, 0.06f, 6.0f);
+            return;
+        }
+
         Float3 offset = new Float3(0.0f, 0.0f, 0.0f);
         float squash = 1.0f + (0.035f * MathF.Sin(m_time * 2.6f));
 
@@ -432,9 +452,9 @@ public sealed class Fighter : EntityBehavior
             boards.Edit(m_plate).Visible = false;
         }
 
-        if (m_model.IsAssigned)
+        if (m_model.IsAssigned && (m_moves == null))
         {
-            scene.SetActive(m_model, false);
+            scene.SetActive(m_model, false); // an animated body stays down, its Die held
         }
     }
 
