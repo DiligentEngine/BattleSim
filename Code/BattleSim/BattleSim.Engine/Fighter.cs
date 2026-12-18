@@ -7,6 +7,7 @@ using Diligent.Engine.GUI;
 using Diligent.Engine.Render;
 using Diligent.GUI;
 using Diligent.Scenes;
+using Diligent.Scenes.Resource;
 using Action = System.Action;
 using Math = System.Math;
 
@@ -48,6 +49,10 @@ public sealed partial class Fighter : EntityBehavior
     /// The pick area's size class on the plate (FighterPlate's sheet): small, medium or large.
     [BehaviorProperty]
     private string m_size = "medium";
+
+    /// Its hit points now, for a playtest to watch.
+    [BehaviorProperty]
+    private int m_hpNow;
 
     private const float LungeOut = 0.28f;
     private const float LungeBack = 0.32f;
@@ -91,7 +96,11 @@ public sealed partial class Fighter : EntityBehavior
 
     public int BaseHp { get; private set; }
 
-    public int Hp { get; private set; }
+    public int Hp
+    {
+        get => m_hpNow;
+        private set => m_hpNow = value;
+    }
 
     public int TurnBar { get; set; }
 
@@ -160,13 +169,18 @@ public sealed partial class Fighter : EntityBehavior
     /// Takes a hit of `damage` (before its defense): the hit points it lost.
     public int TakeDamage(int damage)
     {
-        int taken = BattleGlobals.DamageReceived(damage, Card.Defense);
+        int taken = BattleGlobals.DamageReceived(damage, Card.Defense + DefenseBonus);
         Hp = Math.Clamp(Hp - taken, 0, BattleGlobals.MaxHp);
         m_hit = 0.0f;
         m_number = 0.0f;
         if (Plate("dmg") is Label number)
         {
             number.Text = "-" + taken.ToString(CultureInfo.InvariantCulture);
+        }
+
+        if (IsDead)
+        {
+            DropGuard();
         }
 
         if (m_moves != null)
@@ -253,6 +267,103 @@ public sealed partial class Fighter : EntityBehavior
         }
 
         return false;
+    }
+
+    // The HP bar's colour by the share left (the sheet's .hp-bar.<stage>::fill): green full,
+    // through yellow and orange, red when critical.
+    private string m_hpStage = "";
+
+    private static string HpStage(float share) => share switch
+    {
+        > 0.75f => "hp-full",
+        > 0.5f => "hp-high",
+        > 0.3f => "hp-mid",
+        > 0.15f => "hp-low",
+        _ => "hp-critical",
+    };
+
+    // The status icons under its name (the plate's status-0..2 slots): what holds now, in order.
+    private const int StatusSlots = 3;
+
+    private void ShowStatuses()
+    {
+        List<string> shown = [];
+        if (GuardTurns > 0)
+        {
+            shown.Add(Icons.IconStatusDefenseUp);
+        }
+
+        for (int i = 0; i < StatusSlots; i++)
+        {
+            if (Plate("status-" + i.ToString(CultureInfo.InvariantCulture)) is Image slot)
+            {
+                slot.Displayed = i < shown.Count;
+                if (i < shown.Count)
+                {
+                    slot.Source = shown[i];
+                }
+            }
+        }
+    }
+
+    // ---- its guard (a skill on itself) ----
+
+    /// Defense its guard adds, and how many more of its turns begin before the guard drops.
+    public int DefenseBonus { get; private set; }
+
+    public int GuardTurns { get; private set; }
+
+    private EntityHandle m_aura = EntityHandle.Invalid;
+
+    /// Guards it: defense up by `amount` until `turns` of its own turns have begun (a second guard
+    /// renews the first; they do not stack). Its plate shows it, and a glow surrounds it.
+    public void Guard(int amount, int turns)
+    {
+        DefenseBonus = amount;
+        GuardTurns = turns;
+        SetClass("guarded", true);
+        ShowStatuses();
+
+        Scene? scene = Scene;
+        if ((scene != null) && !m_aura.IsAssigned && (Moveset.FxGuardAura != Guid.Empty))
+        {
+            m_aura = scene.GetSystem<PrefabSpawnSystem>()?.Spawn(Moveset.FxGuardAura, HitPoint)
+                ?? EntityHandle.Invalid;
+            if (m_aura.IsAssigned)
+            {
+                scene.SetParent(m_aura, Entity, true); // it moves with the fighter
+            }
+        }
+    }
+
+    /// One of its turns begins: a guard counts down, and drops at its last.
+    public void BeginTurn()
+    {
+        if (GuardTurns <= 0)
+        {
+            return;
+        }
+
+        GuardTurns--;
+        if (GuardTurns == 0)
+        {
+            DropGuard();
+        }
+    }
+
+    private void DropGuard()
+    {
+        DefenseBonus = 0;
+        GuardTurns = 0;
+        SetClass("guarded", false);
+        ShowStatuses();
+        Scene? scene = Scene;
+        if (m_aura.IsAssigned && (scene != null) && scene.IsValid(m_aura))
+        {
+            scene.DestroyEntity(m_aura);
+        }
+
+        m_aura = EntityHandle.Invalid;
     }
 
     private void SetClass(string name, bool on)
@@ -412,6 +523,17 @@ public sealed partial class Fighter : EntityBehavior
         if (root.FindElement("hp") is ProgressBar hpBar)
         {
             hpBar.Value = m_shownHp;
+            string stage = HpStage(m_shownHp);
+            if (stage != m_hpStage)
+            {
+                if (m_hpStage.Length > 0)
+                {
+                    hpBar.RemoveClass(m_hpStage);
+                }
+
+                hpBar.AddClass(stage);
+                m_hpStage = stage;
+            }
         }
 
         if (root.FindElement("hp-text") is Label hpText)
@@ -478,6 +600,7 @@ public sealed partial class Fighter : EntityBehavior
         m_wired = true;
         root.AddClass(m_size);
         root.AddClass(IsPlayer ? "ally" : "enemy");
+        ShowStatuses(); // none yet: the slots hidden
         if (root.FindElement("name") is Label name)
         {
             name.Text = Card.Name;

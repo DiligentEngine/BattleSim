@@ -5,6 +5,10 @@
      through. -->
 <Screen class="hud-screen" blocks="false" back="none">
   <Panel class="hud">
+    <Panel class="hud-options">
+      <Button id="speed" class="option" text="1x"/>
+      <Button id="auto" class="option" text="Auto"/>
+    </Panel>
     <Panel class="hud-top">
       <Label id="turn-label" class="turn-label" text="Battle start!"/>
       <Label id="hint" class="hint" text=""/>

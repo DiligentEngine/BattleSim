@@ -1,0 +1,33 @@
+/// The skill and status icons (Tools/icons.py, group UI/Icons), as the GUI's Image and Button take a
+/// texture: "{id}". codeids.py writes the ids; a skill's icon is named for the skill.
+public static class Icons
+{
+    public const string IconSlash = "{a5103626-b5aa-4162-8f1a-80b571bd5559}";
+    public const string IconBite = "{4b8a1f72-10d5-414b-bc98-642d0cabc8bd}";
+    public const string IconDragonBeam = "{478dfa1d-99ae-40e7-9540-dc20fe811ba6}";
+    public const string IconBounce = "{7741240b-34f2-4dd8-ab29-013fb764a847}";
+    public const string IconGooSpit = "{3720c068-90fe-467b-943b-d71935de96ac}";
+    public const string IconRagnarok = "{d8e8d93b-4783-437b-8b24-456a2bfc7d51}";
+    public const string IconCrush = "{5e597f47-009a-4422-b968-6a1fd133d053}";
+    public const string IconGroundSlam = "{629a706f-1857-4e1e-8ca0-f066cb382fd2}";
+    public const string IconRockThrow = "{b15d2da2-5317-4a09-a479-076992f8a73e}";
+    public const string IconHarden = "{e1c15fda-3869-4420-a185-f6560ee74b39}";
+    public const string IconStatusDefenseUp = "{d933a629-39c8-415e-b50c-cc5f4740a64d}";
+    public const string IconStatusAttackDown = "{a2479f7e-10fb-47af-972b-c2458f57fae1}";
+
+    /// A skill's icon, by its name ("" for one it has none for).
+    public static string ForSkill(string skill) => skill switch
+    {
+        "Slash" => IconSlash,
+        "Bite" => IconBite,
+        "Dragon Beam" => IconDragonBeam,
+        "Bounce" => IconBounce,
+        "Goo Spit" => IconGooSpit,
+        "Ragnarok" => IconRagnarok,
+        "Crush" => IconCrush,
+        "Ground Slam" => IconGroundSlam,
+        "Rock Throw" => IconRockThrow,
+        "Harden" => IconHarden,
+        _ => "",
+    };
+}

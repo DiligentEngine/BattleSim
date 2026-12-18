@@ -30,6 +30,10 @@ IDS = {
     },
     # The animated fighters' clips (units.py imports them, one group per model) and the attack
     # effects' prefabs (effects.py).
+    # The skill and status icons (icons.py), as the GUI's Image and Button take a texture: "{id}".
+    "Icons.cs": {"Icon" + n: ("TextureAsset", "Icon" + n) for n in (
+        "Slash", "Bite", "DragonBeam", "Bounce", "GooSpit", "Ragnarok", "Crush", "GroundSlam", "RockThrow",
+        "Harden", "StatusDefenseUp", "StatusAttackDown")},
     "Moves.cs": dict(
         [("Pip" + const, ("AnimationClipAsset", clip, "Models/Pip/Pip")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
@@ -39,9 +43,9 @@ IDS = {
             ("Walk", "MoveForward"), ("Bounce", "Bounce"), ("GooSpit", "GooSpit"))]
         + [("Golem" + const, ("AnimationClipAsset", clip, "Models/Golem/Golem")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
-            ("Walk", "MoveForward"), ("GroundSlam", "GroundSlam"), ("RockThrow", "RockThrow"))]
+            ("Walk", "MoveForward"), ("GroundSlam", "GroundSlam"), ("RockThrow", "RockThrow"), ("Harden", "Harden"))]
         + [(fx, ("PrefabDocument", fx, "Effects")) for fx in (
-            "FxSlam", "FxRockHit", "FxGolemFist", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
+            "FxSlam", "FxRockHit", "FxGolemFist", "FxHarden", "FxGuardAura", "FxCrumble", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
 }
 
 # An entry is (type, name) where the name is the project's alone, or (type, name, group) where it
@@ -49,7 +53,7 @@ IDS = {
 # alone, because the wrong guid of the right type is the fault this script exists to prevent and
 # nothing downstream would report it.
 GUID_FORM = r'(%s\s*=\s*new Guid\(")[0-9a-fA-F-]+("\);)'
-TEXT_FORM = r'(private const string %s = ")\{[0-9a-fA-F-]+\}(";)'
+TEXT_FORM = r'((?:private|public) const string %s = ")\{[0-9a-fA-F-]+\}(";)'
 
 
 def main():

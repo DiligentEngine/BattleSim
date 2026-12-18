@@ -123,8 +123,8 @@ legR = finish(superq("Golem_Leg.R", (-50 * K, 0, sz(165)), (0.082, 0.085, 0.085)
 torso = superq("Golem_Torso", (0, 0.01, sz(-40)), (0.285, 0.205, 0.35), n=2.5, cuts=7,
                taper=lambda z: 0.86 + 0.16 * z - 0.12 * z * z, jitter=0.006, seed=3)
 finish(torso, STONE, "chest")
-shR = finish(sphere("Golem_Shoulder.R", (-165 * K, 0.0, sz(-175)), (0.135, 0.125, 0.12), 18, 12), STONE, "chest")
-shL = finish(sphere("Golem_Shoulder.L", (165 * K, 0.0, sz(-175)), (0.135, 0.125, 0.12), 18, 12), STONE, "chest")
+shR = finish(sphere("Golem_Shoulder.R", (-165 * K, 0.0, sz(-175)), (0.135, 0.125, 0.12), 18, 12), STONE, "shoulder.R")
+shL = finish(sphere("Golem_Shoulder.L", (165 * K, 0.0, sz(-175)), (0.135, 0.125, 0.12), 18, 12), STONE, "shoulder.L")
 head = finish(sphere("Golem_Head", (0, -0.02, sz(-255)), (0.158, 0.145, 0.15), 20, 14), STONE, "head")
 
 def cap(name, base, radii, cut, bone, waves=7, amp=0.12, seed=0):
@@ -137,7 +137,7 @@ def cap(name, base, radii, cut, bone, waves=7, amp=0.12, seed=0):
     return finish(ob, MOSS, bone)
 hc = head.data.vertices; hz = sz(-255)
 cap("Golem_MossHead", (0, -0.02, hz), (0.166, 0.153, 0.158), 0.42, "head", seed=1)
-cap("Golem_MossShoulder", (-165 * K, 0.0, sz(-175)), (0.143, 0.133, 0.128), 0.25, "chest", waves=6, seed=2)
+cap("Golem_MossShoulder", (-165 * K, 0.0, sz(-175)), (0.143, 0.133, 0.128), 0.25, "shoulder.R", waves=6, seed=2)
 
 # brow band: the front of a ring round the head
 bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=False, radius=1.0, segments=40)
@@ -185,7 +185,7 @@ def crystal(name, base, ang, lean_back, h, r, bone):
     bmesh.ops.translate(bm, vec=Vector(base), verts=bm.verts)
     return finish(obj_from_bm(name, bm), CRYS, bone, smooth=False)
 for i, (x, y, ang, h, w) in enumerate(((150, -225, 18, 95, 22), (195, -205, 42, 70, 18), (118, -232, -6, 62, 15))):
-    crystal("Golem_Crystal%d" % i, (x * K + 0.02, 0.03 - 0.02 * i, sz(y) - 0.06), ang, 0.18 * (i - 1), h * K * 1.1, w * K * 0.9, "chest")
+    crystal("Golem_Crystal%d" % i, (x * K + 0.02, 0.03 - 0.02 * i, sz(y) - 0.06), ang, 0.18 * (i - 1), h * K * 1.1, w * K * 0.9, "shoulder.L")
 
 # the core: a glowing diamond in the chest, a dashed ring round it, and the cracks
 cz = sz(-30)
@@ -237,6 +237,8 @@ bone("root", (0, 0, 0), (0, -0.2, 0), deform=False)
 bone("body", (0, 0, 0.15), (0, 0, 0.32), "root")
 bone("chest", (0, 0, 0.32), (0, 0, 0.7), "body")
 bone("head", (0, -0.02, 0.72), (0, -0.02, 0.95), "chest")
+for side, x in (("L", 165 * K), ("R", -165 * K)):
+    bone("shoulder." + side, (x, 0, sz(-175)), (x, 0, sz(-175) + 0.15), "chest")
 for side, x in (("L", 50 * K), ("R", -50 * K)):
     bone("leg." + side, (x, 0, 0.16), (x, 0, 0.0), "body")
 for side, c in FIST.items():

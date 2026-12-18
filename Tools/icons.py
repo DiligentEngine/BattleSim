@@ -1,0 +1,80 @@
+"""icons.py: BattleSim's skill and status icons, in the roster's style (ink outline, two flat tones):
+one SVG per icon on a rounded badge, all drawn on one page, rendered by headless Edge (its
+background transparent), cut into 128 px PNGs (icon_textures/Icon<Name>.png) and imported as
+textures into UI/Icons. Icons.cs names them (codeids.py writes their ids there); a skill's icon is
+Icon<its name without spaces>, a status's IconStatus<Name>."""
+import os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "icon_textures")
+INK = "#1F1A24"; S = 128
+
+def badge(bg, bg2):
+    return ('<rect x="6" y="6" width="116" height="116" rx="26" fill="%s" stroke="%s" stroke-width="6"/>'
+            '<path d="M12 80 Q64 104 116 80 L116 96 Q116 116 96 116 L32 116 Q12 116 12 96 Z" fill="%s"/>'
+            '<rect x="6" y="6" width="116" height="116" rx="26" fill="none" stroke="%s" stroke-width="6"/>') % (bg, INK, bg2, INK)
+def p(d, fill, w=5): return '<path d="%s" fill="%s" stroke="%s" stroke-width="%d" stroke-linejoin="round" stroke-linecap="round"/>' % (d, fill, INK, w)
+def ln(d, col, w): return '<path d="%s" fill="none" stroke="%s" stroke-width="%d" stroke-linecap="round" stroke-linejoin="round"/>' % (d, col, w)
+def inked(d, col, w): return ln(d, INK, w + 8) + ln(d, col, w)
+
+def fist(cx, cy, s=1.0, col="#BDB6CC", shade="#8C85A6"):
+    d = "M%g %g q %g %g %g %g l %g 0 q %g %g %g %g l 0 %g q %g %g %g %g l %g 0 q %g %g %g %g Z" % (
+        cx - 26 * s, cy - 14 * s, 0, -16 * s, 16 * s, -16 * s, 20 * s, 16 * s, 0, 16 * s, 16 * s, 28 * s, 0, 16 * s, -16 * s, 16 * s, -20 * s, -16 * s, 0, -16 * s, -16 * s)
+    k = "".join(ln("M%g %g l 0 %g" % (cx + dx * s, cy - 24 * s, 14 * s), INK, 4) for dx in (-10, 0, 10))
+    return p(d, col) + '<path d="M%g %g l %g 0 l 0 %g l %g 0 Z" fill="%s" opacity="0.6"/>' % (cx - 22 * s, cy + 8 * s, 44 * s, 6 * s, -44 * s, shade) + p(d, "none") + k
+
+ICONS = {
+    # Pip
+    "Slash": badge("#FF9F6E", "#E07A48") + "".join(inked("M%d 30 Q %d 64 %d 98" % (x, x + 16, x - 4), "#FFFFFF", 9) for x in (40, 62, 84)),
+    "Bite": badge("#E8614E", "#B8402F") + p("M24 52 Q64 22 104 52 L92 58 L84 46 L76 60 L64 44 L52 60 L44 46 L36 58 Z", "#FFFFFF")
+            + p("M24 76 Q64 106 104 76 L92 70 L84 82 L76 68 L64 84 L52 68 L44 82 L36 70 Z", "#FFFFFF"),
+    "DragonBeam": badge("#8A63D2", "#6A46B0") + '<circle cx="40" cy="64" r="20" fill="#FFE070" stroke="%s" stroke-width="5"/>' % INK
+            + p("M52 52 L108 40 L108 88 L52 76 Z", "#FFB347") + p("M56 58 L108 54 L108 74 L56 70 Z", "#FFF4C2", 3) + '<circle cx="40" cy="64" r="9" fill="#FFFFFF"/>',
+    # Slime
+    "Bounce": badge("#7EC8FF", "#4C98E0") + p("M38 96 Q30 66 50 52 Q64 30 78 52 Q98 66 90 96 Z", "#5AA8F0")
+            + ln("M24 40 Q30 26 44 24", "#FFFFFF", 5) + ln("M104 40 Q98 26 84 24", "#FFFFFF", 5)
+            + '<ellipse cx="64" cy="104" rx="34" ry="6" fill="%s" opacity="0.35"/>' % INK + '<circle cx="54" cy="72" r="5" fill="%s"/><circle cx="74" cy="72" r="5" fill="%s"/>' % (INK, INK),
+    "GooSpit": badge("#9BE07A", "#66B04E") + p("M28 72 Q28 52 52 52 Q76 52 96 64 Q76 76 52 82 Q28 86 28 72 Z", "#B8F08E")
+            + "".join('<circle cx="%d" cy="%d" r="%d" fill="#B8F08E" stroke="%s" stroke-width="4"/>' % (x, y, r, INK) for x, y, r in ((102, 46, 7), (106, 84, 5), (88, 96, 6)))
+            + '<circle cx="44" cy="64" r="5" fill="#FFFFFF"/>',
+    # Thor
+    "Ragnarok": badge("#C0392B", "#8E2418") + p("M30 100 Q40 74 52 88 Q54 64 70 70 Q76 52 86 70 Q98 66 98 100 Z", "#FF9A3C")
+            + p("M72 16 L46 62 L64 62 L52 104 L88 50 L68 50 L84 16 Z", "#FFE070"),
+    "Crush": badge("#7A8CA8", "#57688A") + p("M58 54 L70 54 L74 110 L54 110 Z", "#B5835A") + p("M28 28 L100 28 L100 60 L28 60 Z", "#C9D2E6")
+            + '<rect x="28" y="50" width="72" height="10" fill="#8C97B0"/>' + p("M28 28 L100 28 L100 60 L28 60 Z", "none"),
+    # Golem
+    "GroundSlam": badge("#9B8FBF", "#6E6888") + fist(64, 50, 1.1) + inked("M40 96 L30 108 M88 96 L100 106 M58 98 L52 112 M72 98 L80 112", "#7CF7E4", 4)
+            + '<ellipse cx="64" cy="94" rx="48" ry="10" fill="none" stroke="#7CF7E4" stroke-width="5"/>',
+    "RockThrow": badge("#9B8FBF", "#6E6888") + inked("M18 46 L42 46 M12 64 L40 64 M18 82 L42 82", "#7CF7E4", 5) + fist(76, 66, 1.05),
+    "Harden": badge("#9B8FBF", "#6E6888") + p("M64 16 L104 38 L104 84 L64 110 L24 84 L24 38 Z", "#7CF7E4")
+            + p("M64 30 L92 46 L92 78 L64 96 L36 78 L36 46 Z", "#BDF9EF", 4) + p("M64 40 L78 64 L64 86 L50 64 Z", "#FFFFFF", 4),
+    # statuses
+    "StatusDefenseUp": badge("#2E8C80", "#1F6B62") + p("M60 18 L96 30 Q96 76 60 104 Q24 76 24 30 Z", "#7CF7E4") + p("M92 70 L110 92 L100 92 L100 112 L84 112 L84 92 L74 92 Z", "#FFE070", 4),
+    "StatusAttackDown": badge("#8E2418", "#6E1A10") + p("M30 92 L82 24 L94 34 L42 102 Z", "#E6E3EE") + p("M26 84 L48 106", "none", 8)
+            + p("M92 116 L110 94 L100 94 L100 74 L84 74 L84 94 L74 94 Z", "#FF6B5E", 4),
+}
+names = list(ICONS)
+cols = 6
+html = ['<html><body style="margin:0;background:transparent"><div style="display:grid;grid-template-columns:repeat(%d,%dpx)">' % (cols, S)]
+for n in names:
+    html.append('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 128 128">%s</svg>' % (S, S, ICONS[n]))
+html.append("</div></body></html>")
+os.makedirs(OUT, exist_ok=True)
+page = os.path.join(OUT, "icons.html"); open(page, "w").write("".join(html))
+rows = (len(names) + cols - 1) // cols
+sheet = os.path.join(OUT, "icons_sheet.png")
+edge = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+subprocess.run([edge, "--headless", "--disable-gpu", "--hide-scrollbars", "--default-background-color=00000000",
+                "--window-size=%d,%d" % (cols * S, rows * S), "--screenshot=" + sheet, "file:///" + page.replace("\\", "/")], check=True, capture_output=True)
+from PIL import Image
+im = Image.open(sheet).convert("RGBA")
+for i, n in enumerate(names):
+    im.crop(((i % cols) * S, (i // cols) * S, (i % cols + 1) * S, (i // cols + 1) * S)).save(os.path.join(OUT, "Icon%s.png" % n))
+print("icons", len(names))
+
+if "--draw-only" not in sys.argv:
+    sys.path.insert(0, HERE)
+    from mcp import call
+    for n in names:
+        r = call("asset_import", {"source": os.path.join(OUT, "Icon%s.png" % n), "group": "UI/Icons", "importer": "Texture", "onConflict": "replace"})
+        print("UI/Icons/Icon%s %s" % (n, r.get("guid")))
+    print(call("asset_cook", {}))

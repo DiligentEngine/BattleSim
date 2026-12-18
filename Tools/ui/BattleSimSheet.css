@@ -35,6 +35,12 @@ button.menu-btn:focus-visible { border: 3px solid #FFFFFF; }
 
 screen.hud-screen { pointer-events: none; }
 .hud { flex-grow: 1; flex-direction: column; align-items: stretch; pointer-events: none; }
+/* Speed and Auto, at the top right over the stage. */
+.hud-options { position: absolute; top: 16px; right: 16px; flex-direction: row; gap: 10px; }
+button.option { width: 86px; height: 44px; font-size: 20px; color: #F4F1E8;
+                background-color: rgba(28, 34, 52, 0.85); border: 2px solid #5B6688; border-radius: 10px; }
+button.option:hover { background-color: rgba(52, 66, 100, 0.95); }
+button.option.on { background-color: rgba(138, 90, 18, 0.95); border: 2px solid #FFD866; }
 .hud-top { flex-direction: column; align-items: center; padding-top: 16px; gap: 4px; pointer-events: none; }
 .turn-label { font-size: 34px; color: #FFD866; text-shadow: 0 3px 6px rgba(0, 0, 0, 0.9); pointer-events: none; }
 .hint { font-size: 22px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); pointer-events: none; }
@@ -42,7 +48,8 @@ screen.hud-screen { pointer-events: none; }
 .skills { flex-direction: column; align-items: center; gap: 8px; padding-bottom: 18px; pointer-events: none; }
 .skill-desc { font-size: 20px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); pointer-events: none; }
 .skill-row { flex-direction: row; gap: 14px; pointer-events: none; }
-button.skill { width: 200px; height: 58px; font-size: 24px; color: #F4F1E8;
+button.skill > icon { width: 40px; height: 40px; flex-shrink: 0; }
+button.skill { width: 200px; height: 58px; font-size: 24px; color: #F4F1E8; gap: 8px; padding-left: 8px; padding-right: 8px;
                background-color: rgba(30, 40, 64, 0.92); border: 3px solid #6F80A8; border-radius: 8px; }
 button.skill:hover { background-color: rgba(52, 66, 100, 0.95); }
 button.skill.chosen { background-color: rgba(138, 90, 18, 0.95); border: 3px solid #FFD866; }
@@ -65,6 +72,16 @@ button.skill:active { opacity: 0.75; }
 .hp-bar { width: 120px; height: 12px; pointer-events: none; }
 .hp-bar::track { background-color: #3A1F22; }
 .hp-bar::fill { background-color: #4CC85A; }
+/* By the share of HP left (Fighter sets one): green, yellow-green, amber, orange, red. */
+.hp-bar.hp-full::fill { background-color: #4CC85A; }
+.hp-bar.hp-high::fill { background-color: #A6D13F; }
+.hp-bar.hp-mid::fill { background-color: #F2C230; }
+.hp-bar.hp-low::fill { background-color: #F28A2E; }
+.hp-bar.hp-critical::fill { background-color: #E8413A; }
+/* Statuses (buffs, debuffs): icons under the name, a teal border while guarded. */
+.status-row { flex-direction: row; gap: 3px; height: 20px; flex-shrink: 0; margin-top: 3px; pointer-events: none; }
+.status-icon { width: 20px; height: 20px; flex-shrink: 0; pointer-events: none; }
+.plate.guarded .plate-card { border: 2px solid #7CF7E4; }
 .hp-text { font-size: 13px; color: #C9D2E6; pointer-events: none; }
 .turn-bar { width: 120px; height: 6px; pointer-events: none; }
 .turn-bar::track { background-color: #2A2A1C; }

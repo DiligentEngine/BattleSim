@@ -421,6 +421,64 @@ def quake(scale, chips, dust):
         ]
     return build
 
+def harden(t):
+    """The guard taking hold: a ring of teal light closing in on it and flashing, motes drawn in,
+    a ring thrown out as it sets."""
+    return [
+        system(t, "Close", 2, [position(), lifetime(0.35, 0.35), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(TEAL)],
+               [size_over_life((0, 3.0), (0.7, 1.7), (1, 1.6)), alpha_over_life((0, 0), (0.3, 0.9), (0.8, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Flash", 2, [position(), lifetime(0.25, 0.25), velocity((0, 0, 0), (0, 0, 0)), size((1.8, 1.8), (1.8, 1.8)), color(PALE_TEAL)],
+               [size_over_life((0, 0.5), (0.4, 1.0), (1, 1.1)), alpha_over_life((0, 0), (0.3, 0.8), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Motes", 50, [position(kind=1, radius=1.1), lifetime(0.3, 0.35), velocity((0, 0, 0), (0, 0, 0), outward=-3.2, kind=1, radius=1.1),
+                                size((0.07, 0.07), (0.12, 0.12)), color(TEAL, PALE_TEAL)],
+               [alpha_over_life((0, 0), (0.3, 1), (1, 0.4))], texture=DOT, burst=40, space=WORLD),
+        system(t, "Ring", 2, [position(), lifetime(0.5, 0.5), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(TEAL)],
+               [size_over_life((0, 1.6), (1, 3.2)), alpha_over_life((0, 0), (0.15, 0.8), (1, 0))], texture=RING, burst=1, space=WORLD),
+    ]
+
+def guard_aura(t):
+    """For as long as a guard lasts: a soft teal shell pulsing round the body and slow motes rising."""
+    return [
+        system(t, "Shell", 6, [position(), lifetime(1.2, 1.2), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color((0.49, 0.97, 0.89, 0.55))],
+               [size_over_life((0, 1.7), (0.5, 1.85), (1, 1.7)), alpha_over_life((0, 0), (0.3, 1), (0.7, 1), (1, 0))], texture=RING, rate=2.5),
+        system(t, "Glow", 6, [position(), lifetime(1.2, 1.2), velocity((0, 0, 0), (0, 0, 0)), size((2.0, 2.0), (2.0, 2.0)), color((0.49, 0.97, 0.89, 0.18))],
+               [alpha_over_life((0, 0), (0.5, 1), (1, 0))], texture=DOT, rate=2.5),
+        system(t, "Motes", 60, [position(kind=1, radius=0.8), lifetime(0.9, 1.4), velocity((0, 0.5, 0), (0.1, 0.15, 0.1)),
+                                size((0.04, 0.04), (0.08, 0.08)), color(TEAL, PALE_TEAL)],
+               [alpha_over_life((0, 0), (0.3, 1), (1, 0))], texture=DOT, space=WORLD, rate=30.0),
+    ]
+
+def crumble(t):
+    """A body of stone falling apart: rubble thrown out and falling, a heavy dust cloud rolling out
+    low, the last of its glow escaping."""
+    return [
+        system(t, "Dust", 40, [position(kind=1, radius=0.7), lifetime(1.2, 1.8),
+                               velocity((0, 0.4, 0), (0.6, 0.2, 0.6), outward=2.2, kind=1, radius=0.7),
+                               size((1.3, 1.3), (1.9, 1.9)), color((0.78, 0.74, 0.84, 1.0))],
+               [drag(1.6), size_over_life((0, 0.5), (1, 1.7)), alpha_over_life((0, 0), (0.1, 1), (0.6, 0.7), (1, 0))],
+               texture=DOT, burst=32, space=WORLD, blend=ALPHA),
+        system(t, "Rubble", 50, [position(kind=1, radius=0.5), lifetime(0.8, 1.2),
+                                 velocity((0, 3.0, 0), (1.8, 1.0, 1.8), outward=1.8, kind=1, radius=0.5),
+                                 size((0.18, 0.18), (0.32, 0.32)), color(STONE, STONE_DARK)],
+               [gravity(3.2), drag(0.5), alpha_over_life((0, 1), (0.85, 1), (1, 0))], texture=DOT, burst=30, space=WORLD, blend=ALPHA),
+        system(t, "Glow", 40, [position(kind=1, radius=0.3), lifetime(0.8, 1.3), velocity((0, 0.9, 0), (0.4, 0.3, 0.4)),
+                               size((0.05, 0.05), (0.1, 0.1)), color(TEAL, PALE_TEAL)],
+               [drag(0.8), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=30, space=WORLD),
+    ]
+
+
+def looping_prefab(name, effect_guid):
+    """An effect that plays until whoever made it removes it (no FxLifetime)."""
+    from bsgen import Doc
+    have = {a["name"]: a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Effects"}
+    d = Doc(name)
+    r = d.entity(name)
+    d.add(r, "particle_effect", effect=effect_guid)
+    g = d.write(have.get(name), prefab=True, group="Effects")
+    print("prefab %-14s %s" % (name, g))
+    return g
+
+
 def fist_trail(t):
     return [
         system(t, "Glow", 30, [position(kind=1, radius=0.02), lifetime(0.08, 0.1), velocity((0, 0, 0), (0, 0, 0)),
@@ -476,6 +534,9 @@ def main():
         prefab("FxGooSplat" + variant, effect("GooSplat" + variant, goo_splat(light, dark)), lifetime_class, 1.2)
     prefab("FxSlam", effect("GolemSlam", quake(1.0, 14, 10)), lifetime_class, 1.4)
     prefab("FxRockHit", effect("GolemRockHit", quake(0.7, 10, 6)), lifetime_class, 1.2)
+    prefab("FxHarden", effect("GolemHarden", harden), lifetime_class, 1.0)
+    prefab("FxCrumble", effect("GolemCrumble", crumble), lifetime_class, 2.0)
+    looping_prefab("FxGuardAura", effect("GuardAura", guard_aura))
     fist = [a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Models/GolemFist/GolemFist"]
     if fist:
         fist_prefab("FxGolemFist", fist[0], effect("GolemFistTrail", fist_trail), lifetime_class, 3.0, 2.6)

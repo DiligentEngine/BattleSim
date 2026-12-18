@@ -26,6 +26,10 @@ using Random = System.Random;
 ///   rings them all and hits them all.
 /// - The enemy's: after a second (of scene time) a random one of its skills on a random living
 ///   fighter of the player's, chosen as its turn starts and marked while it waits.
+/// - Who decides a turn is its side's controller (the original's BattleCardController): the
+///   player's (the HUD and the pointer) or the AI's. Auto on the HUD gives the player's side the
+///   AI's too; the speed button plays the battle at 1x, 2x or 3x (the scene's time scale). Both
+///   are kept from one battle to the next.
 /// - A hit deals the attacker's attack times the skill's modifier, less the target's defense,
 ///   within BattleGlobals' least and most; the attacker lunges and the hit lands at the far end.
 /// - A team all dead ends the battle: "BattleOver" (1 won, 0 lost) once the last death has
@@ -33,7 +37,7 @@ using Random = System.Random;
 ///
 /// It pushes the HUD (Hud) as the battle starts and fills it, and turns on the battle's arena (one
 /// of those under the scene's Arenas: the one `arena` names, or a random one).
-public sealed class BattleManager : SceneBehavior
+public sealed partial class BattleManager : SceneBehavior
 {
     /// UI/Hud: the turn line, the hint, and the skill buttons.
     private const string HudDoc = "{d443bfbd-b42f-4ccd-bc17-bc9aebb46cf9}";
@@ -103,7 +107,16 @@ public sealed class BattleManager : SceneBehavior
     private bool m_won;
 
     private Fighter? m_hovered;
-    private Fighter? m_aiTarget;
+
+    // Who decides each side's turns, and the one deciding now.
+    private PlayerController? m_playerControl;
+    private AiController? m_aiControl;
+    private ITurnController? m_control;
+
+    // The HUD's options, kept for the run's next battles.
+    private static bool s_auto;
+    private static int s_speed = 1;
+    private const int MaxSpeed = 3;
 
     private RunGui? Gui => FindService<RunGui>();
 
@@ -151,27 +164,12 @@ public sealed class BattleManager : SceneBehavior
                 break;
 
             case Phase.AiWait:
-                // Scene time, summed: the original compared the clock's seconds, which wrap every
-                // minute (its wait could never pass 59 and stalled at the turn of a minute).
-                m_wait -= deltaTime;
-                if ((m_wait <= 0.0f) && (m_actor != null))
+            case Phase.Choosing:
+                if (m_actor != null)
                 {
-                    Fighter? target = ((m_aiTarget != null) && !m_aiTarget.IsDead)
-                        ? m_aiTarget
-                        : AiTarget(m_actor);
-                    if (target != null)
-                    {
-                        // Any of its skills (the original always used its first): an animated
-                        // model's moves are worth seeing.
-                        Use(m_actor, ((m_aiSkill >= 0) && (m_aiSkill < m_actor.Card.Skills.Length))
-                            ? m_aiSkill : m_random.Next(m_actor.Card.Skills.Length), target);
-                    }
+                    m_control?.TurnUpdate(scene, m_actor, deltaTime);
                 }
 
-                break;
-
-            case Phase.Choosing:
-                Point(scene);
                 break;
 
             case Phase.Acting:
@@ -233,35 +231,29 @@ public sealed class BattleManager : SceneBehavior
             f.ShowTurnShare(f.IsDead ? 0.0f : f.TurnBar / most);
         }
 
+        actor.BeginTurn(); // a guard counts down as its turn begins
         m_actor = actor;
         m_actorName = (actor.IsPlayer ? "Ally " : "Enemy ") + actor.Name
             + (actor.Slot + 1).ToString(CultureInfo.InvariantCulture);
         actor.SetTurn(true);
         SetText("turn-label", (actor.IsPlayer ? "Your turn: " : "Enemy turn: ") + actor.Name);
-        if (actor.IsPlayer)
-        {
-            SetPhase(Phase.Choosing);
-            ShowSkills(actor);
-            Choose(0); // the original chose the first skill as the turn began
-        }
-        else
-        {
-            SetPhase(Phase.AiWait);
-            HideSkills();
-            SetText("hint", actor.Name + " is thinking...");
-            m_wait = m_aiWait;
-
-            // Its target chosen now and marked while it thinks, so the player sees what is coming.
-            m_aiTarget = AiTarget(actor);
-            m_aiTarget?.SetTargetable(true);
-        }
+        m_control = ControllerFor(actor);
+        m_control.TurnStarted(actor);
     }
+
+    /// Who decides `actor`'s turn: the AI for an enemy, and for the player's side while Auto is on.
+    private ITurnController ControllerFor(Fighter actor) =>
+        (actor.IsPlayer && !s_auto)
+            ? (m_playerControl ??= new PlayerController(this))
+            : (m_aiControl ??= new AiController(this));
 
     private void EndTurn()
     {
         Fighter? actor = m_actor;
         if (actor != null)
         {
+            m_control?.TurnEnded(actor);
+            m_control = null;
             actor.SetTurn(false);
             actor.TurnBar = 0;
         }
@@ -295,6 +287,12 @@ public sealed class BattleManager : SceneBehavior
     private void Use(Fighter actor, int index, Fighter target)
     {
         Skill skill = actor.Card.Skills[index];
+        if (skill.Target == SkillTarget.Self)
+        {
+            Guard(actor, index, skill);
+            return;
+        }
+
         List<Fighter> targets = (skill.Target == SkillTarget.AllEnemies)
             ? Living(target.Team).ToList()
             : [target];
@@ -314,6 +312,20 @@ public sealed class BattleManager : SceneBehavior
                 _ = t.TakeDamage(damage);
             }
         });
+    }
+
+    // A skill on its user: its move on itself, the guard taking hold where it lands.
+    private void Guard(Fighter actor, int index, Skill skill)
+    {
+        foreach (Fighter f in m_fighters)
+        {
+            f.SetTargetable(false);
+        }
+
+        HideSkills();
+        SetPhase(Phase.Acting);
+        SetText("hint", actor.Name + " uses " + skill.Name + "!");
+        actor.Attack(index, actor, [actor], () => actor.Guard(skill.DefenseUp, skill.Turns));
     }
 
     // ---- the player's choice ----
@@ -349,15 +361,21 @@ public sealed class BattleManager : SceneBehavior
 
         foreach (Fighter f in m_fighters)
         {
-            f.SetTargetable((f.Team != actor.Team) && !f.IsDead);
+            f.SetTargetable(CanTarget(actor, skill, f));
         }
 
-        SetText("skill-desc", skill.Name + ": " + skill.Description + "  (x"
-            + skill.Modifier.ToString("0.#", CultureInfo.InvariantCulture)
-            + ((skill.Target == SkillTarget.AllEnemies) ? ", all enemies)" : ", one enemy)"));
-        SetText("hint", (skill.Target == SkillTarget.AllEnemies)
-            ? "Click an enemy: " + skill.Name + " hits them all"
-            : "Click an enemy to use " + skill.Name);
+        string terms = (skill.Target == SkillTarget.Self)
+            ? "defense +" + skill.DefenseUp.ToString(CultureInfo.InvariantCulture) + ", "
+                + skill.Turns.ToString(CultureInfo.InvariantCulture) + " turns"
+            : "x" + skill.Modifier.ToString("0.#", CultureInfo.InvariantCulture)
+                + ((skill.Target == SkillTarget.AllEnemies) ? ", all enemies" : ", one enemy");
+        SetText("skill-desc", skill.Name + ": " + skill.Description + "  (" + terms + ")");
+        SetText("hint", skill.Target switch
+        {
+            SkillTarget.AllEnemies => "Click an enemy: " + skill.Name + " hits them all",
+            SkillTarget.Self => "Click " + actor.Name + " to use " + skill.Name,
+            _ => "Click an enemy to use " + skill.Name,
+        });
     }
 
     /// The arena turned on (the one named, or a random one) and the others off.
@@ -394,6 +412,21 @@ public sealed class BattleManager : SceneBehavior
         m_arenaShown = scene.GetEntityName(chosen);
     }
 
+    /// The skill an enemy uses (the original always used its first): any of them, an animated
+    /// model's moves being worth seeing, but not a guard it already has; `aiSkill` when set.
+    private int AiSkill(Fighter actor)
+    {
+        Skill[] skills = actor.Card.Skills;
+        if (!actor.IsPlayer && (m_aiSkill >= 0) && (m_aiSkill < skills.Length))
+        {
+            return m_aiSkill;
+        }
+
+        List<int> usable = Enumerable.Range(0, skills.Length)
+            .Where(i => (skills[i].Target != SkillTarget.Self) || (actor.GuardTurns == 0)).ToList();
+        return usable[m_random.Next(usable.Count)];
+    }
+
     /// A random living fighter of the other side's, or null.
     private Fighter? AiTarget(Fighter actor)
     {
@@ -413,7 +446,8 @@ public sealed class BattleManager : SceneBehavior
             SurfaceHit hit = ScenePicking.Pick(scene, input.Pointer());
             if (hit.Hit)
             {
-                over = m_fighters.FirstOrDefault(f => !f.IsDead && (f.Team != m_actor.Team)
+                Skill? skill = (m_skill >= 0) ? m_actor.Card.Skills[m_skill] : null;
+                over = m_fighters.FirstOrDefault(f => (skill != null) && CanTarget(m_actor, skill, f)
                     && f.Owns(hit.Entity));
             }
         }
@@ -424,6 +458,10 @@ public sealed class BattleManager : SceneBehavior
             OnPicked(over);
         }
     }
+
+    /// Whether `actor`'s `skill` can be aimed at `f`: a living enemy, or itself for a skill on its user.
+    private static bool CanTarget(Fighter actor, Skill skill, Fighter f) =>
+        !f.IsDead && ((skill.Target == SkillTarget.Self) ? ReferenceEquals(f, actor) : (f.Team != actor.Team));
 
     private void Hover(Fighter? over)
     {
@@ -441,8 +479,8 @@ public sealed class BattleManager : SceneBehavior
     {
         Fighter? actor = m_actor;
         if ((m_phase != Phase.Choosing) || (actor == null) || (m_skill < 0)
-            || !ReferenceEquals(picked.Scene, Scene) || picked.IsDead
-            || (picked.Team == actor.Team))
+            || !ReferenceEquals(picked.Scene, Scene)
+            || !CanTarget(actor, actor.Card.Skills[m_skill], picked))
         {
             return;
         }
@@ -468,9 +506,58 @@ public sealed class BattleManager : SceneBehavior
                 ?.AddEventListener(EventType.MouseClick, _ => Choose(index));
         }
 
+        _ = Hud("auto")?.AddEventListener(EventType.MouseClick, _ => ToggleAuto());
+        _ = Hud("speed")?.AddEventListener(EventType.MouseClick, _ => NextSpeed());
+        ShowOptions();
         HideSkills();
         SetText("turn-label", "Battle start!");
         SetText("hint", "");
+    }
+
+    /// Auto on or off: a player's turn being decided now changes hands at once.
+    private void ToggleAuto()
+    {
+        s_auto = !s_auto;
+        ShowOptions();
+        Fighter? actor = m_actor;
+        if ((actor != null) && actor.IsPlayer && ((m_phase == Phase.Choosing) || (m_phase == Phase.AiWait)))
+        {
+            m_control?.TurnEnded(actor);
+            m_control = ControllerFor(actor);
+            m_control.TurnStarted(actor);
+        }
+    }
+
+    private void NextSpeed()
+    {
+        s_speed = (s_speed % MaxSpeed) + 1;
+        ShowOptions();
+    }
+
+    /// The HUD's options as they stand, and the battle's pace with them.
+    private void ShowOptions()
+    {
+        if (Scene is Scene scene)
+        {
+            scene.TimeScale = s_speed;
+        }
+
+        if (Hud("speed") is Button speed)
+        {
+            speed.Text = s_speed.ToString(CultureInfo.InvariantCulture) + "x";
+        }
+
+        if (Hud("auto") is UIWidget auto)
+        {
+            if (s_auto)
+            {
+                auto.AddClass("on");
+            }
+            else
+            {
+                auto.RemoveClass("on");
+            }
+        }
     }
 
     private void ShowSkills(Fighter actor)
@@ -490,6 +577,7 @@ public sealed class BattleManager : SceneBehavior
                 if (has)
                 {
                     b.Text = actor.Card.Skills[i].Name;
+                    b.Icon = Icons.ForSkill(actor.Card.Skills[i].Name);
                 }
             }
         }

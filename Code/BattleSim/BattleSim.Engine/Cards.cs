@@ -5,13 +5,17 @@ public enum SkillTarget
 {
     SingleEnemy,
     AllEnemies,
+
+    /// Its user (a guard: DefenseUp for Turns of its own turns).
+    Self,
 }
 
 /// A skill (the original's Skill): its name, its description, who it hits, and its modifier, the
 /// attack's multiplier. The icon id is the original's frame in its skill sheet, kept for the
-/// record: the buttons here show the skill's name.
+/// record: the buttons here show the skill's name. A skill on its user (Self) deals nothing: it
+/// raises its user's defense by DefenseUp until Turns of its own turns have begun.
 public sealed record Skill(string Name, string Description, SkillTarget Target, float Modifier,
-    int IconId);
+    int IconId, int DefenseUp = 0, int Turns = 0);
 
 /// A fighter's card (the original's Card and its five subclasses in Cards/): base stats and four
 /// skills, with the original's numbers, names and modifiers.
@@ -48,11 +52,13 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
     ]);
 
     /// The Rune Golem, now animated: Ground Slam shakes every enemy, Rock Throw flings a fist at one.
-    /// (Harden, its third, waits on a skill that targets its user.)
+    /// Harden guards it: defense up for its next two turns.
     public static readonly Card Golem = new Card("Golem", 120, 45, 50, 25,
     [
         new Skill("Ground Slam", "Hammers the ground: a quake under every enemy.", SkillTarget.AllEnemies, 1.5f, 5),
         new Skill("Rock Throw", "Flings a stone fist at the enemy.", SkillTarget.SingleEnemy, 2.2f, 16),
+        new Skill("Harden", "Hardens its stone: defense up for two turns.", SkillTarget.Self, 0.0f, 17,
+            DefenseUp: 30, Turns: 2),
     ]);
 
     public static readonly Card Bat = new Card("Bat", 100, 40, 25, 40,

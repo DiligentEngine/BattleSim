@@ -32,7 +32,9 @@ def P(**kw):
     d = dict(root_fwd=0.0, up=0.0, fwd=0.0, side=0.0, lean=0.0, roll=0.0, yaw=0.0,
              chest_lean=0.0, chest_roll=0.0, chest_yaw=0.0, head_lean=0.0, head_roll=0.0, head_yaw=0.0,
              legL=(0, 0, 0), legR=(0, 0, 0), fistL=(0, 0, 0), fistR=(0, 0, 0),
-             fistL_rot=(0, 0), fistR_rot=(0, 0), fist_scale=1.0, fistR_scale=1.0)
+             fistL_rot=(0, 0), fistR_rot=(0, 0), fist_scale=1.0, fistR_scale=1.0,
+             shL=(0, 0, 0), shR=(0, 0, 0), shL_rot=(0, 0), shR_rot=(0, 0), head_drop=(0, 0, 0),
+             body_squash=1.0)
     d.update(kw); return d
 
 def apply(p, f):
@@ -43,6 +45,15 @@ def apply(p, f):
     pb["body"].rotation_quaternion = lrot("body", p["lean"], p["roll"], p["yaw"])
     pb["chest"].rotation_quaternion = lrot("chest", p["chest_lean"], p["chest_roll"], p["chest_yaw"])
     pb["head"].rotation_quaternion = lrot("head", p["head_lean"], p["head_roll"], p["head_yaw"])
+    hx, hy, hz = p["head_drop"]
+    pb["head"].location = lvec("head", (hx, -hy, hz))
+    sq = p["body_squash"]
+    pb["chest"].scale = (1.0 / sq ** 0.5, sq, 1.0 / sq ** 0.5)  # the chest bone points up: its Y is height
+    for s in ("L", "R"):
+        x, y, z = p["sh" + s]
+        pb["shoulder." + s].location = lvec("shoulder." + s, (x, -y, z))
+        pitch, roll = p["sh%s_rot" % s]
+        pb["shoulder." + s].rotation_quaternion = lrot("shoulder." + s, pitch, roll)
     for s in ("L", "R"):
         x, y, z = p["leg" + s]
         pb["leg." + s].location = lvec("leg." + s, (x, -y, z))
@@ -120,18 +131,29 @@ def harden(t):
              legR=KV([(0, (0, 0, 0)), (12, (-0.02, 0, 0)), (24, (-0.02, 0, 0)), (32, (0, 0, 0))], t))
 
 def die(t):
-    # Staggers, the fists and orbs drop to the ground, then the body topples back and sinks.
-    drop = lambda side: KV([(0, (0, 0, 0)), (4, (0.05 * side, -0.08, 0.08)), (10, (0.08 * side, 0.0, 0.0)), (16, (0.14 * side, 0.08, -0.17)), (19, (0.14 * side, 0.08, -0.15)), (22, (0.14 * side, 0.08, -0.17)), (48, (0.14 * side, 0.08, -0.17))], t)
-    return P(up=K([(0, 0), (4, 0.01), (20, -0.02), (30, -0.12), (34, -0.11), (40, -0.12), (48, -0.12)], t),
-             fwd=K([(0, 0), (4, -0.04), (20, -0.02), (30, -0.08), (48, -0.08)], t),
-             lean=K([(0, 0), (4, D(-8)), (12, D(4)), (20, D(-6)), (30, D(-62)), (33, D(-56)), (37, D(-60)), (48, D(-60))], t),
-             roll=K([(0, 0), (6, D(5)), (14, D(-4)), (30, D(6)), (48, D(6))], t),
-             chest_lean=K([(0, 0), (4, D(-6)), (14, D(8)), (30, D(-6)), (48, D(-6))], t),
-             head_lean=K([(0, 0), (4, D(-18)), (14, D(20)), (30, D(-10)), (34, D(4)), (48, D(4))], t),
-             head_roll=K([(0, 0), (14, D(-8)), (30, D(12)), (48, D(12))], t),
+    # It crumbles: a stagger, the glow failing; the fists and orbs drop; the head topples off
+    # backward and the shoulders slide away and roll; the body sinks in on itself into a pile of
+    # stone between its splayed legs. (FxCrumble's rubble and dust come at hit_ground.)
+    drop = lambda side: KV([(0, (0, 0, 0)), (4, (0.05 * side, -0.08, 0.08)), (8, (0.08 * side, -0.02, 0.0)),
+                            (13, (0.16 * side, 0.06, -0.17)), (15, (0.17 * side, 0.07, -0.14)), (17, (0.18 * side, 0.08, -0.17)), (54, (0.18 * side, 0.08, -0.17))], t)
+    sh = lambda side: KV([(0, (0, 0, 0)), (10, (0, 0, 0)), (14, (0.04 * side, 0.0, -0.06)), (20, (0.2 * side, 0.04, -0.42)),
+                          (23, (0.24 * side, 0.05, -0.38)), (26, (0.27 * side, 0.06, -0.42)), (54, (0.27 * side, 0.06, -0.42))], t)
+    return P(up=K([(0, 0), (4, 0.01), (12, -0.01), (20, -0.08), (30, -0.2), (34, -0.19), (38, -0.2), (54, -0.2)], t),
+             body_squash=K([(0, 1.0), (12, 1.0), (22, 0.85), (30, 0.6), (34, 0.64), (38, 0.6), (54, 0.6)], t),
+             lean=K([(0, 0), (4, D(-8)), (10, D(4)), (22, D(-4)), (30, D(6)), (54, D(6))], t),
+             roll=K([(0, 0), (6, D(5)), (12, D(-4)), (24, D(3)), (30, D(-5)), (54, D(-5))], t),
+             head_lean=K([(0, 0), (4, D(-16)), (10, D(10)), (14, D(-20)), (22, D(-95)), (26, D(-80)), (29, D(-90)), (54, D(-90))], t),
+             head_roll=K([(0, 0), (12, D(-6)), (22, D(25)), (54, D(25))], t),
+             head_drop=KV([(0, (0, 0, 0)), (12, (0, 0, 0)), (16, (0.02, 0.06, 0.03)), (22, (0.08, 0.3, -0.42)), (25, (0.09, 0.33, -0.37)),
+                           (28, (0.1, 0.36, -0.42)), (54, (0.1, 0.36, -0.42))], t),
+             shL=sh(1), shR=sh(-1),
+             shL_rot=(K([(0, 0), (12, 0), (26, D(-50)), (54, D(-50))], t), K([(0, 0), (12, 0), (26, D(-70)), (54, D(-70))], t)),
+             shR_rot=(K([(0, 0), (12, 0), (26, D(40)), (54, D(40))], t), K([(0, 0), (12, 0), (26, D(80)), (54, D(80))], t)),
+             legL=KV([(0, (0, 0, 0)), (20, (0, 0, 0)), (30, (0.05, -0.02, -0.03)), (54, (0.05, -0.02, -0.03))], t),
+             legR=KV([(0, (0, 0, 0)), (20, (0, 0, 0)), (30, (-0.05, 0.01, -0.03)), (54, (-0.05, 0.01, -0.03))], t),
              fistL=drop(1), fistR=drop(-1),
-             fistL_rot=(K([(0, 0), (16, D(40)), (48, D(40))], t), K([(0, 0), (16, D(-20)), (48, D(-20))], t)),
-             fistR_rot=(K([(0, 0), (16, D(35)), (48, D(35))], t), K([(0, 0), (16, D(25)), (48, D(25))], t)))
+             fistL_rot=(K([(0, 0), (13, D(40)), (54, D(40))], t), K([(0, 0), (13, D(-20)), (54, D(-20))], t)),
+             fistR_rot=(K([(0, 0), (13, D(35)), (54, D(35))], t), K([(0, 0), (13, D(25)), (54, D(25))], t)))
 
 def celebrate(t):
     p = t % 20
@@ -161,8 +183,8 @@ CLIPS = [
     ("TakeHit", 24, take_hit, [("recovered", 16)]),
     ("GroundSlam", 40, ground_slam, [("windup", 8), ("hit", 20), ("recovered", 32)]),
     ("RockThrow", 40, rock_throw, [("windup", 8), ("projectile", 14), ("catch", 30), ("recovered", 34)]),
-    ("Harden", 36, harden, [("charge_start", 4), ("shell", 14), ("recovered", 30)]),
-    ("Die", 48, die, [("hit_ground", 30), ("settled", 40)]),
+    ("Harden", 36, harden, [("windup", 4), ("shell", 14), ("recovered", 30)]),
+    ("Die", 54, die, [("hit_ground", 22), ("settled", 42)]),
     ("Celebrate", 40, celebrate, [("jump", 6), ("land", 14)]),
     ("MoveForward", 24, move_forward, [("foot_left", 0), ("foot_right", 12)]),
     ("MoveForwardRoot", 24, move_forward_root, [("foot_left", 0), ("foot_right", 12)]),
@@ -219,7 +241,7 @@ cam.location = (math.sin(a) * d, -math.cos(a) * d, 0.8); cam.rotation_euler = Eu
 scene.render.resolution_x, scene.render.resolution_y = 420, 480
 os.makedirs(os.path.join(HERE, "anim"), exist_ok=True)
 KEYS = {"Idle": [0, 24], "TakeHit": [3, 9], "GroundSlam": [14, 21], "RockThrow": [12, 20], "Harden": [4, 16],
-        "Die": [16, 40], "Celebrate": [5, 15], "MoveForward": [6, 18]}
+        "Die": [20, 44], "Celebrate": [5, 15], "MoveForward": [6, 18]}
 shots = []
 for clip, frames in KEYS.items():
     RIG.animation_data.action = bpy.data.actions[clip]

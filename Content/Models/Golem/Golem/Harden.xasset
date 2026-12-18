@@ -13,7 +13,7 @@
 				<string name="name">Harden</string>
 				<f32 name="duration">1.2</f32>
 				<bool name="isLooping">false</bool>
-				<array name="trackBone" count="45">
+				<array name="trackBone" count="51">
 					<i32>0</i32>
 					<i32>0</i32>
 					<i32>0</i32>
@@ -59,8 +59,20 @@
 					<i32>14</i32>
 					<i32>14</i32>
 					<i32>14</i32>
+					<i32>15</i32>
+					<i32>15</i32>
+					<i32>15</i32>
+					<i32>16</i32>
+					<i32>16</i32>
+					<i32>16</i32>
 				</array>
-				<array name="trackKindValue" count="45">
+				<array name="trackKindValue" count="51">
+					<u8>0</u8>
+					<u8>1</u8>
+					<u8>2</u8>
+					<u8>0</u8>
+					<u8>1</u8>
+					<u8>2</u8>
 					<u8>0</u8>
 					<u8>1</u8>
 					<u8>2</u8>
@@ -107,7 +119,7 @@
 					<u8>1</u8>
 					<u8>2</u8>
 				</array>
-				<array name="trackInterp" count="45">
+				<array name="trackInterp" count="51">
 					<u8>0</u8>
 					<u8>0</u8>
 					<u8>0</u8>
@@ -122,6 +134,12 @@
 					<u8>0</u8>
 					<u8>0</u8>
 					<u8>1</u8>
+					<u8>0</u8>
+					<u8>0</u8>
+					<u8>0</u8>
+					<u8>0</u8>
+					<u8>0</u8>
+					<u8>0</u8>
 					<u8>0</u8>
 					<u8>1</u8>
 					<u8>1</u8>
@@ -154,7 +172,7 @@
 					<u8>0</u8>
 					<u8>0</u8>
 				</array>
-				<array name="trackStart" count="45">
+				<array name="trackStart" count="51">
 					<u32>0</u32>
 					<u32>2</u32>
 					<u32>4</u32>
@@ -171,37 +189,43 @@
 					<u32>96</u32>
 					<u32>133</u32>
 					<u32>135</u32>
-					<u32>172</u32>
-					<u32>209</u32>
-					<u32>211</u32>
-					<u32>248</u32>
-					<u32>285</u32>
-					<u32>287</u32>
-					<u32>289</u32>
-					<u32>291</u32>
-					<u32>293</u32>
-					<u32>330</u32>
-					<u32>332</u32>
-					<u32>334</u32>
-					<u32>371</u32>
-					<u32>373</u32>
-					<u32>375</u32>
-					<u32>412</u32>
-					<u32>414</u32>
-					<u32>416</u32>
-					<u32>453</u32>
-					<u32>455</u32>
-					<u32>457</u32>
-					<u32>494</u32>
-					<u32>496</u32>
-					<u32>498</u32>
-					<u32>535</u32>
-					<u32>537</u32>
-					<u32>539</u32>
-					<u32>541</u32>
-					<u32>543</u32>
+					<u32>137</u32>
+					<u32>139</u32>
+					<u32>141</u32>
+					<u32>143</u32>
+					<u32>145</u32>
+					<u32>147</u32>
+					<u32>184</u32>
+					<u32>221</u32>
+					<u32>223</u32>
+					<u32>260</u32>
+					<u32>297</u32>
+					<u32>299</u32>
+					<u32>301</u32>
+					<u32>303</u32>
+					<u32>305</u32>
+					<u32>342</u32>
+					<u32>344</u32>
+					<u32>346</u32>
+					<u32>383</u32>
+					<u32>385</u32>
+					<u32>387</u32>
+					<u32>424</u32>
+					<u32>426</u32>
+					<u32>428</u32>
+					<u32>465</u32>
+					<u32>467</u32>
+					<u32>469</u32>
+					<u32>506</u32>
+					<u32>508</u32>
+					<u32>510</u32>
+					<u32>547</u32>
+					<u32>549</u32>
+					<u32>551</u32>
+					<u32>553</u32>
+					<u32>555</u32>
 				</array>
-				<array name="trackCount" count="45">
+				<array name="trackCount" count="51">
 					<u32>2</u32>
 					<u32>2</u32>
 					<u32>2</u32>
@@ -216,6 +240,12 @@
 					<u32>2</u32>
 					<u32>2</u32>
 					<u32>37</u32>
+					<u32>2</u32>
+					<u32>2</u32>
+					<u32>2</u32>
+					<u32>2</u32>
+					<u32>2</u32>
+					<u32>2</u32>
 					<u32>2</u32>
 					<u32>37</u32>
 					<u32>37</u32>
@@ -248,7 +278,7 @@
 					<u32>2</u32>
 					<u32>2</u32>
 				</array>
-				<array name="keyTime" count="545">
+				<array name="keyTime" count="557">
 					<f32>0</f32>
 					<f32>1.2</f32>
 					<f32>0</f32>
@@ -381,6 +411,18 @@
 					<f32>1.1</f32>
 					<f32>1.1333333</f32>
 					<f32>1.1666666</f32>
+					<f32>1.2</f32>
+					<f32>0</f32>
+					<f32>1.2</f32>
+					<f32>0</f32>
+					<f32>1.2</f32>
+					<f32>0</f32>
+					<f32>1.2</f32>
+					<f32>0</f32>
+					<f32>1.2</f32>
+					<f32>0</f32>
+					<f32>1.2</f32>
+					<f32>0</f32>
 					<f32>1.2</f32>
 					<f32>0</f32>
 					<f32>1.2</f32>
@@ -795,7 +837,7 @@
 					<f32>0</f32>
 					<f32>1.2</f32>
 				</array>
-				<array name="keyValue" count="545">
+				<array name="keyValue" count="557">
 					<object>
 						<f32 name="x">0</f32>
 						<f32 name="y">0</f32>
@@ -1581,6 +1623,78 @@
 						<f32 name="y">0</f32>
 						<f32 name="z">0</f32>
 						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+						<f32 name="w">0</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+						<f32 name="w">0</f32>
+					</object>
+					<object>
+						<f32 name="x">0.3027523</f32>
+						<f32 name="y">0.38642204</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">0</f32>
+					</object>
+					<object>
+						<f32 name="x">0.3027523</f32>
+						<f32 name="y">0.38642204</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">0</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+						<f32 name="w">0</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+						<f32 name="w">0</f32>
+					</object>
+					<object>
+						<f32 name="x">-0.3027523</f32>
+						<f32 name="y">0.38642204</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">0</f32>
+					</object>
+					<object>
+						<f32 name="x">-0.3027523</f32>
+						<f32 name="y">0.38642204</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">0</f32>
 					</object>
 					<object>
 						<f32 name="x">0</f32>
@@ -4073,7 +4187,7 @@
 					<f32>1</f32>
 				</array>
 				<array name="eventName" count="3">
-					<string>charge_start</string>
+					<string>windup</string>
 					<string>shell</string>
 					<string>recovered</string>
 				</array>

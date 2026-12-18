@@ -16,6 +16,10 @@ public enum MoveKind
     /// From where it stands: lands at its "hit" on every target, its effect on each (the Golem's
     /// Ground Slam).
     Slam,
+
+    /// On itself, where it stands: lands at its "shell" (a guard taking hold), its effect on it
+    /// (the Golem's Harden).
+    Guard,
 }
 
 /// One skill's attack: its clip, how it reaches, and the one-shot effect (an Fx prefab) where it
@@ -28,7 +32,7 @@ public sealed record Move(Guid Clip, MoveKind Kind, Guid Effect, Guid Splat = de
 /// HitHeight is where a hit lands over its feet and BodyRadius how far its body's surface is from
 /// that point (the beam stops there), both in the model's own units.
 public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, Guid Walk,
-    Move[] Skills, float HitHeight, float BodyRadius)
+    Move[] Skills, float HitHeight, float BodyRadius, Guid DeathEffect = default)
 {
     // The ids are the project's assets: codeids.py writes them (clips by model, the effects by
     // name); nothing here is typed by hand.
@@ -56,10 +60,16 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid GolemWalk = new Guid("13362c3d-c5a2-41b5-bcfa-3e389370cdd3");
     private static readonly Guid GolemGroundSlam = new Guid("71a34b5c-f0dd-4426-ab91-b281b2760169");
     private static readonly Guid GolemRockThrow = new Guid("7cc81a46-7c03-4a42-9bf1-c2f4e8e59981");
+    private static readonly Guid GolemHarden = new Guid("74f1c500-f1c5-4a5b-a49a-ce28c5b2793e");
 
     private static readonly Guid FxSlam = new Guid("86900949-64e7-482b-95ac-d7a2eb8edc15");
     private static readonly Guid FxRockHit = new Guid("04d8761e-7629-480a-babb-3b46d65774f9");
     private static readonly Guid FxGolemFist = new Guid("140bf3e2-7af2-4174-a0e5-bd4d4c3ef66a");
+    private static readonly Guid FxHarden = new Guid("bbff8ef5-ca6b-4122-8ed5-90fa86916b6a");
+    private static readonly Guid FxCrumble = new Guid("19cdcc24-11bf-46ae-9ae8-eb453ba93b6d");
+
+    /// The glow round a guarded fighter, for as long as its guard lasts (a looping effect).
+    public static readonly Guid FxGuardAura = new Guid("95b43b96-6cc2-4846-bde9-aaa7bd0bc38e");
     private static readonly Guid FxClaw = new Guid("442e7fd0-d111-482c-9eff-2a38b176491d");
     private static readonly Guid FxBite = new Guid("11d5f6e3-e590-4df6-93ad-4207bf6ae0e6");
     private static readonly Guid FxGooBlobBlue = new Guid("df6824bf-5a05-488f-a4f1-9e152fcc21c2");
@@ -112,7 +122,8 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                     [
                         new Move(GolemGroundSlam, MoveKind.Slam, FxSlam),
                         new Move(GolemRockThrow, MoveKind.Projectile, FxGolemFist, FxRockHit),
-                    ], 0.45f, 0.3f)) : null; // in its own units: HitHeight, BodyRadius
+                        new Move(GolemHarden, MoveKind.Guard, FxHarden),
+                    ], 0.45f, 0.3f, FxCrumble)) : null; // in its own units: HitHeight, BodyRadius
 
             default:
                 return null;

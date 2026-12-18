@@ -257,6 +257,15 @@ public sealed partial class Fighter
 
                 break;
 
+            case "shell":
+                if ((m_stage == Stage.Strike) && (m_move?.Kind == MoveKind.Guard))
+                {
+                    Land();
+                    _ = Spawn(scene, m_move.Effect, HitPoint);
+                }
+
+                break;
+
             case "charge_start":
                 m_charging = true;
                 Effects()?.Restart(Socket("BeamCharge"));
@@ -306,6 +315,15 @@ public sealed partial class Fighter
                     {
                         PlayClip(m_moves.Idle, 0.25f, false);
                     }
+                }
+
+                break;
+
+            case "hit_ground":
+                // A death's own effect where it falls (the Golem's rubble and dust).
+                if ((m_dieClip >= 0.0f) && (m_moves.DeathEffect != Guid.Empty))
+                {
+                    _ = Spawn(scene, m_moves.DeathEffect, scene.GetWorldPosition(Entity) + new Float3(0.0f, 0.3f, 0.0f));
                 }
 
                 break;

@@ -2,7 +2,7 @@
 	<u32 name="magic">3586350318</u32>
 	<u32 name="version">3</u32>
 	<string name="name">Golem</string>
-	<array name="entities" count="71">
+	<array name="entities" count="73">
 		<string name="id">b8c504f6-31cf-424e-8d62-1d829894cb7f</string>
 		<string name="name">Golem</string>
 		<u8 name="active">1</u8>
@@ -131,6 +131,46 @@
 			<f32 name="x">0</f32>
 			<f32 name="y">0.40000004</f32>
 			<f32 name="z">0.02</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">a8b50552-46b1-4ebe-9fb0-806b099408ae</string>
+		<string name="name">shoulder.L</string>
+		<u8 name="active">1</u8>
+		<string name="parent">53728b62-8f57-4dda-b7c4-6563f85e9620</string>
+		<object name="position">
+			<f32 name="x">0.3027523</f32>
+			<f32 name="y">0.38642204</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">02fd1b0e-c7a5-48b4-b93e-48fb2e45661b</string>
+		<string name="name">shoulder.R</string>
+		<u8 name="active">1</u8>
+		<string name="parent">53728b62-8f57-4dda-b7c4-6563f85e9620</string>
+		<object name="position">
+			<f32 name="x">-0.3027523</f32>
+			<f32 name="y">0.38642204</f32>
+			<f32 name="z">0</f32>
 		</object>
 		<object name="rotation">
 			<f32 name="x">0</f32>

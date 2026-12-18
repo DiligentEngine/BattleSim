@@ -11,12 +11,14 @@
 			<string name="fileName"/>
 			<object name="source">
 				<string name="name">skeleton</string>
-				<array name="boneName" count="15">
+				<array name="boneName" count="17">
 					<string>root</string>
 					<string>body</string>
 					<string>chest</string>
 					<string>fx_hit</string>
 					<string>head</string>
+					<string>shoulder.L</string>
+					<string>shoulder.R</string>
 					<string>fist.L</string>
 					<string>fist.R</string>
 					<string>fx_cast</string>
@@ -28,15 +30,17 @@
 					<string>orb2.R</string>
 					<string>fx_slam</string>
 				</array>
-				<array name="parentIndex" count="15">
+				<array name="parentIndex" count="17">
 					<i32>-1</i32>
 					<i32>0</i32>
 					<i32>1</i32>
 					<i32>2</i32>
 					<i32>2</i32>
+					<i32>2</i32>
+					<i32>2</i32>
 					<i32>1</i32>
 					<i32>1</i32>
-					<i32>6</i32>
+					<i32>8</i32>
 					<i32>1</i32>
 					<i32>1</i32>
 					<i32>1</i32>
@@ -45,7 +49,7 @@
 					<i32>1</i32>
 					<i32>0</i32>
 				</array>
-				<array name="translation" count="15">
+				<array name="translation" count="17">
 					<object>
 						<f32 name="x">0</f32>
 						<f32 name="y">0</f32>
@@ -70,6 +74,16 @@
 						<f32 name="x">0</f32>
 						<f32 name="y">0.40000004</f32>
 						<f32 name="z">0.02</f32>
+					</object>
+					<object>
+						<f32 name="x">0.3027523</f32>
+						<f32 name="y">0.38642204</f32>
+						<f32 name="z">0</f32>
+					</object>
+					<object>
+						<f32 name="x">-0.3027523</f32>
+						<f32 name="y">0.38642204</f32>
+						<f32 name="z">0</f32>
 					</object>
 					<object>
 						<f32 name="x">0.4678899</f32>
@@ -122,7 +136,7 @@
 						<f32 name="z">0.02</f32>
 					</object>
 				</array>
-				<array name="rotation" count="15">
+				<array name="rotation" count="17">
 					<object>
 						<f32 name="x">0</f32>
 						<f32 name="y">0.70710677</f32>
@@ -146,6 +160,18 @@
 						<f32 name="y">0.70710677</f32>
 						<f32 name="z">0.70710677</f32>
 						<f32 name="w">3.090862E-08</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
 					</object>
 					<object>
 						<f32 name="x">0</f32>
@@ -214,7 +240,17 @@
 						<f32 name="w">1</f32>
 					</object>
 				</array>
-				<array name="scale" count="15">
+				<array name="scale" count="17">
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
 					<object>
 						<f32 name="x">1</f32>
 						<f32 name="y">1</f32>
@@ -291,7 +327,7 @@
 						<f32 name="z">1</f32>
 					</object>
 				</array>
-				<array name="inverseBindPose" count="15">
+				<array name="inverseBindPose" count="17">
 					<array count="16">
 						<f32>-1</f32>
 						<f32>-0</f32>
@@ -380,6 +416,42 @@
 						<f32>-0</f32>
 						<f32>-0.72</f32>
 						<f32>-0.02</f32>
+						<f32>1</f32>
+					</array>
+					<array count="16">
+						<f32>1</f32>
+						<f32>-0</f32>
+						<f32>0</f32>
+						<f32>-0</f32>
+						<f32>-0</f32>
+						<f32>1</f32>
+						<f32>-0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>-0</f32>
+						<f32>1</f32>
+						<f32>-0</f32>
+						<f32>-0.3027523</f32>
+						<f32>-0.70642203</f32>
+						<f32>-0</f32>
+						<f32>1</f32>
+					</array>
+					<array count="16">
+						<f32>1</f32>
+						<f32>-0</f32>
+						<f32>0</f32>
+						<f32>-0</f32>
+						<f32>-0</f32>
+						<f32>1</f32>
+						<f32>-0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>-0</f32>
+						<f32>1</f32>
+						<f32>-0</f32>
+						<f32>0.3027523</f32>
+						<f32>-0.70642203</f32>
+						<f32>-0</f32>
 						<f32>1</f32>
 					</array>
 					<array count="16">
