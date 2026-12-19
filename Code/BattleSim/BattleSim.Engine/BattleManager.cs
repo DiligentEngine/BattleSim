@@ -142,8 +142,11 @@ public sealed partial class BattleManager : SceneBehavior
     private ITurnController? m_control;
 
     // The HUD's options, kept for the run's next battles.
-    private static bool s_auto;
-    private static int s_speed = 1;
+    /// The run's options, or this scene's own when the run is not the game's (a scene played alone).
+    private GameOptions Options =>
+        (FindService<Diligent.Engine.Run.ApplicationRun>()?.Behavior as BattleSimGame)?.Options ?? m_ownOptions;
+
+    private readonly GameOptions m_ownOptions = new GameOptions();
     private const int MaxSpeed = 3;
 
     private RunGui? Gui => FindService<RunGui>();
@@ -355,7 +358,7 @@ public sealed partial class BattleManager : SceneBehavior
     private ITurnController ControllerFor(Fighter actor) =>
         (m_online && !actor.IsPlayer)
             ? (m_remoteControl ??= new RemoteController(this))
-            : (actor.IsPlayer && !s_auto)
+            : (actor.IsPlayer && !Options.Auto)
                 ? (m_playerControl ??= new PlayerController(this))
                 : (m_aiControl ??= new AiController(this));
 
@@ -662,7 +665,7 @@ public sealed partial class BattleManager : SceneBehavior
     /// Auto on or off: a player's turn being decided now changes hands at once.
     private void ToggleAuto()
     {
-        s_auto = !s_auto;
+        Options.Auto = !Options.Auto;
         ShowOptions();
         Fighter? actor = m_actor;
         if ((actor != null) && actor.IsPlayer && ((m_phase == Phase.Choosing) || (m_phase == Phase.AiWait)))
@@ -675,7 +678,7 @@ public sealed partial class BattleManager : SceneBehavior
 
     private void NextSpeed()
     {
-        s_speed = (s_speed % MaxSpeed) + 1;
+        Options.Speed = (Options.Speed % MaxSpeed) + 1;
         ShowOptions();
     }
 
@@ -684,17 +687,17 @@ public sealed partial class BattleManager : SceneBehavior
     {
         if (Scene is Scene scene)
         {
-            scene.TimeScale = s_speed;
+            scene.TimeScale = Options.Speed;
         }
 
         if (Hud("speed") is Button speed)
         {
-            speed.Text = s_speed.ToString(CultureInfo.InvariantCulture) + "x";
+            speed.Text = Options.Speed.ToString(CultureInfo.InvariantCulture) + "x";
         }
 
         if (Hud("auto") is UIWidget auto)
         {
-            if (s_auto)
+            if (Options.Auto)
             {
                 auto.AddClass("on");
             }

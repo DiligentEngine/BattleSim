@@ -29,9 +29,6 @@ public sealed partial class BattleManager
     [BehaviorProperty]
     private bool m_autoStart;
 
-    private static string s_mine = "Pip";
-    private static string s_target = "Golem";
-    private static bool s_picked;
     private bool m_restart;
 
     private const int PickSlots = 16;
@@ -39,11 +36,12 @@ public sealed partial class BattleManager
     /// Your unit and its target, the others turned off: false until every fighter has started.
     private bool GatherTest(Scene scene)
     {
-        if (!s_picked)
+        GameOptions options = Options;
+        if (!options.TestPicked)
         {
-            s_mine = (m_mine.Length > 0) ? m_mine : s_mine;
-            s_target = (m_target.Length > 0) ? m_target : s_target;
-            s_auto |= m_autoStart;
+            options.TestMine = (m_mine.Length > 0) ? m_mine : options.TestMine;
+            options.TestTarget = (m_target.Length > 0) ? m_target : options.TestTarget;
+            options.Auto |= m_autoStart;
         }
 
         List<Fighter> all = Fighter.In(scene).ToList();
@@ -52,9 +50,9 @@ public sealed partial class BattleManager
             return false;
         }
 
-        Fighter mine = all.FirstOrDefault(f => (f.Team == 0) && (f.Card.Name == s_mine))
+        Fighter mine = all.FirstOrDefault(f => (f.Team == 0) && (f.Card.Name == options.TestMine))
             ?? all.First(f => f.Team == 0);
-        Fighter target = all.FirstOrDefault(f => (f.Team == 1) && (f.Card.Name == s_target))
+        Fighter target = all.FirstOrDefault(f => (f.Team == 1) && (f.Card.Name == options.TestTarget))
             ?? all.First(f => f.Team == 1);
         foreach (Fighter f in all)
         {
@@ -105,7 +103,7 @@ public sealed partial class BattleManager
 
     private void MarkPicks()
     {
-        foreach ((string side, string picked) in new[] { ("mine", s_mine), ("target", s_target) })
+        foreach ((string side, string picked) in new[] { ("mine", Options.TestMine), ("target", Options.TestTarget) })
         {
             for (int i = 0; i < System.Math.Min(PickSlots, Card.Roster.Length); i++)
             {
@@ -126,14 +124,14 @@ public sealed partial class BattleManager
 
     private void Pick(bool mine, string name)
     {
-        s_picked = true;
+        Options.TestPicked = true;
         if (mine)
         {
-            s_mine = name;
+            Options.TestMine = name;
         }
         else
         {
-            s_target = name;
+            Options.TestTarget = name;
         }
 
         MarkPicks();

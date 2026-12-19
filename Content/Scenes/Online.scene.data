@@ -27777,7 +27777,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">b93d8c27-5b09-49fc-9eb0-4c2d3290398b</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27787,6 +27787,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27795,7 +27796,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">9a8b7186-7065-423d-a372-04f3c378a7a4</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27805,6 +27806,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27813,7 +27815,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">b93d8c27-5b09-49fc-9eb0-4c2d3290398b</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27823,6 +27825,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27831,7 +27834,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">9a8b7186-7065-423d-a372-04f3c378a7a4</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27841,6 +27844,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27849,7 +27853,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">b93d8c27-5b09-49fc-9eb0-4c2d3290398b</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27859,6 +27863,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27867,7 +27872,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">9a8b7186-7065-423d-a372-04f3c378a7a4</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27877,6 +27882,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27885,7 +27891,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">b93d8c27-5b09-49fc-9eb0-4c2d3290398b</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27895,6 +27901,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27903,7 +27910,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">9a8b7186-7065-423d-a372-04f3c378a7a4</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27913,6 +27920,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27921,7 +27929,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">b93d8c27-5b09-49fc-9eb0-4c2d3290398b</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27931,6 +27939,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27939,7 +27948,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">9a8b7186-7065-423d-a372-04f3c378a7a4</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27949,6 +27958,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27957,7 +27967,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">b93d8c27-5b09-49fc-9eb0-4c2d3290398b</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27967,6 +27977,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>
@@ -27975,7 +27986,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">9a8b7186-7065-423d-a372-04f3c378a7a4</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -27985,6 +27996,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">false</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 		<object>

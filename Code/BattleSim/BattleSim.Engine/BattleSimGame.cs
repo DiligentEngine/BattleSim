@@ -70,6 +70,9 @@ public sealed class BattleSimGame : RunBehavior
     /// The battle under way, or just over, is an online one (Play again goes online again).
     private bool m_wasOnline;
 
+    /// This run's options, which its scenes' battle managers share.
+    public GameOptions Options { get; } = new GameOptions();
+
     public BattleSimGame()
     {
         Messages.Subscribe("BattleOver", value => m_ended = (int)value.AsInt());
