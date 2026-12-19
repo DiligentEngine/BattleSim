@@ -13,8 +13,10 @@ public sealed class OnlineLink : IDisposable
     private readonly List<byte> m_frame = [];
     private string m_failure = "";
 
-    /// Dials `address`: "host", "host:port" or "ws://host:port/path" (port 7420 when unsaid).
-    public OnlineLink(string address)
+    /// Dials `address`: "host" or "host:port" (port 7420 when unsaid), or a URL,
+    /// "ws://host:port/path" or "wss://..." (80 or 443 when unsaid);
+    /// a "wss://" address goes over `tls` (the run's, ApplicationRun.TlsBackend).
+    public OnlineLink(string address, Diligent.Net.Tls.ITlsBackend? tls = null)
     {
         Address = address;
         WebSocketClientConfig? config = Parse(address);
@@ -24,6 +26,7 @@ public sealed class OnlineLink : IDisposable
             return;
         }
 
+        config.Tls = tls;
         m_socket = new WebSocketClientSocket(config);
     }
 
@@ -73,13 +76,17 @@ public sealed class OnlineLink : IDisposable
     {
         string text = address.Trim();
         bool secure = false;
+        // A URL's port is the web's when unsaid (443, 80); a bare host's the battle server's own.
+        ushort port = 7420;
         if (text.StartsWith("wss://", StringComparison.OrdinalIgnoreCase))
         {
             secure = true;
+            port = 443;
             text = text[6..];
         }
         else if (text.StartsWith("ws://", StringComparison.OrdinalIgnoreCase))
         {
+            port = 80;
             text = text[5..];
         }
 
@@ -91,7 +98,6 @@ public sealed class OnlineLink : IDisposable
             text = text[..slash];
         }
 
-        ushort port = 7420;
         int colon = text.LastIndexOf(':');
         if (colon >= 0)
         {

@@ -169,7 +169,7 @@ public sealed partial class BattleManager
             m_address = (options.Server.Length > 0) ? options.Server : OnlineLink.ResolveServer(m_server);
             SetText("turn-label", "Online");
             SetText("hint", "Connecting to " + m_address + "...");
-            m_link = new OnlineLink(m_address);
+            m_link = new OnlineLink(m_address, FindService<Diligent.Engine.Run.ApplicationRun>()?.TlsBackend);
             if ((options.Profile is LocalProfile chosen)
                 && (chosen.Server == LocalProfiles.ServerKey(m_address)))
             {
