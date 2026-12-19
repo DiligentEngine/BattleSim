@@ -668,7 +668,7 @@
 					<i32>-1</i32>
 				</array>
 				<string name="skeletonGuid">cb9f903f-807c-4348-9b52-66e18687053c</string>
-				<array name="animationGuid" count="8">
+				<array name="animationGuid" count="9">
 					<string>fcf0b0ec-185d-435c-8bf0-ddc1a41de2ba</string>
 					<string>bf6b965b-423f-415c-8c3b-e41ee4f02f93</string>
 					<string>b953f35e-c519-4bde-886b-5afc907e43f3</string>
@@ -677,6 +677,7 @@
 					<string>bb1107a3-c878-4755-81ca-bd69e7d65457</string>
 					<string>e78bf957-dc0c-497a-9061-f0d551976f71</string>
 					<string>ef36eb1f-a164-4043-9f82-fab99c3ea296</string>
+					<string>f04ca8d3-7f15-497c-bdb6-e4159ef69721</string>
 				</array>
 				<object name="boundsMin">
 					<f32 name="x">-0.24754372</f32>
@@ -693,7 +694,97 @@
 				<array name="extraMesh" count="0"/>
 				<array name="extraGuid" count="0"/>
 			</object>
-			<array name="entries" count="0"/>
+			<array name="entries" count="9">
+				<u8 name="kind">4</u8>
+				<string name="sourceName">Idle</string>
+				<string name="targetName">Idle</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+				<u8 name="kind">4</u8>
+				<string name="sourceName">Arrive</string>
+				<string name="targetName">Arrive</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+				<u8 name="kind">4</u8>
+				<string name="sourceName">TakeHit</string>
+				<string name="targetName">TakeHit</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+				<u8 name="kind">4</u8>
+				<string name="sourceName">Bounce</string>
+				<string name="targetName">Bounce</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+				<u8 name="kind">4</u8>
+				<string name="sourceName">GooSpit</string>
+				<string name="targetName">GooSpit</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+				<u8 name="kind">4</u8>
+				<string name="sourceName">Die</string>
+				<string name="targetName">Die</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+				<u8 name="kind">4</u8>
+				<string name="sourceName">Celebrate</string>
+				<string name="targetName">Celebrate</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+				<u8 name="kind">4</u8>
+				<string name="sourceName">MoveForward</string>
+				<string name="targetName">MoveForward</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+				<u8 name="kind">4</u8>
+				<string name="sourceName">MoveForwardRoot</string>
+				<string name="targetName">MoveForwardRoot</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+			</array>
+			<array name="imported" count="33">
+				<string>4b47720a-00c4-4342-8a69-3f13b96889ab</string>
+				<string>b0fef7a1-8ac8-4cd6-8755-b7da8d04a7d0</string>
+				<string>72b0bd7f-e716-4b94-a4e5-cf1937b51792</string>
+				<string>09cffc86-dd65-401b-ab42-6bf2709218ef</string>
+				<string>d55dbe11-4cc9-4fe0-b49a-d7ca65905655</string>
+				<string>2656c760-47ec-46ee-8cbc-7486a91e9424</string>
+				<string>60bdf2bf-28fa-43b6-a1dd-c6629d943603</string>
+				<string>cb9f903f-807c-4348-9b52-66e18687053c</string>
+				<string>fcf0b0ec-185d-435c-8bf0-ddc1a41de2ba</string>
+				<string>bf6b965b-423f-415c-8c3b-e41ee4f02f93</string>
+				<string>b953f35e-c519-4bde-886b-5afc907e43f3</string>
+				<string>4cd39d8a-7988-42ea-b4b5-29c5425d532a</string>
+				<string>2874e1c8-63f1-4eb9-81ca-80f4b4547fbf</string>
+				<string>bb1107a3-c878-4755-81ca-bd69e7d65457</string>
+				<string>e78bf957-dc0c-497a-9061-f0d551976f71</string>
+				<string>ef36eb1f-a164-4043-9f82-fab99c3ea296</string>
+				<string>f04ca8d3-7f15-497c-bdb6-e4159ef69721</string>
+				<string>f1b64fd8-6cde-4e7c-bcfe-1ba077fb9a9a</string>
+				<string>713da373-2a9e-47cf-906e-8c8da95b9fa2</string>
+				<string>1ab07591-0371-4814-ae49-b3b43e01dbac</string>
+				<string>d34a50f5-0a6d-42a8-9c01-991a761f9b3a</string>
+				<string>4bfd63ea-cfc8-4e15-94ae-8a4d01436082</string>
+				<string>0944282d-f9cd-4892-a575-9e4a61d9a473</string>
+				<string>6b065184-c806-4683-9c89-13ebe0510ebe</string>
+				<string>026cc002-43cf-4021-8c37-9f61f9786a7c</string>
+				<string>1b654b80-e624-46e1-bfcb-13b6a38477c8</string>
+				<string>4b5c9786-bb23-42e9-b85a-de20a6d017d6</string>
+				<string>ab82602a-876d-4e72-afa7-268a44f4b765</string>
+				<string>58652bdb-46c7-4787-a6c7-8fd64af19c4e</string>
+				<string>9571c591-b079-4b8a-b8a9-5eaca66e2a34</string>
+				<string>b65279fe-4d89-4d03-8dc0-40260fe023dc</string>
+				<string>fb98cd5c-6f58-41da-9ea9-d4b24bfdfa3e</string>
+				<string>17e786f0-5e4f-4653-8a9d-6d365003c62a</string>
+			</array>
+			<array name="materialWritten" count="7">
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+			</array>
 		</object>
 	</object>
 </root>

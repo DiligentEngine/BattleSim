@@ -46,43 +46,43 @@ IDS = {
         "Harden", "Swoop", "Screech", "Drain", "ShellBash", "Guard", "SpinAttack", "LeafSwipe", "Heal", "PollenPuff", "Splash", "Soak", "TidalWave", "Flick", "FireSpit", "Flare", "StatusBurn", "StatusSpeedDown", "StatusDefenseDown", "RoleDamage", "RoleTank", "RoleHealer", "RoleSupport", "Auto", "Back", "FlameBolt", "Scorch", "Inferno", "WaterBolt", "Drench", "Torrent", "StoneBolt", "Crush", "Quake", "Gust", "Squall", "Cyclone", "StarKick", "Blessing", "Starfall", "StatusAttackUp", "Spook", "Mend", "Purify", "StatusRegen", "Roll", "CurlUp", "QuillBurst", "StatusTaunt", "Bonk", "SnoozeSpores", "SporeCloud", "StatusSleep", "StatusDefenseUp", "StatusAttackDown")},
     "Moves.cs": dict(
         [("Pip" + const, ("AnimationClipAsset", clip, "Models/Pip/Pip")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Slash", "Slash"), ("Bite", "Bite"), ("DragonBeam", "DragonBeam"))]
         + [("Slime" + const, ("AnimationClipAsset", clip, "Models/Slime/Slime")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Bounce", "Bounce"), ("GooSpit", "GooSpit"))]
         + [("Golem" + const, ("AnimationClipAsset", clip, "Models/Golem/Golem")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("GroundSlam", "GroundSlam"), ("RockThrow", "RockThrow"), ("Harden", "Harden"))]
         + [("Bat" + const, ("AnimationClipAsset", clip, "Models/Bat/Bat")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Swoop", "Swoop"), ("Screech", "Screech"), ("Drain", "Drain"))]
         + [("Bramble" + const, ("AnimationClipAsset", clip, "Models/Bramble/Bramble")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("ShellBash", "ShellBash"), ("Guard", "Guard"), ("SpinAttack", "SpinAttack"))]
         + [("Fennel" + const, ("AnimationClipAsset", clip, "Models/Fennel/Fennel")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("LeafSwipe", "LeafSwipe"), ("Heal", "Heal"), ("PollenPuff", "PollenPuff"))]
         + [("Ripple" + const, ("AnimationClipAsset", clip, "Models/Ripple/Ripple")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Splash", "Splash"), ("Soak", "Soak"), ("TidalWave", "TidalWave"))]
         + [("Ember" + const, ("AnimationClipAsset", clip, "Models/Ember/Ember")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Flick", "Flick"), ("FireSpit", "FireSpit"), ("Flare", "Flare"))]
         + [("Puffcap" + const, ("AnimationClipAsset", clip, "Models/Puffcap/Puffcap")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Bonk", "Bonk"), ("SnoozeSpores", "SnoozeSpores"), ("SporeCloud", "SporeCloud"))]
         + [("Thistle" + const, ("AnimationClipAsset", clip, "Models/Thistle/Thistle")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Roll", "Roll"), ("CurlUp", "CurlUp"), ("QuillBurst", "QuillBurst"))]
         + [("Wisp" + const, ("AnimationClipAsset", clip, "Models/Wisp/Wisp")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Spook", "Spook"), ("Mend", "Mend"), ("Purify", "Purify"))]
         + [("Glimmer" + const, ("AnimationClipAsset", clip, "Models/Glimmer/Glimmer")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("StarKick", "StarKick"), ("Blessing", "Blessing"), ("Starfall", "Starfall"))]
         + [("Elemental" + const, ("AnimationClipAsset", clip, "Models/Elemental/Elemental")) for const, clip in (
-            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Bolt", "Bolt"), ("Imbue", "Imbue"), ("Surge", "Surge"))]
         + [(fx, ("PrefabDocument", fx, "Effects")) for fx in (
             "FxBonkHit", "FxSnoozeSpores", "FxSporeCloud", "FxAsleep", "FxSnooze", "FxRollHit", "FxCurl", "FxQuillBurst", "FxSpookHit", "FxMend", "FxPurify", "FxMendingTick", "FxStarHit", "FxBlessing", "FxStarfall", "FxHaste", "FxEmberSpark", "FxSparkHit", "FxBigFireball", "FxFireBurst", "FxStoneBolt", "FxRockfall", "FxWindBolt", "FxWindHit", "FxSquall", "FxCyclone",

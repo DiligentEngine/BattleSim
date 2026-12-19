@@ -52,6 +52,14 @@ public sealed partial class BattleManager : SceneBehavior
     [BehaviorProperty]
     private float m_intro = 1.0f;
 
+    /// What a fighter's plate does while it walks out to strike and back: 0 stays over its spot,
+    /// 1 hides, 2 follows it.
+    [BehaviorProperty]
+    private int m_plateAway = 1;
+
+    /// How long the entrances take (the longest Arrive clip, 1.53 s, and a breath after).
+    private const float ArriveTime = 1.9f;
+
     /// How long the player has to choose, in real seconds, before the AI plays the turn for them
     /// (Battle.TurnSeconds unless a playtest sets it; 0 is no limit). The Test scene has none.
     [BehaviorProperty]
@@ -174,6 +182,7 @@ public sealed partial class BattleManager : SceneBehavior
             foreach (Fighter f in Fighter.In(here))
             {
                 f.Camera = m_camera;
+                f.PlateAway = m_plateAway; // live, to try each in the inspector
             }
 
             m_camera.Update(here, deltaTime);
@@ -192,7 +201,7 @@ public sealed partial class BattleManager : SceneBehavior
 
         if (m_online)
         {
-            PumpLink();
+            PumpLink(deltaTime);
         }
 
         switch (m_phase)
@@ -235,7 +244,18 @@ public sealed partial class BattleManager : SceneBehavior
                         ShowHud();
                     }
 
-                    m_wait = m_intro;
+                    // The fighters make their entrances, then the first turn: the intro waits for the
+                    // longest of them.
+                    float entrance = 0.0f;
+                    foreach (Fighter f in m_fighters)
+                    {
+                        if (f.Arrive())
+                        {
+                            entrance = ArriveTime;
+                        }
+                    }
+
+                    m_wait = System.Math.Max(m_intro, entrance);
                 }
 
                 m_wait -= deltaTime;
@@ -716,6 +736,7 @@ public sealed partial class BattleManager : SceneBehavior
 
         ShowOptions();
         HideSkills();
+        HideDraft();
         SetText("turn-label", "Battle start!");
         SetText("hint", "");
     }

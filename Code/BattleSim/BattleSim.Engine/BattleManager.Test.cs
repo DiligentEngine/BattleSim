@@ -159,20 +159,26 @@ public sealed partial class BattleManager
             f.ShowEffects([]);
         }
 
+        List<Fighter> before = [.. m_fighters];
         if (!GatherTest(scene))
         {
             return;
         }
 
         StartBattle();
+        float entrance = 0.0f;
         foreach (Fighter f in m_fighters)
         {
             f.ShowEffects([]);
             f.ResetHp(UnitOf(f).Hp);
+            if (!before.Contains(f) && f.Arrive())
+            {
+                entrance = ArriveTime; // a unit just deployed makes its entrance
+            }
         }
 
         SetPhase(Phase.Starting);
-        m_wait = 0.3f;
+        m_wait = System.Math.Max(0.3f, entrance);
     }
 
     /// In practice everyone is back to full as each turn begins: the plates told so.

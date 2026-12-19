@@ -126,3 +126,31 @@ button.pick.on { background-color: rgba(138, 90, 18, 0.95); border: 2px solid #F
 .turn-bar { width: 96px; height: 4px; pointer-events: none; }
 .turn-bar::track { background-color: #1E2433; }
 .turn-bar::fill { background-color: #6EC8FF; }
+
+/* The online draft (Hud.xml's draft-panel): the roster between the two sides' picks. */
+.draft-panel { position: absolute; top: 64px; left: 0px; right: 0px; flex-direction: column; align-items: center;
+  gap: 10px; pointer-events: none; }
+.draft-head { flex-direction: row; align-items: center; gap: 16px; padding: 8px 18px; border-radius: 10px;
+  background-color: rgba(12, 16, 28, 0.82); }
+.draft-title { font-size: 26px; color: #FFD866; }
+.draft-clock { font-size: 22px; color: #E6E9F2; width: 46px; }
+.draft-body { flex-direction: row; align-items: flex-start; gap: 18px; padding: 12px; border-radius: 12px;
+  background-color: rgba(12, 16, 28, 0.78); }
+.draft-side { flex-direction: column; align-items: center; gap: 6px; width: 170px; }
+.draft-side-name { font-size: 18px; color: #8FD3FF; }
+.draft-side-name.theirs { color: #FF8C7A; }
+.draft-roster { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; width: 640px; }
+button.draft-unit { width: 152px; height: 40px; font-size: 16px; color: #F4F1E8; justify-content: center; padding: 0px;
+  background-color: rgba(30, 38, 58, 0.95); border: 2px solid #3D4C70; border-radius: 6px; pointer-events: auto; }
+button.draft-unit:hover { background-color: rgba(52, 66, 100, 0.95); }
+button.draft-unit.taken { opacity: 0.35; }
+button.draft-unit.mine { background-color: rgba(28, 72, 110, 0.95); border: 2px solid #8FD3FF; opacity: 1.0; }
+button.draft-unit.theirs { background-color: rgba(110, 36, 30, 0.95); border: 2px solid #FF8C7A; opacity: 1.0; }
+button.draft-pick { width: 160px; height: 40px; font-size: 16px; color: #F4F1E8; justify-content: center; padding: 0px;
+  background-color: rgba(30, 38, 58, 0.6); border: 2px dashed #3D4C70; border-radius: 6px; pointer-events: auto; }
+button.draft-pick.filled { background-color: rgba(28, 72, 110, 0.95); border: 2px solid #8FD3FF; }
+button.draft-pick.theirs.filled { background-color: rgba(110, 36, 30, 0.95); border: 2px solid #FF8C7A; }
+button.draft-pick.can-ban { border: 3px solid #FFD866; }
+button.draft-pick.can-ban:hover { background-color: rgba(150, 60, 40, 0.95); }
+button.draft-pick.banned { opacity: 0.4; background-color: rgba(20, 20, 24, 0.95); border: 2px solid #777777; }
+.draft-help { font-size: 18px; color: #E6E9F2; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); }

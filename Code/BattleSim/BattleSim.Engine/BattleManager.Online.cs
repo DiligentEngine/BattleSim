@@ -31,10 +31,6 @@ public sealed partial class BattleManager
     [BehaviorProperty]
     private string m_server = OnlineLink.DefaultServer;
 
-    /// Your team, front row first, by card name.
-    [BehaviorProperty]
-    private string m_onlineTeam = "Pip,Fennel,Bramble";
-
     /// Against the server's AI rather than the next player to join (for a playtest).
     [BehaviorProperty]
     private bool m_vsAi;
@@ -78,7 +74,7 @@ public sealed partial class BattleManager
     }
 
     /// The line's news, every frame online: what arrived, and whether the line is gone.
-    private void PumpLink()
+    private void PumpLink(float deltaTime)
     {
         OnlineLink? link = m_link;
         if (link == null)
@@ -100,8 +96,13 @@ public sealed partial class BattleManager
                 case "waiting":
                     SetText("hint", "Waiting for an opponent...");
                     break;
+                case "draft":
+                    OnDraft(m);
+                    KeepRecord(m.Profile);
+                    break;
                 case "start":
                     m_start = m;
+                    HideDraft();
                     KeepRecord(m.Profile);
                     break;
                 case "played":
@@ -111,6 +112,15 @@ public sealed partial class BattleManager
                     m_overReceived = true;
                     m_opponentLeft = m.Reason == "opponent left";
                     KeepRecord(m.Profile);
+                    if (m_start == null)
+                    {
+                        // It ended at the draft: your opponent left before the battle could start.
+                        HideDraft();
+                        m_lost = "Your opponent left during the draft (it counts as a win)";
+                        SetText("turn-label", "Victory!");
+                        SetText("hint", m_lost);
+                    }
+
                     break;
                 case "error" when m.Text == "no such profile":
                     // The server has lost it (or never had it): forgotten here too.
@@ -131,6 +141,7 @@ public sealed partial class BattleManager
             }
         }
 
+        TickDraft(deltaTime);
         if (!link.IsOpen && !m_overReceived && (m_lost == null))
         {
             Lose(link.Failure.Length > 0 ? link.Failure : "the server closed the connection");
@@ -223,7 +234,7 @@ public sealed partial class BattleManager
         return true;
     }
 
-    /// Joins as `profile`, with the scene's team.
+    /// Joins as `profile`; the draft then makes the teams.
     private void Join(LocalProfile profile)
     {
         m_link?.Send(new NetMessage
@@ -231,7 +242,6 @@ public sealed partial class BattleManager
             Type = "join",
             ProfileId = profile.Id,
             Token = profile.Token,
-            Team = [.. m_onlineTeam.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)],
             VsAi = m_vsAi || (Environment.GetEnvironmentVariable("BATTLESIM_ONLINE_AI") == "1"),
         });
     }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net.WebSockets;
 using System.Threading;
@@ -8,8 +9,10 @@ using Xunit;
 
 namespace BattleSim.Server.Tests;
 
-/// A player as a game would be: it joins, keeps its own copy of the battle from start, begins each
-/// turn and applies each command played on it, and checks the server's fingerprint against its own.
+/// A player as a game would be: it joins, drafts (the team it joined wanting, as far as the other
+/// side leaves it, while it waits for anything but a draft message), keeps its own copy of the
+/// battle from start, begins each turn and applies each command played on it, and checks the
+/// server's fingerprint against its own.
 public sealed class TestClient : IAsyncDisposable
 {
     private readonly ClientWebSocket m_socket = new ClientWebSocket();
@@ -20,6 +23,12 @@ public sealed class TestClient : IAsyncDisposable
     public int Side { get; private set; } = -1;
 
     public string? Opponent { get; private set; }
+
+    /// The cards it picks first at the draft (the team it joined with).
+    public string[] Wanted { get; set; } = [];
+
+    /// The last draft message it saw.
+    public NetMessage? LastDraft { get; private set; }
 
     public static async Task<TestClient> ConnectAsync(int port)
     {
@@ -53,6 +62,8 @@ public sealed class TestClient : IAsyncDisposable
             _ = await RegisterAsync(name);
         }
 
+        Wanted = team;
+
         await SendAsync(new NetMessage
         {
             Type = "join", ProfileId = Profile!.Id, Token = Profile.Token, VsAi = vsAi, Team = [.. team],
@@ -82,13 +93,44 @@ public sealed class TestClient : IAsyncDisposable
         return m;
     }
 
-    /// The next message, which must be of `type`.
+    /// The next message, which must be of `type`; draft messages before it are answered (Drafts).
     public async Task<NetMessage> ExpectAsync(string type, double seconds = 10)
     {
-        NetMessage? m = await ReceiveAsync(seconds);
-        Assert.NotNull(m);
-        Assert.True(m.Type == type, $"expected {type}, got {m.Type} ({m.Text})");
-        return m;
+        while (true)
+        {
+            NetMessage? m = await ReceiveAsync(seconds);
+            Assert.NotNull(m);
+            if ((m.Type == "draft") && (type != "draft"))
+            {
+                await DraftAsync(m);
+                continue;
+            }
+
+            Assert.True(m.Type == type, $"expected {type}, got {m.Type} ({m.Text})");
+            return m;
+        }
+    }
+
+    /// Answers a draft message: on its pick, the first wanted card still free (else the first
+    /// free); at the ban, its first ban the other side's first pick.
+    public async Task DraftAsync(NetMessage m)
+    {
+        LastDraft = m;
+        if (m.Seconds <= 0.0f)
+        {
+            return; // nothing for this side to do now
+        }
+
+        List<string> taken = [.. m.Picks![0], .. m.Picks[1]];
+        if (m.Kind == "pick")
+        {
+            string card = Wanted.Concat(Card.Roster.Select(c => c.Name)).First(c => !taken.Contains(c));
+            await SendAsync(new NetMessage { Type = "pick", Card = card });
+        }
+        else if (m.Kind == "ban")
+        {
+            await SendAsync(new NetMessage { Type = "ban", Card = m.Picks[1 - m.Side][0] });
+        }
     }
 
     /// Follows one message on its copy of the battle: start builds it, turn begins the turn (whose

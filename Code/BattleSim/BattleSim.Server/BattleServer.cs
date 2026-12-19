@@ -27,10 +27,12 @@ public sealed class BattleServer : IAsyncDisposable
 
     /// Listens on every address at `port` (0: any free one; Port says which).
     public BattleServer(int port, float turnSeconds = Battle.TurnSeconds, float showLimit = 30.0f, Action<string>? log = null,
-        ProfileStore? profiles = null)
+        ProfileStore? profiles = null, float draftSeconds = Battle.TurnSeconds, float draftPause = 2.5f)
     {
         m_profiles = profiles ?? ProfileStore.Open(null);
         TurnSeconds = turnSeconds;
+        DraftSeconds = draftSeconds;
+        DraftPause = draftPause;
         ShowLimit = showLimit;
         m_log = log ?? (_ => { });
         m_listener = new TcpListener(IPAddress.IPv6Any, port);
@@ -38,6 +40,12 @@ public sealed class BattleServer : IAsyncDisposable
     }
 
     public float TurnSeconds { get; }
+
+    /// A player's time for each draft step.
+    public float DraftSeconds { get; }
+
+    /// How long the finished draft (its bans) shows before the battle starts.
+    public float DraftPause { get; }
 
     /// How long a player's game may take to say ready (to show the commands before its turn)
     /// before the player's TurnSeconds start anyway.
@@ -135,11 +143,11 @@ public sealed class BattleServer : IAsyncDisposable
             return;
         }
 
-        m_log($"{seat.Name} joined from {from}: {string.Join(", ", seat.Team.Select(c => c.Name))}");
+        m_log($"{seat.Name} joined from {from}{(vsAi ? " against the AI" : "")}");
         Seat? opponent;
         if (vsAi)
         {
-            await PlayAsync(seat, new Seat("AI", RandomTeam(), null, null)); // the player is side 0
+            await PlayAsync(seat, new Seat("AI", null, null)); // the player is side 0
             return;
         }
         else
@@ -175,30 +183,13 @@ public sealed class BattleServer : IAsyncDisposable
             return "join first";
         }
 
-        if ((join.Team == null) || (join.Team.Count != TeamSize))
-        {
-            return $"a team is {TeamSize} cards";
-        }
-
-        List<Card> team = [];
-        foreach (string name in join.Team)
-        {
-            Card? card = Card.Roster.FirstOrDefault(c => c.Name == name);
-            if (card == null)
-            {
-                return $"no card named '{name}'";
-            }
-
-            team.Add(card);
-        }
-
         NetProfile? profile = m_profiles.SignIn(join.ProfileId, join.Token);
         if (profile == null)
         {
             return "no such profile";
         }
 
-        Seat made = new Seat(profile.Name, team, connection, profile);
+        Seat made = new Seat(profile.Name, connection, profile);
         lock (m_lock)
         {
             // A profile whose last connection is gone (left while it waited) is free again.
@@ -223,13 +214,10 @@ public sealed class BattleServer : IAsyncDisposable
         }
     }
 
-    private static List<Card> RandomTeam() =>
-        Card.Roster.OrderBy(_ => Random.Shared.Next()).Take(TeamSize).ToList();
-
     private async Task PlayAsync(Seat first, Seat second)
     {
         Match match = new Match(first, second, (ulong)Random.Shared.NextInt64(), TurnSeconds, ShowLimit, m_log,
-            (seat, won) => m_profiles.Record(seat.Profile!.Id, won));
+            (seat, won) => m_profiles.Record(seat.Profile!.Id, won), DraftSeconds, DraftPause);
         try
         {
             _ = await match.RunAsync(m_stop.Token);

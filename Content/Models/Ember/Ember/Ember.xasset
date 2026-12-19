@@ -1976,7 +1976,7 @@
 					<i32>-1</i32>
 				</array>
 				<string name="skeletonGuid">3fcb55ed-5254-4fb7-ac66-9b73b7beb2e9</string>
-				<array name="animationGuid" count="9">
+				<array name="animationGuid" count="10">
 					<string>3448fd75-c1b8-4e86-88d4-dd361f689c60</string>
 					<string>c2beea84-8648-4a1d-abe8-c4368ed5070e</string>
 					<string>8e89bc0f-0c6d-4052-895e-c782f49cfbb2</string>
@@ -1986,6 +1986,7 @@
 					<string>05d613d2-47c5-4c82-ad96-ae01c562d3fb</string>
 					<string>7d9187bb-b8d1-47b5-88be-c1ba98fc2886</string>
 					<string>e6ed8fe6-e781-48ea-8c07-840794f90d1f</string>
+					<string>d4e13247-88c0-4a1d-a6f1-c26352289f63</string>
 				</array>
 				<object name="boundsMin">
 					<f32 name="x">-0.28328514</f32>
@@ -2002,10 +2003,15 @@
 				<array name="extraMesh" count="0"/>
 				<array name="extraGuid" count="0"/>
 			</object>
-			<array name="entries" count="9">
+			<array name="entries" count="10">
 				<u8 name="kind">4</u8>
 				<string name="sourceName">Idle</string>
 				<string name="targetName">Idle</string>
+				<bool name="enabled">true</bool>
+				<string name="kindId"/>
+				<u8 name="kind">4</u8>
+				<string name="sourceName">Arrive</string>
+				<string name="targetName">Arrive</string>
 				<bool name="enabled">true</bool>
 				<string name="kindId"/>
 				<u8 name="kind">4</u8>
@@ -2048,6 +2054,106 @@
 				<string name="targetName">MoveForwardRoot</string>
 				<bool name="enabled">true</bool>
 				<string name="kindId"/>
+			</array>
+			<array name="imported" count="87">
+				<string>288d3180-937c-47b1-b7c2-dbfef150b965</string>
+				<string>2e2415dd-bcc1-4dd2-8153-ac2c9e07fe1f</string>
+				<string>22c665b1-5a27-49b8-ba80-efbf74c02ef6</string>
+				<string>c6da3f25-679b-45e6-87e2-689ff7e9eb52</string>
+				<string>5bd8fe88-ffad-4d27-b3cb-db020971431d</string>
+				<string>13520328-0437-443e-9c8c-6a008dac70e8</string>
+				<string>1431831f-ac0c-4261-93e8-c669bee1f7c1</string>
+				<string>57b11340-b1e0-4681-8d34-01c5d032d3b8</string>
+				<string>a6beafa6-a898-4cdc-b40e-bab8c4f5ce7e</string>
+				<string>3fcb55ed-5254-4fb7-ac66-9b73b7beb2e9</string>
+				<string>3448fd75-c1b8-4e86-88d4-dd361f689c60</string>
+				<string>c2beea84-8648-4a1d-abe8-c4368ed5070e</string>
+				<string>8e89bc0f-0c6d-4052-895e-c782f49cfbb2</string>
+				<string>b8417956-6e17-4fce-a80e-c4539caf9901</string>
+				<string>8282ba48-d62b-496d-9424-523c73f97086</string>
+				<string>9b0355a2-4903-400c-9b9e-0a4e662c8337</string>
+				<string>05d613d2-47c5-4c82-ad96-ae01c562d3fb</string>
+				<string>7d9187bb-b8d1-47b5-88be-c1ba98fc2886</string>
+				<string>e6ed8fe6-e781-48ea-8c07-840794f90d1f</string>
+				<string>d4e13247-88c0-4a1d-a6f1-c26352289f63</string>
+				<string>9beb85c4-fd03-40e8-a60c-826c8158e44a</string>
+				<string>21bf11b9-12ec-4bff-bbed-7cc32935bd2c</string>
+				<string>d2cac70b-fec2-481f-a9a8-8863ee3a2239</string>
+				<string>2cf98023-d7cb-412c-90fe-a2ee058e0ea2</string>
+				<string>80c9bede-b95a-442f-bc33-c6c9d1026063</string>
+				<string>626996e8-cd8f-4c97-b45b-0538f4646f95</string>
+				<string>7869150d-dc12-4cbd-a4ba-225b5f6f5090</string>
+				<string>d0421e22-780b-4f09-93c1-2bbbc0d5246c</string>
+				<string>cfc56cae-dc22-4baf-9a47-4544bf45471d</string>
+				<string>c738cda6-2768-4569-a638-217bf0a9733e</string>
+				<string>679ced71-e9b5-4efc-8f9b-07b4285612eb</string>
+				<string>69dba5e0-9141-4e9c-b9d0-5a7a12842402</string>
+				<string>44f92f4d-ef92-4a2e-ad2f-57d2ef7751ee</string>
+				<string>e1f97485-de30-4be5-8f70-11a274f071ec</string>
+				<string>6a114636-5f01-4f13-85c5-4e971b7bdae3</string>
+				<string>1b2b18b5-7b5a-4249-adf9-1815e83c8827</string>
+				<string>c40c76c6-9405-4960-8e63-8b5733ab8911</string>
+				<string>550eeded-a8e1-4a67-9cf2-6669205860fb</string>
+				<string>d244a4db-3a4d-4b60-9de7-729d870d0f95</string>
+				<string>ea0ad641-7453-4e0a-a0ce-c6c862670c05</string>
+				<string>2a44a87f-5cb8-495d-9d2e-cb318429b385</string>
+				<string>45899fa7-df8a-4608-8699-0faaf8d7157d</string>
+				<string>790e8749-0da1-4d18-a290-ef5fc42b99b8</string>
+				<string>7dc77fad-14e2-4cc7-bd2e-dc5f0fb11e40</string>
+				<string>42ffedec-f3d0-4ab9-9e11-1360bc0f6471</string>
+				<string>4eb771bb-f7ba-4625-b9ec-b58293ea9984</string>
+				<string>4601ffe9-c826-4dff-8749-3229f7331903</string>
+				<string>85a2bd39-2338-4714-8b24-88eb1467395f</string>
+				<string>63e6618b-8ecc-4968-babb-7642a93c15c2</string>
+				<string>ef55c4e3-f8db-4aad-a29a-59647cd5b2f3</string>
+				<string>5b8af29d-77ce-4793-94be-0c3a1a54d2f4</string>
+				<string>6ca69f4a-02b7-4dee-80c2-9b08417e5659</string>
+				<string>07213ab7-6c7b-4332-9b77-9f145ca91b18</string>
+				<string>cd825a45-1778-419f-92ce-7c34f372ec14</string>
+				<string>6e84a806-76f0-40a4-bfc0-a50009f2e4bd</string>
+				<string>0de8de59-95c1-498b-a461-ea33fdbb382d</string>
+				<string>a2452e6f-3078-44d3-93ce-cc6b62606231</string>
+				<string>82f04fc3-f550-4690-9f05-74ce763746ac</string>
+				<string>91a9c23c-9a77-40bf-928a-270e0ba0c551</string>
+				<string>3037ae26-1b01-4354-b3f6-5fc1ae3da3b3</string>
+				<string>cc8b8300-9545-4ef2-981f-625e14f69870</string>
+				<string>eb066d66-593e-464a-b245-a489f57784df</string>
+				<string>835306b8-440a-4f0d-8db3-2393d5ffa5f2</string>
+				<string>277a0699-2216-48bc-a025-174a3e7b29ba</string>
+				<string>a521b058-ccf1-43d8-8960-ee0a28ef6c0c</string>
+				<string>36d03ad6-d638-4629-b021-9a74fa43dac3</string>
+				<string>b8f00d43-a109-47be-b5c4-b765cafc471b</string>
+				<string>d66b3cc0-6177-4ef5-be67-6b15f1057f69</string>
+				<string>20d7eea0-208f-455b-9705-e21dc70179fc</string>
+				<string>b5269309-9c17-499c-ac39-760e02b079cb</string>
+				<string>db159418-0a4e-4e05-a9ef-db5c39b725c0</string>
+				<string>00817626-4ca9-4608-bd41-8266aa9a6921</string>
+				<string>02581c81-07f9-498c-946f-8e7e4b1d5725</string>
+				<string>16b29253-135c-4e44-86f1-fdf0c11e2257</string>
+				<string>ca02c4dc-2760-4e70-8005-4b09c5a95dd2</string>
+				<string>7adbd06a-8b77-4570-919c-0fbfada00785</string>
+				<string>3788ef94-52a7-46fa-8273-605c2dd90bc7</string>
+				<string>fb4610f1-6492-41c0-9f3e-e81d63bf0ad0</string>
+				<string>b2682be1-8f8e-4ab0-9dc9-507ab9f75ae0</string>
+				<string>e9009968-9e64-422a-b847-5a9bfbb9e971</string>
+				<string>215d976a-13a4-4cc0-a51f-47b7331d2da4</string>
+				<string>0338854c-30eb-471c-a6a9-057a417d11bf</string>
+				<string>d3850b4a-f65f-4e02-9d24-438130478d2b</string>
+				<string>8a194779-5a7e-4f82-aaba-64f4a7d5c577</string>
+				<string>b438a9ac-f606-497f-a2be-11ff185903f3</string>
+				<string>23d3a8e2-47ed-4728-ad54-33e89a1e18ea</string>
+				<string>e7ddac68-2927-424a-b60c-79318f1f4e9a</string>
+			</array>
+			<array name="materialWritten" count="9">
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
+				<u64>0</u64>
 			</array>
 		</object>
 	</object>

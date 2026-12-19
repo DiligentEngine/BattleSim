@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using BattleSim.Server;
 using Xunit;
@@ -8,7 +10,7 @@ public sealed class ServerTests
 {
     private static async Task<BattleServer> StartAsync(float turnSeconds = 20.0f, float showLimit = 30.0f)
     {
-        BattleServer server = new BattleServer(0, turnSeconds, showLimit);
+        BattleServer server = new BattleServer(0, turnSeconds, showLimit, draftSeconds: 2.0f, draftPause: 0.0f);
         server.Start();
         await Task.Yield();
         return server;
@@ -24,7 +26,10 @@ public sealed class ServerTests
         Assert.Equal(0, start.Side);
         Assert.Equal("AI", start.Opponent);
         Assert.Equal(6, start.Units!.Count);
-        Assert.Equal(["Pip", "Fennel", "Bramble"], start.Units.FindAll(u => u.Team == 0).ConvertAll(u => u.Card));
+        // Its first three wanted, unless the AI banned one: then its fourth pick fills in.
+        List<string> mine = start.Units.FindAll(u => u.Team == 0).ConvertAll(u => u.Card);
+        Assert.Equal(3, mine.Count);
+        Assert.True(mine.Count(c => c is "Pip" or "Fennel" or "Bramble") >= 2);
         me.Follow(start);
 
         NetMessage over = await me.PlayOutAsync();
@@ -43,8 +48,10 @@ public sealed class ServerTests
         _ = await a.ExpectAsync("waiting");
         await b.JoinAsync("Bea", false, "Thistle", "Puffcap", "Glimmer");
 
-        NetMessage startA = await a.ExpectAsync("start");
-        NetMessage startB = await b.ExpectAsync("start");
+        Task<NetMessage> startingA = a.ExpectAsync("start");
+        Task<NetMessage> startingB = b.ExpectAsync("start");
+        NetMessage startA = await startingA;
+        NetMessage startB = await startingB;
         Assert.Equal((0, "Bea"), (startA.Side, startA.Opponent));
         Assert.Equal((1, "Ann"), (startB.Side, startB.Opponent));
         Assert.Equal(startA.Seed, startB.Seed);
@@ -138,8 +145,10 @@ public sealed class ServerTests
         await a.JoinAsync("Stays", false, "Pip", "Fennel", "Bramble");
         _ = await a.ExpectAsync("waiting");
         await b.JoinAsync("Goes", false, "Pip", "Fennel", "Bramble");
-        a.Follow(await a.ExpectAsync("start"));
-        _ = await b.ExpectAsync("start");
+        Task<NetMessage> startingA = a.ExpectAsync("start");
+        Task<NetMessage> startingB = b.ExpectAsync("start");
+        a.Follow(await startingA);
+        _ = await startingB;
         await b.DisposeAsync();
 
         while (true)
@@ -159,17 +168,13 @@ public sealed class ServerTests
         }
     }
 
-    [Theory]
-    [InlineData(new[] { "Pip", "Fennel" }, "a team is 3 cards")]
-    [InlineData(new[] { "Pip", "Fennel", "Thor" }, "no card named 'Thor'")]
-    public async Task AJoinWithABadTeamIsRefused(string[] team, string why)
+    [Fact]
+    public async Task AMessageBeforeJoinIsRefused()
     {
         await using BattleServer server = await StartAsync();
         await using TestClient me = await TestClient.ConnectAsync(server.Port);
         await me.SendAsync(new NetMessage { Type = "command" });
         Assert.Equal("join first", (await me.ExpectAsync("error")).Text);
-        await me.JoinAsync("Bad", true, team);
-        Assert.Equal(why, (await me.ExpectAsync("error")).Text);
         await me.JoinAsync("Good", true, "Pip", "Fennel", "Bramble");
         _ = await me.ExpectAsync("start");
     }

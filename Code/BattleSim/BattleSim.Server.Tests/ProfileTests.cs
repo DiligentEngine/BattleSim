@@ -10,7 +10,7 @@ public sealed class ProfileTests
 {
     private static async Task<BattleServer> StartAsync(ProfileStore? profiles = null)
     {
-        BattleServer server = new BattleServer(0, profiles: profiles);
+        BattleServer server = new BattleServer(0, profiles: profiles, draftSeconds: 2.0f, draftPause: 0.0f);
         server.Start();
         await Task.Yield();
         return server;
@@ -85,8 +85,10 @@ public sealed class ProfileTests
         _ = await a.ExpectAsync("waiting");
         await b.JoinAsync("Goes", false, "Pip", "Fennel", "Bramble");
         NetProfile goes = b.Profile!;
-        a.Follow(await a.ExpectAsync("start"));
-        _ = await b.ExpectAsync("start");
+        Task<NetMessage> startingA = a.ExpectAsync("start");
+        Task<NetMessage> startingB = b.ExpectAsync("start");
+        a.Follow(await startingA);
+        _ = await startingB;
         await b.DisposeAsync();
 
         while (true)

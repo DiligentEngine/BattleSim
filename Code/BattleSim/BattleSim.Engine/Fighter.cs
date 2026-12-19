@@ -66,6 +66,25 @@ public sealed partial class Fighter : EntityBehavior
 
     private EntityHandle m_model;
     private EntityHandle m_plate;
+
+    /// How far the plate has faded in (0 while the fighter makes its entrance), and whether it is
+    /// fading in now (it has landed).
+    private float m_plateIn = 1.0f;
+    private bool m_plateRising;
+
+    /// Seconds the plate takes to fade in once the fighter has landed.
+    private const float PlateFadeIn = 0.3f;
+
+    /// What the plate does while the fighter is away from its spot (walking up to strike and
+    /// back): 0 stays over the spot, 1 hides, 2 follows the fighter. The BattleManager sets it.
+    public int PlateAway { get; set; }
+
+    /// The plate's own place over the fighter's spot, and how far it shows while away (0..1).
+    private Float3 m_plateHome;
+    private float m_plateAway = 1.0f;
+
+    /// Seconds the plate takes to fade out or back in when it hides while away.
+    private const float PlateFadeAway = 0.15f;
     private EntityHandle m_ring;
     private EntityHandle m_marker;
     private bool m_wired;
@@ -141,6 +160,10 @@ public sealed partial class Fighter : EntityBehavior
         m_time = m_slot * 0.9f + m_team * 0.4f;
         m_model = scene.FindChildByName(Entity, "Model");
         m_plate = scene.FindChildByName(Entity, "Plate");
+        if (m_plate.IsAssigned)
+        {
+            m_plateHome = scene.GetLocalTransform(m_plate).Position;
+        }
         m_ring = scene.FindChildByName(Entity, "Ring");
         m_marker = scene.FindChildByName(Entity, "Marker");
         m_ringScale = m_ring.IsAssigned ? scene.GetLocalTransform(m_ring).Scale : default;
@@ -566,6 +589,17 @@ public sealed partial class Fighter : EntityBehavior
         {
             return;
         }
+
+        if (m_plateRising)
+        {
+            m_plateIn = MathF.Min(1.0f, m_plateIn + (deltaTime / PlateFadeIn));
+            m_plateRising = m_plateIn < 1.0f;
+        }
+
+        bool away = m_stage != Stage.None;
+        float awayTarget = (away && (PlateAway == 1)) ? 0.0f : 1.0f;
+        m_plateAway = MoveTowards(m_plateAway, awayTarget, deltaTime / PlateFadeAway);
+        root.Opacity = m_plateIn * m_plateAway;
 
         float hp = (BaseHp > 0) ? (float)Hp / BaseHp : 0.0f;
         m_shownHp = MoveTowards(m_shownHp, hp, 0.6f * deltaTime);

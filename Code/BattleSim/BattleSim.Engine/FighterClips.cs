@@ -39,6 +39,12 @@ public sealed partial class Fighter
     private const float HitTimeout = 1.2f;
     private const float DieTimeout = 2.5f;
 
+    /// The longest an entrance may take before the fighter idles anyway (its "arrived" missed).
+    private const float ArriveTimeout = 2.2f;
+
+    /// How hard a fighter landing on its entrance shakes the camera.
+    private const float ArriveShake = 0.12f;
+
     /// After Die settles: a moment down, then the body dithers away.
     private const float FadeOutDelay = 0.3f;
     private const float FadeOutTime = 0.8f;
@@ -94,13 +100,14 @@ public sealed partial class Fighter
 
     private float m_hitClip = -1.0f;
     private float m_dieClip = -1.0f;
+    private float m_arriveClip = -1.0f;
 
     /// Seconds into the fade after Die settles, or -1.
     private float m_fadeOut = -1.0f;
 
     private bool ClipBusy =>
         (m_stage != Stage.None) || (m_blobTime >= 0.0f) || (m_hitClip >= 0.0f) || (m_dieClip >= 0.0f)
-        || (m_fadeOut >= 0.0f);
+        || (m_fadeOut >= 0.0f) || (m_arriveClip >= 0.0f);
 
     /// Where a hit lands on this fighter: over its feet at its body's middle (the model's height
     /// for it, as the scene scales the model).
@@ -222,6 +229,22 @@ public sealed partial class Fighter
         }
     }
 
+    /// The battle is being set: the fighter's entrance onto the field (its Arrive clip), then Idle.
+    /// False when its model has none (it simply stands there).
+    public bool Arrive()
+    {
+        if ((m_moves == null) || (m_moves.Arrive == Guid.Empty) || IsDead)
+        {
+            return false;
+        }
+
+        m_arriveClip = 0.0f;
+        m_plateIn = 0.0f; // its plate shows once it has settled
+        m_plateRising = false;
+        PlayClip(m_moves.Arrive, 0.0f, true);
+        return true;
+    }
+
     /// The battle is won: celebrate (the living).
     public void Celebrate()
     {
@@ -336,6 +359,20 @@ public sealed partial class Fighter
                         Float3 d = m_target.HitPoint - m_blobFrom;
                         scene.SetLocalRotation(m_blob, Quaternion.FromAxisAngle(Float3.UnitY, MathF.Atan2(d.X, d.Z)));
                     }
+                }
+
+                break;
+
+            case "land" when m_arriveClip >= 0.0f:
+                Camera?.Shake(scene, ArriveShake); // it touches down
+                break;
+
+            case "arrived":
+                if (m_arriveClip >= 0.0f)
+                {
+                    m_arriveClip = -1.0f;
+                    m_plateRising = true;
+                    PlayClip(m_moves.Idle, 0.1f, true); // its entrance ends on Idle's first pose
                 }
 
                 break;
@@ -481,6 +518,12 @@ public sealed partial class Fighter
             }
         }
 
+        if (m_plate.IsAssigned)
+        {
+            // Following the fighter out to its target and back, or over its spot.
+            scene.SetLocalPosition(m_plate, m_plateHome + ((PlateAway == 2) ? offset : default));
+        }
+
         if (m_model.IsAssigned)
         {
             scene.SetLocalPosition(m_model, offset);
@@ -495,6 +538,15 @@ public sealed partial class Fighter
             if (m_hitClip >= HitTimeout)
             {
                 OnClip("recovered");
+            }
+        }
+
+        if (m_arriveClip >= 0.0f)
+        {
+            m_arriveClip += deltaTime;
+            if (m_arriveClip >= ArriveTimeout)
+            {
+                OnClip("arrived");
             }
         }
 

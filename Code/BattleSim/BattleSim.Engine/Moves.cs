@@ -37,7 +37,7 @@ public sealed record Move(Guid Clip, MoveKind Kind, Guid Effect, Guid Splat = de
 /// in the model's own units.
 public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, Guid Walk,
     Move[] Skills, float HitHeight, float BodyRadius, Guid DeathEffect = default, float HeadHeight = 0.0f,
-    float HeadForward = 0.0f)
+    float HeadForward = 0.0f, Guid Arrive = default)
 {
     // The ids are the project's assets: codeids.py writes them (clips by model, the effects by
     // name); nothing here is typed by hand.
@@ -45,6 +45,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid PipTakeHit = new Guid("9d96147d-8a7d-4d37-8988-122f3a1883bd");
     private static readonly Guid PipDie = new Guid("5dbda849-5b1e-44b7-8e94-1a4c272cc2a9");
     private static readonly Guid PipCelebrate = new Guid("2d56c9a3-236e-43c7-b259-43a33df9eb42");
+    private static readonly Guid PipArrive = new Guid("2ec74973-d031-4a4d-a09f-718686135a9f");
     private static readonly Guid PipWalk = new Guid("a270d2b6-e3d5-4d8c-b0e8-c5a8e8c64515");
     private static readonly Guid PipSlash = new Guid("360106d3-d154-4762-ab82-c329bd9c404a");
     private static readonly Guid PipBite = new Guid("997e9cea-61b5-4ce1-b38d-318bce952a07");
@@ -54,6 +55,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid SlimeTakeHit = new Guid("ef36eb1f-a164-4043-9f82-fab99c3ea296");
     private static readonly Guid SlimeDie = new Guid("b953f35e-c519-4bde-886b-5afc907e43f3");
     private static readonly Guid SlimeCelebrate = new Guid("bf6b965b-423f-415c-8c3b-e41ee4f02f93");
+    private static readonly Guid SlimeArrive = new Guid("f04ca8d3-7f15-497c-bdb6-e4159ef69721");
     private static readonly Guid SlimeWalk = new Guid("bb1107a3-c878-4755-81ca-bd69e7d65457");
     private static readonly Guid SlimeBounce = new Guid("fcf0b0ec-185d-435c-8bf0-ddc1a41de2ba");
     private static readonly Guid SlimeGooSpit = new Guid("4cd39d8a-7988-42ea-b4b5-29c5425d532a");
@@ -62,6 +64,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid GolemTakeHit = new Guid("0bd84c8c-13c8-4da6-83bd-a665060f894f");
     private static readonly Guid GolemDie = new Guid("eba03aa6-f634-4e6e-8151-f4b23d234b6f");
     private static readonly Guid GolemCelebrate = new Guid("f1a13551-77a2-4e9e-9cb4-39e23714f0a1");
+    private static readonly Guid GolemArrive = new Guid("477f67cc-af41-47e4-86ac-3d1a75f16c41");
     private static readonly Guid GolemWalk = new Guid("13362c3d-c5a2-41b5-bcfa-3e389370cdd3");
     private static readonly Guid GolemGroundSlam = new Guid("71a34b5c-f0dd-4426-ab91-b281b2760169");
     private static readonly Guid GolemRockThrow = new Guid("7cc81a46-7c03-4a42-9bf1-c2f4e8e59981");
@@ -71,6 +74,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid BatTakeHit = new Guid("c07f4f38-3379-48d2-9410-efc7d08e8f7f");
     private static readonly Guid BatDie = new Guid("2095abcf-61cd-4f9e-bee0-8ed99075fc14");
     private static readonly Guid BatCelebrate = new Guid("2c9bef7b-dffd-4205-9a0c-11672a35cae5");
+    private static readonly Guid BatArrive = new Guid("c41c3017-4596-4611-8d91-63b38d1b4536");
     private static readonly Guid BatWalk = new Guid("943f07ca-5327-4e21-88a3-25745b450cf5");
     private static readonly Guid BatSwoop = new Guid("9d601b5f-077d-401f-8516-68263a285ae4");
     private static readonly Guid BatScreech = new Guid("8577b557-d6a1-4c8f-9210-dd06b007b915");
@@ -79,6 +83,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid BrambleTakeHit = new Guid("03bc8c93-b779-47a0-a013-b0b6ff789678");
     private static readonly Guid BrambleDie = new Guid("3e79cfdd-ad84-494f-90bf-af0c843a984c");
     private static readonly Guid BrambleCelebrate = new Guid("a30982d6-2923-440d-b6f9-4fa311ad1b04");
+    private static readonly Guid BrambleArrive = new Guid("c971d898-89a3-4401-944c-13926797138d");
     private static readonly Guid BrambleWalk = new Guid("4e562265-aeab-4338-9679-692bcbcfcec2");
     private static readonly Guid BrambleShellBash = new Guid("c1b5f6c8-1fa4-4d89-91a4-2588f388aba9");
     private static readonly Guid BrambleGuard = new Guid("7fdc4ede-c6bd-4b60-8a9e-fe5fc25e27ad");
@@ -87,6 +92,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid FennelTakeHit = new Guid("6f3c113f-35f3-4b46-863f-2cf1fcb670fc");
     private static readonly Guid FennelDie = new Guid("e902a54d-4c66-4e63-8580-a92965f7e1b1");
     private static readonly Guid FennelCelebrate = new Guid("2acc41a4-044f-4709-901a-92b513ac7c7b");
+    private static readonly Guid FennelArrive = new Guid("21e19f1b-7e0c-4de6-9f04-422076e37a43");
     private static readonly Guid FennelWalk = new Guid("95bc8e32-a4dd-45d6-a8a6-6810524ff3c4");
     private static readonly Guid FennelLeafSwipe = new Guid("9ccb5a83-0d14-4a26-a48d-c27898de1657");
     private static readonly Guid FennelHeal = new Guid("1c333309-da13-4653-ae41-0115c84a65cc");
@@ -95,6 +101,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid RippleTakeHit = new Guid("71803159-d025-4ab2-a8ea-6a52afeaa12f");
     private static readonly Guid RippleDie = new Guid("04c1a96e-9806-4f1b-a30b-871bb0e734fb");
     private static readonly Guid RippleCelebrate = new Guid("de77b19e-da6b-4101-a8c8-de1217a4895b");
+    private static readonly Guid RippleArrive = new Guid("87f42466-af9d-44bb-b14c-aaa131807c28");
     private static readonly Guid RippleWalk = new Guid("100502eb-89c3-4463-9b2a-85b394e11252");
     private static readonly Guid RippleSplash = new Guid("f9579dc1-63b2-4842-b64a-c4a7f1f79f3c");
     private static readonly Guid RippleSoak = new Guid("e2bf51e6-13c2-4899-b702-99b52e18758c");
@@ -107,6 +114,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid EmberTakeHit = new Guid("e6ed8fe6-e781-48ea-8c07-840794f90d1f");
     private static readonly Guid EmberDie = new Guid("c2beea84-8648-4a1d-abe8-c4368ed5070e");
     private static readonly Guid EmberCelebrate = new Guid("3448fd75-c1b8-4e86-88d4-dd361f689c60");
+    private static readonly Guid EmberArrive = new Guid("d4e13247-88c0-4a1d-a6f1-c26352289f63");
     private static readonly Guid EmberWalk = new Guid("05d613d2-47c5-4c82-ad96-ae01c562d3fb");
     private static readonly Guid EmberFlick = new Guid("8282ba48-d62b-496d-9424-523c73f97086");
     private static readonly Guid EmberFireSpit = new Guid("8e89bc0f-0c6d-4052-895e-c782f49cfbb2");
@@ -159,6 +167,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid PuffcapTakeHit = new Guid("8d2021b4-37b9-4a40-b1ec-c83609f56846");
     private static readonly Guid PuffcapDie = new Guid("2192198b-b9a3-4dc8-8399-4f6b313f6def");
     private static readonly Guid PuffcapCelebrate = new Guid("6350ec55-49d3-4234-ad02-31bb529479c4");
+    private static readonly Guid PuffcapArrive = new Guid("752c9cd2-eeef-4a3c-a0cd-8cf003e44781");
     private static readonly Guid PuffcapWalk = new Guid("386a59c6-09fb-45ac-9c96-271a1329f690");
     private static readonly Guid PuffcapBonk = new Guid("5ab60973-a5e8-493d-ae24-b4321df161e7");
     private static readonly Guid PuffcapSnoozeSpores = new Guid("3e1342e7-bd26-4ad2-822a-6bebb9332e39");
@@ -177,6 +186,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid ThistleTakeHit = new Guid("5fa8642f-9325-4537-b65c-846b095fee40");
     private static readonly Guid ThistleDie = new Guid("ffe13c8f-c179-4e8f-a7cb-daa2c9c4994e");
     private static readonly Guid ThistleCelebrate = new Guid("fe55c9e3-6d37-4d61-8a89-3e2f4ab2d702");
+    private static readonly Guid ThistleArrive = new Guid("48d7bc15-1dd9-491d-b995-bb9cc51b95a2");
     private static readonly Guid ThistleWalk = new Guid("c9d8e15b-19a2-4f67-8f0a-adf2536b23c0");
     private static readonly Guid ThistleRoll = new Guid("08c35830-b44d-49b1-9ece-a31e2ddf9a32");
     private static readonly Guid ThistleCurlUp = new Guid("0be1b1f9-7c3d-486d-89a0-bbf59a3e0195");
@@ -189,6 +199,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid WispTakeHit = new Guid("09d9ef53-dac0-4dbd-9711-a29499bc9fe1");
     private static readonly Guid WispDie = new Guid("3a6ecd4f-a290-4ce6-8789-6a0f3d929ca0");
     private static readonly Guid WispCelebrate = new Guid("3daf255b-4951-4192-83c0-f17149e946e3");
+    private static readonly Guid WispArrive = new Guid("770e608a-d03f-4f0d-95bd-1b38a88c900e");
     private static readonly Guid WispWalk = new Guid("a6445fac-559f-4d9b-bb32-090ec622d267");
     private static readonly Guid WispSpook = new Guid("058e7269-541d-4e9f-8461-17a9d088c12d");
     private static readonly Guid WispMend = new Guid("2e361c5c-6bc4-4892-8bc0-ce3e45fc14eb");
@@ -204,6 +215,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid GlimmerTakeHit = new Guid("5adb7606-1777-4af4-ab84-6acc00e7cf90");
     private static readonly Guid GlimmerDie = new Guid("c013b9b2-b2e6-4820-a9dd-2b9ec989e02a");
     private static readonly Guid GlimmerCelebrate = new Guid("1bb5cb14-3700-4c88-8c7a-11fd55ca0335");
+    private static readonly Guid GlimmerArrive = new Guid("339ef269-db3b-4dba-8d15-b743e99587ce");
     private static readonly Guid GlimmerWalk = new Guid("457a8c87-3bfd-44c1-b906-ebe73383219d");
     private static readonly Guid GlimmerStarKick = new Guid("4a070b2f-7cb4-43cd-8736-f9e51b390196");
     private static readonly Guid GlimmerBlessing = new Guid("33be8cf0-e4c4-406c-8d5a-055d843e37f8");
@@ -220,6 +232,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid ElementalTakeHit = new Guid("99a9715e-112f-45f1-b77c-8305bd900961");
     private static readonly Guid ElementalDie = new Guid("9f8a93f9-d12c-49e2-9708-756ea44a783a");
     private static readonly Guid ElementalCelebrate = new Guid("4b3947af-b35f-46b9-9a93-df4643011e33");
+    private static readonly Guid ElementalArrive = new Guid("2665eee6-afca-45aa-ba85-d114078a0ee5");
     private static readonly Guid ElementalWalk = new Guid("66e9e2ce-0e23-4b3a-8331-9908671aed3c");
     private static readonly Guid ElementalBolt = new Guid("aa1114e1-9a35-4cc8-a7df-3252df2e7405");
     private static readonly Guid ElementalImbue = new Guid("4a698e13-7fc5-4513-bbc5-55b48a3b2af5");
@@ -247,7 +260,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(PipSlash, MoveKind.Melee, FxClaw),
                         new Move(PipBite, MoveKind.Melee, FxBite),
                         new Move(PipDragonBeam, MoveKind.Beam, FxBeamImpact),
-                    ], 0.42f, 0.2f, HeadHeight: 0.98f)) : null;
+                    ], 0.42f, 0.2f, HeadHeight: 0.98f, Arrive: PipArrive)) : null;
 
             case "Slime":
                 if (!Ready(SlimeIdle))
@@ -263,7 +276,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                     [
                         new Move(SlimeBounce, MoveKind.Melee, splat),
                         new Move(SlimeGooSpit, MoveKind.Projectile, blob, splat),
-                    ], 0.2f, 0.24f, HeadHeight: 0.42f);
+                    ], 0.2f, 0.24f, HeadHeight: 0.42f, Arrive: SlimeArrive);
                 return green ? (s_slimeGreen ??= Make()) : (s_slimeBlue ??= Make());
 
             case "Golem":
@@ -273,7 +286,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(GolemGroundSlam, MoveKind.Slam, FxSlam),
                         new Move(GolemRockThrow, MoveKind.Projectile, FxGolemFist, FxRockHit),
                         new Move(GolemHarden, MoveKind.Guard, FxHarden),
-                    ], 0.45f, 0.3f, FxCrumble, HeadHeight: 1.02f)) : null; // in its own units: HitHeight, BodyRadius
+                    ], 0.45f, 0.3f, FxCrumble, HeadHeight: 1.02f, Arrive: GolemArrive)) : null; // in its own units: HitHeight, BodyRadius
 
             case "Bat":
                 return Ready(BatIdle) ? (s_bat ??= new Moveset(BatIdle, BatTakeHit, BatDie,
@@ -282,7 +295,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(BatSwoop, MoveKind.Melee, FxClaw),
                         new Move(BatScreech, MoveKind.Slam, FxScreech, Shake: 0.3f),
                         new Move(BatDrain, MoveKind.Melee, FxDrain),
-                    ], 0.62f, 0.25f, HeadHeight: 0.88f)) : null;
+                    ], 0.62f, 0.25f, HeadHeight: 0.88f, Arrive: BatArrive)) : null;
 
             case "Bramble":
                 return Ready(BrambleIdle) ? (s_bramble ??= new Moveset(BrambleIdle, BrambleTakeHit, BrambleDie,
@@ -291,7 +304,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(BrambleShellBash, MoveKind.Melee, FxLeafBurst),
                         new Move(BrambleGuard, MoveKind.Guard, FxHarden),
                         new Move(BrambleSpinAttack, MoveKind.Slam, FxLeafBurst, Shake: 0.5f),
-                    ], 0.4f, 0.42f, HeadHeight: 0.6f, HeadForward: 0.55f)) : null;
+                    ], 0.4f, 0.42f, HeadHeight: 0.6f, HeadForward: 0.55f, Arrive: BrambleArrive)) : null;
 
             case "Fennel":
                 return Ready(FennelIdle) ? (s_fennel ??= new Moveset(FennelIdle, FennelTakeHit, FennelDie,
@@ -300,7 +313,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(FennelLeafSwipe, MoveKind.Melee, FxLeafBurst),
                         new Move(FennelHeal, MoveKind.Guard, FxHeal),
                         new Move(FennelPollenPuff, MoveKind.Slam, FxPollen, Shake: 0.0f),
-                    ], 0.45f, 0.22f, HeadHeight: 0.8f)) : null;
+                    ], 0.45f, 0.22f, HeadHeight: 0.8f, Arrive: FennelArrive)) : null;
 
             case "Ripple":
                 return Ready(RippleIdle) ? (s_ripple ??= new Moveset(RippleIdle, RippleTakeHit, RippleDie,
@@ -309,7 +322,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(RippleSplash, MoveKind.Projectile, FxWaterBall, FxWaterSplash),
                         new Move(RippleSoak, MoveKind.Slam, FxSoak, Shake: 0.0f),
                         new Move(RippleTidalWave, MoveKind.Slam, FxTidalWave, Shake: 0.4f),
-                    ], 0.42f, 0.22f, HeadHeight: 0.78f)) : null;
+                    ], 0.42f, 0.22f, HeadHeight: 0.78f, Arrive: RippleArrive)) : null;
 
             case "Ember":
                 return Ready(EmberIdle) ? (s_ember ??= new Moveset(EmberIdle, EmberTakeHit, EmberDie,
@@ -318,7 +331,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(EmberFlick, MoveKind.Projectile, FxEmberSpark, FxSparkHit),
                         new Move(EmberFireSpit, MoveKind.Projectile, FxBigFireball, FxFireBurst),
                         new Move(EmberFlare, MoveKind.Slam, FxFlare, Shake: 0.4f),
-                    ], 0.42f, 0.22f, HeadHeight: 0.78f)) : null;
+                    ], 0.42f, 0.22f, HeadHeight: 0.78f, Arrive: EmberArrive)) : null;
 
             case "Glimmer":
                 return Ready(GlimmerIdle) ? (s_glimmer ??= new Moveset(GlimmerIdle, GlimmerTakeHit, GlimmerDie,
@@ -327,7 +340,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(GlimmerStarKick, MoveKind.Melee, FxStarHit),
                         new Move(GlimmerBlessing, MoveKind.Guard, FxBlessing),
                         new Move(GlimmerStarfall, MoveKind.Slam, FxStarfall, Shake: 0.3f),
-                    ], 0.4f, 0.2f, HeadHeight: 0.76f, HeadForward: 0.19f)) : null;
+                    ], 0.4f, 0.2f, HeadHeight: 0.76f, HeadForward: 0.19f, Arrive: GlimmerArrive)) : null;
 
             case "Puffcap":
                 return Ready(PuffcapIdle) ? (s_puffcap ??= new Moveset(PuffcapIdle, PuffcapTakeHit, PuffcapDie,
@@ -336,7 +349,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(PuffcapBonk, MoveKind.Melee, FxBonkHit),
                         new Move(PuffcapSnoozeSpores, MoveKind.Slam, FxSnoozeSpores, Shake: 0.0f),
                         new Move(PuffcapSporeCloud, MoveKind.Slam, FxSporeCloud, Shake: 0.15f),
-                    ], 0.3f, 0.2f, HeadHeight: 0.66f)) : null;
+                    ], 0.3f, 0.2f, HeadHeight: 0.66f, Arrive: PuffcapArrive)) : null;
 
             case "Thistle":
                 return Ready(ThistleIdle) ? (s_thistle ??= new Moveset(ThistleIdle, ThistleTakeHit, ThistleDie,
@@ -345,7 +358,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(ThistleRoll, MoveKind.Melee, FxRollHit),
                         new Move(ThistleCurlUp, MoveKind.Guard, FxCurl),
                         new Move(ThistleQuillBurst, MoveKind.Slam, FxQuillBurst, Shake: 0.25f),
-                    ], 0.45f, 0.3f, HeadHeight: 0.62f)) : null;
+                    ], 0.45f, 0.3f, HeadHeight: 0.62f, Arrive: ThistleArrive)) : null;
 
             case "Wisp":
                 return Ready(WispIdle) ? (s_wisp ??= new Moveset(WispIdle, WispTakeHit, WispDie,
@@ -354,7 +367,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(WispSpook, MoveKind.Melee, FxSpookHit),
                         new Move(WispMend, MoveKind.Guard, FxMend),
                         new Move(WispPurify, MoveKind.Guard, FxPurify),
-                    ], 0.5f, 0.24f, HeadHeight: 0.8f)) : null;
+                    ], 0.5f, 0.24f, HeadHeight: 0.8f, Arrive: WispArrive)) : null;
 
             case "Fire Elemental":
                 return Elemental(card,
@@ -396,7 +409,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
         if (!s_elementals.TryGetValue(card, out Moveset? moves))
         {
             moves = new Moveset(ElementalIdle, ElementalTakeHit, ElementalDie, ElementalCelebrate, ElementalWalk,
-                [bolt, imbue, surge], 0.55f, 0.24f, HeadHeight: 0.85f);
+                [bolt, imbue, surge], 0.55f, 0.24f, HeadHeight: 0.85f, Arrive: ElementalArrive);
             s_elementals[card] = moves;
         }
 

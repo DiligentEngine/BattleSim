@@ -6,7 +6,9 @@
      over the stage and takes no pointer itself but on its buttons and tiles, so clicks on the
      fighters go through. Back (top left) returns to the title. In the test scene a panel under it
      picks your unit and its target from the roster (BattleManager fills the names, hides the
-     spare buttons). -->
+     spare buttons). Online, the draft panel (BattleManager.Draft) shows the pick and ban before the
+     battle: your picks at the left, the roster in the middle, your opponent's at the right, and
+     over them whose turn it is and its seconds left. -->
 <Screen class="hud-screen" blocks="false" back="none">
   <Panel class="hud">
     <Panel class="hud-top">
@@ -55,6 +57,47 @@
           <Button id="target-14" class="pick" text=""/>
           <Button id="target-15" class="pick" text=""/>
       </Panel>
+    </Panel>
+    <Panel id="draft-panel" class="draft-panel">
+      <Panel class="draft-head">
+        <Label id="draft-title" class="draft-title" text="Draft"/>
+        <Label id="draft-clock" class="draft-clock" text=""/>
+      </Panel>
+      <Panel class="draft-body">
+        <Panel class="draft-side">
+          <Label id="draft-mine-name" class="draft-side-name" text="You"/>
+          <Button id="draft-mine-0" class="draft-pick" text=""/>
+          <Button id="draft-mine-1" class="draft-pick" text=""/>
+          <Button id="draft-mine-2" class="draft-pick" text=""/>
+          <Button id="draft-mine-3" class="draft-pick" text=""/>
+        </Panel>
+        <Panel class="draft-roster">
+          <Button id="draft-unit-0" class="draft-unit" text=""/>
+          <Button id="draft-unit-1" class="draft-unit" text=""/>
+          <Button id="draft-unit-2" class="draft-unit" text=""/>
+          <Button id="draft-unit-3" class="draft-unit" text=""/>
+          <Button id="draft-unit-4" class="draft-unit" text=""/>
+          <Button id="draft-unit-5" class="draft-unit" text=""/>
+          <Button id="draft-unit-6" class="draft-unit" text=""/>
+          <Button id="draft-unit-7" class="draft-unit" text=""/>
+          <Button id="draft-unit-8" class="draft-unit" text=""/>
+          <Button id="draft-unit-9" class="draft-unit" text=""/>
+          <Button id="draft-unit-10" class="draft-unit" text=""/>
+          <Button id="draft-unit-11" class="draft-unit" text=""/>
+          <Button id="draft-unit-12" class="draft-unit" text=""/>
+          <Button id="draft-unit-13" class="draft-unit" text=""/>
+          <Button id="draft-unit-14" class="draft-unit" text=""/>
+          <Button id="draft-unit-15" class="draft-unit" text=""/>
+        </Panel>
+        <Panel class="draft-side">
+          <Label id="draft-theirs-name" class="draft-side-name theirs" text="Opponent"/>
+          <Button id="draft-theirs-0" class="draft-pick theirs" text=""/>
+          <Button id="draft-theirs-1" class="draft-pick theirs" text=""/>
+          <Button id="draft-theirs-2" class="draft-pick theirs" text=""/>
+          <Button id="draft-theirs-3" class="draft-pick theirs" text=""/>
+        </Panel>
+      </Panel>
+      <Label id="draft-help" class="draft-help" text=""/>
     </Panel>
     <Panel class="hud-options">
       <Button id="speed" class="option" text="1x"/>

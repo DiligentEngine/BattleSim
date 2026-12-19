@@ -42,6 +42,7 @@ MODELS = {
         # clip: (loops, [(event, frame)])
         "clips": {
             "Idle": (True, [("blink", 28)]),
+            "Arrive": (False, [("land", 22), ("arrived", 39)]),
             "TakeHit": (False, [("recovered", 14)]),
             "Slash": (False, [("windup", 6), ("hit", 10), ("recovered", 20)]),
             "Bite": (False, [("lunge", 6), ("hit", 12), ("recovered", 20)]),
@@ -63,6 +64,7 @@ MODELS = {
                   "Slime_Shine": (0.918, 0.969, 1.0, 1.0), "Slime_Outline": (0.11, 0.09, 0.13, 1.0)},
         "clips": {
             "Idle": (True, [("blink", 28)]),
+            "Arrive": (False, [("land", 20), ("arrived", 41)]),
             "TakeHit": (False, [("recovered", 18)]),
             "Bounce": (False, [("windup", 6), ("hit", 10), ("recovered", 20)]),
             "GooSpit": (False, [("windup", 6), ("projectile", 14), ("recovered", 24)]),
@@ -85,6 +87,7 @@ MODELS = {
         "unlit": {"Golem_Glow": (0.486, 0.969, 0.894, 1.0), "Golem_Glint": (1.0, 1.0, 1.0, 1.0), "Golem_Ink": (0.11, 0.09, 0.13, 1.0), "Golem_Outline": (0.11, 0.09, 0.13, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 32), ("arrived", 45)]),
             "TakeHit": (False, [("recovered", 16)]),
             "GroundSlam": (False, [("windup", 8), ("hit", 20), ("recovered", 32)]),
             "RockThrow": (False, [("windup", 8), ("projectile", 14), ("catch", 30), ("recovered", 34)]),
@@ -109,6 +112,7 @@ MODELS = {
         "unlit": {"Bat_Glint": (1.0, 1.0, 1.0, 1.0), "Bat_Blush": (1.0, 0.328, 0.434, 1.0), "Bat_Ink": (0.014, 0.01, 0.018, 1.0), "Bat_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 26), ("arrived", 41)]),
             "TakeHit": (False, [("recovered", 16)]),
             "Swoop": (False, [("windup", 6), ("hit", 12), ("recovered", 24)]),
             "Screech": (False, [("windup", 8), ("hit", 14), ("recovered", 30)]),
@@ -133,6 +137,7 @@ MODELS = {
         "unlit": {"Bramble_Glint": (1.0, 1.0, 1.0, 1.0), "Bramble_Blush": (1.0, 0.328, 0.434, 1.0), "Bramble_Ink": (0.014, 0.01, 0.018, 1.0), "Bramble_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 24), ("arrived", 43)]),
             "TakeHit": (False, [("recovered", 18)]),
             "ShellBash": (False, [("windup", 7), ("hit", 13), ("recovered", 26)]),
             "Guard": (False, [("windup", 6), ("shell", 14), ("recovered", 30)]),
@@ -156,6 +161,7 @@ MODELS = {
         "unlit": {"Fennel_Glint": (1.0, 1.0, 1.0, 1.0), "Fennel_Blush": (1.0, 0.328, 0.434, 1.0), "Fennel_Ink": (0.014, 0.01, 0.018, 1.0), "Fennel_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 22), ("arrived", 39)]),
             "TakeHit": (False, [("recovered", 18)]),
             "LeafSwipe": (False, [("windup", 7), ("hit", 12), ("recovered", 22)]),
             "Heal": (False, [("windup", 8), ("shell", 16), ("recovered", 32)]),
@@ -179,6 +185,7 @@ MODELS = {
         "unlit": {"Ripple_Glint": (1.0, 1.0, 1.0, 1.0), "Ripple_Blush": (1.0, 0.275, 0.434, 1.0), "Ripple_Ink": (0.014, 0.01, 0.018, 1.0), "Ripple_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 24), ("arrived", 41)]),
             "TakeHit": (False, [("recovered", 18)]),
             "Splash": (False, [("windup", 8), ("projectile", 12), ("recovered", 24)]),
             "Soak": (False, [("windup", 8), ("hit", 16), ("recovered", 26)]),
@@ -199,6 +206,7 @@ MODELS = {
         "unlit": {"Ember_Spot": (1.0, 0.254, 0.023, 1.0), "Ember_SpotHi": (1.0, 0.651, 0.156, 1.0), "Ember_Glint": (1.0, 1.0, 1.0, 1.0), "Ember_Blush": (1.0, 0.195, 0.06, 1.0), "Ember_Mouth": (1.0, 0.651, 0.156, 1.0), "Ember_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 22), ("arrived", 39)]),
             "TakeHit": (False, [("recovered", 18)]),
             "Flick": (False, [("windup", 7), ("projectile", 12), ("recovered", 22)]),
             "FireSpit": (False, [("windup", 10), ("projectile", 14), ("recovered", 26)]),
@@ -229,6 +237,7 @@ MODELS = {
         "unlit": {"Elemental_Glint": (1.0, 1.0, 1.0, 1.0), "Elemental_Blush": (1.0, 0.254, 0.254, 1.0), "Elemental_Mouth": (0.014, 0.01, 0.018, 1.0), "Elemental_FireFlame": (1.0, 0.352, 0.032, 1.0), "Elemental_FireGlow": (1.0, 0.871, 0.254, 1.0), "Elemental_FireChunk": (1.0, 0.434, 0.051, 1.0), "Elemental_WaterGlow": (0.791, 0.965, 1.0, 1.0), "Elemental_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 26), ("arrived", 43)]),
             "TakeHit": (False, [("recovered", 18)]),
             "Bolt": (False, [("windup", 7), ("projectile", 12), ("recovered", 22)]),
             "Imbue": (False, [("windup", 10), ("projectile", 14), ("hit", 14), ("recovered", 26)]),
@@ -252,6 +261,7 @@ MODELS = {
         "unlit": {"Glimmer_Glint": (1.0, 1.0, 1.0, 1.0), "Glimmer_Blush": (0.913, 0.323, 0.434, 1.0), "Glimmer_Mouth": (0.014, 0.01, 0.018, 1.0), "Glimmer_Speck": (0.888, 0.905, 1.0, 1.0), "Glimmer_Star": (1.0, 0.791, 0.254, 1.0), "Glimmer_Moon": (1.0, 0.815, 0.392, 1.0), "Glimmer_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 24), ("arrived", 41)]),
             "TakeHit": (False, [("recovered", 18)]),
             "StarKick": (False, [("windup", 7), ("hit", 12), ("recovered", 22)]),
             "Blessing": (False, [("windup", 8), ("shell", 16), ("recovered", 30)]),
@@ -272,6 +282,7 @@ MODELS = {
         "unlit": {"Wisp_Glint": (1.0, 1.0, 1.0, 1.0), "Wisp_Blush": (0.93, 0.381, 0.479, 1.0), "Wisp_Mouth": (0.014, 0.01, 0.018, 1.0), "Wisp_Glow": (1.0, 0.88, 0.552, 1.0), "Wisp_Flame": (1.0, 0.791, 0.352, 1.0), "Wisp_Core": (1.0, 0.571, 0.102, 1.0), "Wisp_Glass": (1.0, 0.905, 0.578, 1.0), "Wisp_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 34), ("arrived", 45)]),
             "TakeHit": (False, [("recovered", 18)]),
             "Spook": (False, [("windup", 7), ("hit", 12), ("recovered", 20)]),
             "Mend": (False, [("windup", 10), ("shell", 16), ("recovered", 30)]),
@@ -296,6 +307,7 @@ MODELS = {
         "unlit": {"Thistle_Glint": (1.0, 1.0, 1.0, 1.0), "Thistle_Blush": (0.913, 0.323, 0.392, 1.0), "Thistle_Mouth": (0.014, 0.01, 0.018, 1.0), "Thistle_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 26), ("arrived", 43)]),
             "TakeHit": (False, [("recovered", 18)]),
             "Roll": (False, [("windup", 6), ("hit", 14), ("recovered", 22)]),
             "CurlUp": (False, [("windup", 8), ("shell", 16), ("recovered", 30)]),
@@ -318,6 +330,7 @@ MODELS = {
         "unlit": {"Puffcap_Ink": (0.014, 0.01, 0.018, 1.0), "Puffcap_Blush": (0.913, 0.323, 0.434, 1.0), "Puffcap_Outline": (0.014, 0.01, 0.018, 1.0)},
         "clips": {
             "Idle": (True, []),
+            "Arrive": (False, [("land", 14), ("arrived", 37)]),
             "TakeHit": (False, [("recovered", 18)]),
             "Bonk": (False, [("windup", 4), ("hit", 12), ("recovered", 20)]),
             "SnoozeSpores": (False, [("windup", 8), ("hit", 16), ("recovered", 30)]),

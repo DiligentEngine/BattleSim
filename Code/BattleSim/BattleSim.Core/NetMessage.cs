@@ -9,8 +9,11 @@ using System.Text.Json.Serialization;
 /// Player to server:
 ///   register { name }                              a new profile; answered with profile (token
 ///                                                  included: the only time it is told). Before join.
-///   join     { profileId, token, team: [three card names, front row first], vsAi }  once, after
-///                                                  any register: playing as that profile
+///   join     { profileId, token, vsAi }            once, after any register: playing as that
+///                                                  profile (a team, which older games sent, is
+///                                                  ignored: the draft makes the teams)
+///   pick     { card }                              at the draft, on the player's pick
+///   ban      { card }                              at the draft's ban: one of the opponent's picks
 ///   ready    { actor }                         the player's game has shown all so far and the
 ///                                                  player is choosing actor's turn: its clock starts
 ///   command  { actor, skill, target }              on the player's turn: actor must be the one
@@ -20,6 +23,13 @@ using System.Text.Json.Serialization;
 /// Server to player:
 ///   profile  { profile: { id, name, wins, losses, token } }  the profile register made
 ///   waiting  {}                                    joined, no opponent yet
+///   draft    { side, step, turn, kind, picks, bans, seconds, opponent, profile }  the draft as it
+///                                                  stands (Draft: 1-2-2-2-1 picks, then both ban):
+///                                                  picks each side's so far, bans each side's ban
+///                                                  (the opponent's hidden until both have banned),
+///                                                  turn the side to act (-1: both, at the ban),
+///                                                  kind "pick", "ban" or "done", seconds the time
+///                                                  to act. Done comes once, bans shown, before start
 ///   start    { side, seed, units, opponent, turnSeconds, profile }   the battle (profile: the
 ///                                                  player's own, its record so far): build it from units and
 ///                                                  seed (Battle(units, seed)) and replay what follows
@@ -44,6 +54,16 @@ public sealed class NetMessage
     public string? Token { get; set; }
     public List<string>? Team { get; set; }
     public bool VsAi { get; set; }
+
+    // draft
+    public int Step { get; set; }
+    public int Turn { get; set; }
+    public string? Kind { get; set; }
+    public List<List<string>>? Picks { get; set; }
+    public List<string?>? Bans { get; set; }
+
+    // pick, ban
+    public string? Card { get; set; }
 
     // command, played
     public int Skill { get; set; }
