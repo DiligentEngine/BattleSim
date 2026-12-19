@@ -23,11 +23,16 @@ public sealed class Connection : IAsyncDisposable
     private readonly SemaphoreSlim m_sending = new SemaphoreSlim(1, 1);
     private readonly Channel<NetMessage> m_inbox = Channel.CreateUnbounded<NetMessage>();
 
+    /// The read loop: it runs until the peer's close arrives (also after ours went out), so what
+    /// the peer sent last is read before the socket goes; a socket closed with bytes unread is
+    /// reset, and the peer loses what it had not read yet (the "over").
+    private readonly Task m_reading;
+
     private Connection(TcpClient tcp, WebSocket socket)
     {
         m_tcp = tcp;
         m_socket = socket;
-        _ = Task.Run(ReadAsync);
+        m_reading = Task.Run(ReadAsync);
     }
 
     public ChannelReader<NetMessage> Inbox => m_inbox.Reader;
@@ -145,7 +150,7 @@ public sealed class Connection : IAsyncDisposable
         byte[] buffer = new byte[MaxMessage];
         try
         {
-            while (m_socket.State == WebSocketState.Open)
+            while (m_socket.State is WebSocketState.Open or WebSocketState.CloseSent)
             {
                 int used = 0;
                 ValueWebSocketReceiveResult result;
@@ -169,6 +174,11 @@ public sealed class Connection : IAsyncDisposable
                 }
 
                 NetMessage? message = tooLong ? null : NetMessage.Parse(buffer.AsSpan(0, used));
+                if (m_socket.State != WebSocketState.Open)
+                {
+                    continue; // closing: read to the peer's close, keeping nothing
+                }
+
                 if (message == null)
                 {
                     await SendAsync(new NetMessage { Type = "error", Text = "not a message" });
@@ -193,6 +203,7 @@ public sealed class Connection : IAsyncDisposable
             {
                 using CancellationTokenSource timeout = new CancellationTokenSource(TimeSpan.FromSeconds(2));
                 await m_socket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, "", timeout.Token);
+                await m_reading.WaitAsync(timeout.Token); // the peer's close, or the time out
             }
         }
         catch (Exception e) when (e is WebSocketException or IOException or OperationCanceledException or ObjectDisposedException)

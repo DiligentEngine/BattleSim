@@ -26,10 +26,14 @@ public sealed class ServerTests
         Assert.Equal(0, start.Side);
         Assert.Equal("AI", start.Opponent);
         Assert.Equal(6, start.Units!.Count);
-        // Its first three wanted, unless the AI banned one: then its fourth pick fills in.
+        // Its four picks less the one the AI banned (the AI may take a wanted unit first, or ban
+        // one, so which it fights with depends on the seed).
         List<string> mine = start.Units.FindAll(u => u.Team == 0).ConvertAll(u => u.Card);
+        NetMessage draft = me.LastDraft!;
+        Assert.Equal("done", draft.Kind);
+        List<string> kept = draft.Picks![0].FindAll(c => c != draft.Bans![1]);
         Assert.Equal(3, mine.Count);
-        Assert.True(mine.Count(c => c is "Pip" or "Fennel" or "Bramble") >= 2);
+        Assert.Equal(kept.Order(), mine.Order());
         me.Follow(start);
 
         NetMessage over = await me.PlayOutAsync();
