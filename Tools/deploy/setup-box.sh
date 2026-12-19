@@ -114,6 +114,8 @@ server {
     index index.html;
 
     gzip on;
+    # The export ships each file gzipped beside it: those are sent as they are.
+    gzip_static on;
     gzip_types application/wasm application/javascript application/json application/octet-stream text/css text/plain;
     gzip_min_length 1024;
 

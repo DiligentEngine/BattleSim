@@ -46,7 +46,8 @@ public sealed class ProfileTests
         Assert.Equal("a profile needs a name", (await me.ExpectAsync("error")).Text);
 
         NetProfile made = await me.RegisterAsync("Robin");
-        me.Profile = made with { Token = "0" + made.Token![1..] };
+        // A token one digit off (the first changed, whatever it was).
+        me.Profile = made with { Token = ((made.Token![0] == '0') ? "1" : "0") + made.Token[1..] };
         await me.JoinAsync("Robin", true, "Pip", "Fennel", "Bramble");
         Assert.Equal("no such profile", (await me.ExpectAsync("error")).Text);
         me.Profile = made with { Id = Guid.NewGuid().ToString("N") };
