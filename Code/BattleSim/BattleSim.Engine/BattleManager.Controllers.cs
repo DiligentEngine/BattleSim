@@ -1,3 +1,5 @@
+using System;
+using System.Globalization;
 using Diligent.Scenes;
 
 public sealed partial class BattleManager
@@ -18,14 +20,46 @@ public sealed partial class BattleManager
     /// chose its first), a click on a ready skill choosing it and a click on a target using it.
     private sealed class PlayerController(BattleManager battle) : ITurnController
     {
+        // The turn's deadline (real time, whatever the battle's speed), 0 with no limit, and the
+        // whole seconds last shown in the turn line.
+        private long m_deadline;
+        private int m_shown;
+
         public void TurnStarted(Fighter actor)
         {
             battle.SetPhase(Phase.Choosing);
             battle.ShowSkills(actor);
             battle.Choose(battle.FirstReady(actor));
+            bool timed = !battle.m_test && (battle.m_turnSeconds > 0.0f);
+            m_deadline = timed ? Environment.TickCount64 + (long)(battle.m_turnSeconds * 1000.0f) : 0;
+            m_shown = -1;
         }
 
-        public void TurnUpdate(Scene scene, Fighter actor, float deltaTime) => battle.Point(scene);
+        public void TurnUpdate(Scene scene, Fighter actor, float deltaTime)
+        {
+            battle.Point(scene);
+            if (m_deadline == 0)
+            {
+                return;
+            }
+
+            long left = m_deadline - Environment.TickCount64;
+            if (left <= 0)
+            {
+                // Out of time: the AI plays the turn as it would on Auto.
+                m_deadline = 0;
+                battle.SetText("turn-label", "Time's up!");
+                battle.Submit(BattleAi.Choose(battle.m_battle!, battle.m_aiRng, -1));
+                return;
+            }
+
+            int seconds = (int)((left + 999) / 1000);
+            if ((seconds <= CountdownFrom) && (seconds != m_shown))
+            {
+                m_shown = seconds;
+                battle.SetText("turn-label", "Your turn: " + actor.Name + "  " + seconds.ToString(CultureInfo.InvariantCulture));
+            }
+        }
 
         public void TurnEnded(Fighter actor) => battle.Release();
     }

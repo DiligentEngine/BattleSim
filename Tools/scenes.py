@@ -341,8 +341,11 @@ def main():
             d.level_script(cls["BattleManager"], test=True, **playtest)
         elif battle:
             # Playtest settings, from the environment: BATTLESIM_AI_SKILL (the skill every enemy
-            # uses) and BATTLESIM_ARENA (the arena, by name). Unset, the battle picks.
+            # uses), BATTLESIM_ARENA (the arena, by name) and BATTLESIM_TURN_SECONDS (the player's
+            # time to choose; 0 is none). Unset, the battle picks.
             playtest = {}
+            if os.environ.get("BATTLESIM_TURN_SECONDS"):
+                playtest["turnSeconds"] = float(os.environ["BATTLESIM_TURN_SECONDS"])
             if os.environ.get("BATTLESIM_AI_SKILL"):
                 playtest["aiSkill"] = int(os.environ["BATTLESIM_AI_SKILL"])
             if os.environ.get("BATTLESIM_ARENA"):

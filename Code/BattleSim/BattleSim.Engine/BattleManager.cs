@@ -52,6 +52,14 @@ public sealed partial class BattleManager : SceneBehavior
     [BehaviorProperty]
     private float m_intro = 1.0f;
 
+    /// How long the player has to choose, in real seconds, before the AI plays the turn for them
+    /// (Battle.TurnSeconds unless a playtest sets it; 0 is no limit). The Test scene has none.
+    [BehaviorProperty]
+    private float m_turnSeconds = Battle.TurnSeconds;
+
+    /// The countdown shows in the turn line for the turn's last this many seconds.
+    private const float CountdownFrom = 10.0f;
+
     [BehaviorProperty]
     private float m_outro = 0.8f;
 

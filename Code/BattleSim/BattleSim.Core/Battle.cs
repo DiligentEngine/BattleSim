@@ -19,6 +19,10 @@ using System.Linq;
 /// its commands (Commands) a battle replays exactly.
 public sealed class Battle
 {
+    /// How long a player has to choose a turn, in real seconds; then the AI plays it for them.
+    /// The client counts it down, and a server holds its players to the same.
+    public const float TurnSeconds = 20.0f;
+
     private readonly List<BattleUnit> m_units = [];
     private readonly List<TurnCommand> m_commands = [];
 
