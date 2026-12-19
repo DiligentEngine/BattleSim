@@ -21,7 +21,7 @@ public sealed class Connection : IAsyncDisposable
     private readonly TcpClient m_tcp;
     private readonly WebSocket m_socket;
     private readonly SemaphoreSlim m_sending = new SemaphoreSlim(1, 1);
-    private readonly Channel<Message> m_inbox = Channel.CreateUnbounded<Message>();
+    private readonly Channel<NetMessage> m_inbox = Channel.CreateUnbounded<NetMessage>();
 
     private Connection(TcpClient tcp, WebSocket socket)
     {
@@ -30,7 +30,7 @@ public sealed class Connection : IAsyncDisposable
         _ = Task.Run(ReadAsync);
     }
 
-    public ChannelReader<Message> Inbox => m_inbox.Reader;
+    public ChannelReader<NetMessage> Inbox => m_inbox.Reader;
 
     public bool IsOpen => m_socket.State == WebSocketState.Open;
 
@@ -119,7 +119,7 @@ public sealed class Connection : IAsyncDisposable
         }
     }
 
-    public async Task SendAsync(Message message)
+    public async Task SendAsync(NetMessage message)
     {
         byte[] bytes = message.ToBytes();
         await m_sending.WaitAsync();
@@ -168,10 +168,10 @@ public sealed class Connection : IAsyncDisposable
                     break;
                 }
 
-                Message? message = tooLong ? null : Message.Parse(buffer.AsSpan(0, used));
+                NetMessage? message = tooLong ? null : NetMessage.Parse(buffer.AsSpan(0, used));
                 if (message == null)
                 {
-                    await SendAsync(new Message { Type = "error", Text = "not a message" });
+                    await SendAsync(new NetMessage { Type = "error", Text = "not a message" });
                     continue;
                 }
 

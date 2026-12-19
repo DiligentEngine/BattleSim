@@ -13,6 +13,8 @@ using Action = System.Action;
 /// - Battle: the Battle scene, whose BattleManager runs the battle and its HUD; "BattleOver"
 ///   (1 won, 0 lost) ends it.
 /// - Test: the Test scene, a practice battle over any unit and target (BattleManager's test mode).
+/// - Online: the Online scene, a battle on the battle server (BattleManager's online mode); it
+///   ends as a battle does, and Play again goes online again.
 /// - Back on the HUD of either ("BackToTitle") loads the Title scene and its screen again.
 /// - Result: the Win or Lose screen over the battle's last frame: Play again loads the Battle
 ///   scene afresh, Quit leaves.
@@ -30,6 +32,8 @@ public sealed class BattleSimGame : RunBehavior
     private static readonly Guid TitleScene = new Guid("2a283ad0-7eec-4f6a-bc4c-7b5d0cd1e1c4");
 
     private static readonly Guid TestScene = new Guid("ac4f8b75-280d-41aa-acac-400a94136898");
+
+    private static readonly Guid OnlineScene = new Guid("58ecc6b1-a2e4-4301-bc5c-592b0091d1d0");
 
     private enum Phase
     {
@@ -62,6 +66,9 @@ public sealed class BattleSimGame : RunBehavior
 
     /// Back was clicked: the title comes at the run's next update.
     private bool m_back;
+
+    /// The battle under way, or just over, is an online one (Play again goes online again).
+    private bool m_wasOnline;
 
     public BattleSimGame()
     {
@@ -105,6 +112,7 @@ public sealed class BattleSimGame : RunBehavior
         Screen? screen = Screens?.PushDocument(TitleDoc);
         Wire(screen, "fight-btn", StartBattle);
         Wire(screen, "test-btn", StartTest);
+        Wire(screen, "online-btn", StartOnline);
         Wire(screen, "quit-btn", Quit);
     }
 
@@ -115,8 +123,18 @@ public sealed class BattleSimGame : RunBehavior
         _ = Run?.LoadScene(TestScene); // its BattleManager (test on) pushes the HUD as it starts
     }
 
+    private void StartOnline()
+    {
+        m_wasOnline = true;
+        SetPhase(Phase.Battle);
+        m_ended = -1;
+        Screens?.Clear();
+        _ = Run?.LoadScene(OnlineScene); // its BattleManager (online on) pushes the HUD as it starts
+    }
+
     private void StartBattle()
     {
+        m_wasOnline = false;
         SetPhase(Phase.Battle);
         m_ended = -1;
         Screens?.Clear();
@@ -138,7 +156,7 @@ public sealed class BattleSimGame : RunBehavior
 
         Screens?.Clear();
         Screen? screen = Screens?.PushDocument(won ? WinDoc : LoseDoc);
-        Wire(screen, "again-btn", StartBattle);
+        Wire(screen, "again-btn", m_wasOnline ? StartOnline : StartBattle);
         Wire(screen, "quit-btn", Quit);
     }
 

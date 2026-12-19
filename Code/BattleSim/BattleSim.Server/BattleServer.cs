@@ -95,7 +95,7 @@ public sealed class BattleServer : IAsyncDisposable
         {
             while (seat == null)
             {
-                Message join;
+                NetMessage join;
                 using (CancellationTokenSource wait = CancellationTokenSource.CreateLinkedTokenSource(m_stop.Token))
                 {
                     wait.CancelAfter(TimeSpan.FromSeconds(30));
@@ -105,7 +105,7 @@ public sealed class BattleServer : IAsyncDisposable
                 string? wrong = SeatFor(join, connection, out seat, out vsAi);
                 if (wrong != null)
                 {
-                    await connection.SendAsync(new Message { Type = "error", Text = wrong });
+                    await connection.SendAsync(new NetMessage { Type = "error", Text = wrong });
                 }
             }
         }
@@ -132,7 +132,7 @@ public sealed class BattleServer : IAsyncDisposable
 
             if (opponent == null)
             {
-                await connection.SendAsync(new Message { Type = "waiting" });
+                await connection.SendAsync(new NetMessage { Type = "waiting" });
                 return; // the next player to join starts the match
             }
         }
@@ -141,7 +141,7 @@ public sealed class BattleServer : IAsyncDisposable
     }
 
     /// The seat a join makes and whether it asks for the AI, or why it makes none.
-    private static string? SeatFor(Message join, Connection connection, out Seat? seat, out bool vsAi)
+    private static string? SeatFor(NetMessage join, Connection connection, out Seat? seat, out bool vsAi)
     {
         seat = null;
         vsAi = join.VsAi;

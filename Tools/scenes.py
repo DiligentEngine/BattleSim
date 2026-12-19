@@ -307,7 +307,7 @@ def main():
             effects[a["name"]] = a["guid"]  # markers.py's decal textures
     print("animated:", ", ".join(sorted(animated)) or "none yet")
 
-    for name, battle in (("Title", False), ("Battle", True), ("Test", True)):
+    for name, battle in (("Title", False), ("Battle", True), ("Test", True), ("Online", True)):
         guid = by.get("SceneDocument", {}).get(name)
         if guid is None:
             guid = mcp("asset_create", {"creator": "Scene", "name": name, "group": "Scenes"})["guid"]
@@ -321,6 +321,15 @@ def main():
                     entry = (card, mdl, 0, TEST_AT[team], size, ring, variants[team])
                     fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle,
                             name=("Ally" if team == 0 else "Enemy") + card.replace(" ", ""))
+        elif name == "Online":
+            # Every card of the roster at each of the three places a side, all off until the
+            # server's start says which six fight (BattleManager's online mode).
+            for team, row in ((0, PLAYER), (1, ENEMY)):
+                for _, _, slot, pos, _, _, _ in row:
+                    for card, mdl, size, ring, variants in TEST_UNITS:
+                        entry = (card, mdl, slot, pos, size, ring, variants[team])
+                        fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle,
+                                name=("Ally" if team == 0 else "Enemy") + str(slot + 1) + card.replace(" ", ""))
         else:
             for team, row in ((0, PLAYER), (1, ENEMY)):
                 for entry in row:
@@ -350,6 +359,12 @@ def main():
                 playtest["aiSkill"] = int(os.environ["BATTLESIM_AI_SKILL"])
             if os.environ.get("BATTLESIM_ARENA"):
                 playtest["arena"] = os.environ["BATTLESIM_ARENA"]
+            if name == "Online":
+                # The server and the AI-or-a-player choice are the game's at run time
+                # (BATTLESIM_SERVER, BATTLESIM_ONLINE_AI): the scene only says it is online.
+                playtest["online"] = True
+                if os.environ.get("BATTLESIM_ONLINE_AI"):
+                    playtest["vsAi"] = True  # a playtest's: against the server's AI
             d.level_script(cls["BattleManager"], **playtest)
         else:
             bat = d.entity("Bat", (0.0, 1.0, -1.4))

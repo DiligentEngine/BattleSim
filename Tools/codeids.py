@@ -24,6 +24,9 @@ IDS = {
         "WinDoc": ("GuiDocumentAsset", "Win"),
         "LoseDoc": ("GuiDocumentAsset", "Lose"),
         "BattleScene": ("SceneDocument", "Battle"),
+        "TitleScene": ("SceneDocument", "Title"),
+        "TestScene": ("SceneDocument", "Test"),
+        "OnlineScene": ("SceneDocument", "Online"),
     },
     "BattleManager.cs": {
         "HudDoc": ("GuiDocumentAsset", "Hud"),

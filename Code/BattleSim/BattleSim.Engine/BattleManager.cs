@@ -152,6 +152,7 @@ public sealed partial class BattleManager : SceneBehavior
 
     public override void OnStop()
     {
+        StopOnline();
         if ((m_hud != null) && ReferenceEquals(Gui?.Screens?.Top, m_hud))
         {
             _ = Gui?.Screens?.Pop();
@@ -171,6 +172,11 @@ public sealed partial class BattleManager : SceneBehavior
             return;
         }
 
+        if (m_online)
+        {
+            PumpLink();
+        }
+
         switch (m_phase)
         {
             case Phase.Starting:
@@ -183,6 +189,13 @@ public sealed partial class BattleManager : SceneBehavior
                             return;
                         }
                     }
+                    else if (m_online)
+                    {
+                        if (!StartOnline(scene))
+                        {
+                            return; // connecting, or waiting for an opponent (the HUD is up)
+                        }
+                    }
                     else
                     {
                         Gather(scene);
@@ -193,9 +206,17 @@ public sealed partial class BattleManager : SceneBehavior
                         }
                     }
 
-                    StartBattle();
+                    if (!m_online)
+                    {
+                        StartBattle();
+                    }
+
                     PickArena(scene);
-                    ShowHud();
+                    if (!m_online)
+                    {
+                        ShowHud();
+                    }
+
                     m_wait = m_intro;
                 }
 
@@ -213,6 +234,11 @@ public sealed partial class BattleManager : SceneBehavior
                 {
                     RestartTest(scene);
                     break;
+                }
+
+                if (m_online && PlayFromServer())
+                {
+                    break; // the server's move playing, or the battle gone
                 }
 
                 if (m_actor != null)
@@ -321,13 +347,17 @@ public sealed partial class BattleManager : SceneBehavior
         SetText("turn-label", (actor.IsPlayer ? "Your turn: " : "Enemy turn: ") + actor.Name);
         m_control = ControllerFor(actor);
         m_control.TurnStarted(actor);
+        ReadyOnline(actor);
     }
 
-    /// Who decides `actor`'s turn: the AI for an enemy, and for the player's side while Auto is on.
+    /// Who decides `actor`'s turn: the AI for an enemy (the server, online), and for the player's
+    /// side while Auto is on.
     private ITurnController ControllerFor(Fighter actor) =>
-        (actor.IsPlayer && !s_auto)
-            ? (m_playerControl ??= new PlayerController(this))
-            : (m_aiControl ??= new AiController(this));
+        (m_online && !actor.IsPlayer)
+            ? (m_remoteControl ??= new RemoteController(this))
+            : (actor.IsPlayer && !s_auto)
+                ? (m_playerControl ??= new PlayerController(this))
+                : (m_aiControl ??= new AiController(this));
 
     private void EndTurn()
     {
@@ -359,7 +389,7 @@ public sealed partial class BattleManager : SceneBehavior
     /// The battle won or lost: the result up, the winners celebrating, the outro to wait out.
     private void ShowOver()
     {
-        m_won = m_battle!.Winner == 0;
+        m_won = m_opponentLeft || (m_battle!.Winner == MySide);
         SetPhase(Phase.Over);
         HideSkills();
         SetText("turn-label", m_won ? "Victory!" : "Defeat...");
@@ -376,6 +406,11 @@ public sealed partial class BattleManager : SceneBehavior
     /// the actor's move plays toward its target, and what happened shows where the move lands.
     private void Submit(TurnCommand command)
     {
+        if (SendOnline(command))
+        {
+            return; // online: it plays when the server sends it back
+        }
+
         Battle battle = m_battle!;
         if (battle.Check(command) != null)
         {
@@ -865,8 +900,8 @@ public sealed partial class BattleManager : SceneBehavior
     {
         if (m_battle != null)
         {
-            m_playerHp = m_battle.Units.Where(u => u.Team == 0).Sum(u => u.Hp);
-            m_enemyHp = m_battle.Units.Where(u => u.Team == 1).Sum(u => u.Hp);
+            m_playerHp = m_battle.Units.Where(u => u.Team == MySide).Sum(u => u.Hp);
+            m_enemyHp = m_battle.Units.Where(u => u.Team != MySide).Sum(u => u.Hp);
         }
     }
 }

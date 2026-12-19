@@ -2,16 +2,16 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace BattleSim.Server;
-
-/// The messages between a player and the server: JSON, one message to a binary WebSocket frame,
+/// The messages between a player's game and the battle server (BattleSim.Server): JSON, one message to a binary WebSocket frame,
 /// told apart by "type". Unit ids are a Battle's (side, then row place).
 ///
 /// Player to server:
 ///   join     { name, team: [three card names, front row first], vsAi }  once, first
 ///   ready    { actor }                         the player's game has shown all so far and the
 ///                                                  player is choosing actor's turn: its clock starts
-///   command  { skill, target }                                         on the player's turn
+///   command  { actor, skill, target }              on the player's turn: actor must be the one
+///                                                  whose turn it is (a late command for a turn the
+///                                                  server already played is refused, not misapplied)
 ///
 /// Server to player:
 ///   waiting  {}                                    joined, no opponent yet
@@ -25,7 +25,7 @@ namespace BattleSim.Server;
 ///   over     { winner, reason }                    winner a side, -1 for none; reason "won" or
 ///                                                  "opponent left"
 ///   error    { text }                              the last message was refused; nothing changed
-public sealed class Message
+public sealed class NetMessage
 {
     public string Type { get; set; } = "";
 
@@ -41,7 +41,7 @@ public sealed class Message
     // start
     public int Side { get; set; }
     public ulong Seed { get; set; }
-    public List<UnitInfo>? Units { get; set; }
+    public List<NetUnit>? Units { get; set; }
     public string? Opponent { get; set; }
     public float TurnSeconds { get; set; }
 
@@ -67,11 +67,11 @@ public sealed class Message
     public byte[] ToBytes() => JsonSerializer.SerializeToUtf8Bytes(this, s_json);
 
     /// The message in `bytes`, or null when they are not one.
-    public static Message? Parse(System.ReadOnlySpan<byte> bytes)
+    public static NetMessage? Parse(System.ReadOnlySpan<byte> bytes)
     {
         try
         {
-            Message? m = JsonSerializer.Deserialize<Message>(bytes, s_json);
+            NetMessage? m = JsonSerializer.Deserialize<NetMessage>(bytes, s_json);
             return string.IsNullOrEmpty(m?.Type) ? null : m;
         }
         catch (JsonException)
@@ -82,4 +82,4 @@ public sealed class Message
 }
 
 /// One fighter of a battle as start gives it: its side, its row place and its card's name.
-public sealed record UnitInfo(int Team, int Slot, string Card);
+public sealed record NetUnit(int Team, int Slot, string Card);

@@ -46,10 +46,14 @@ public sealed partial class BattleManager
             long left = m_deadline - Environment.TickCount64;
             if (left <= 0)
             {
-                // Out of time: the AI plays the turn as it would on Auto.
+                // Out of time: the AI plays the turn as it would on Auto (online, the server does).
                 m_deadline = 0;
                 battle.SetText("turn-label", "Time's up!");
-                battle.Submit(BattleAi.Choose(battle.m_battle!, battle.m_aiRng, -1));
+                if (!battle.m_online)
+                {
+                    battle.Submit(BattleAi.Choose(battle.m_battle!, battle.m_aiRng, -1));
+                }
+
                 return;
             }
 

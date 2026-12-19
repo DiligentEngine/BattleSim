@@ -30,14 +30,14 @@ public sealed class TestClient : IAsyncDisposable
 
     private static CancellationToken Timeout(double seconds) => new CancellationTokenSource(TimeSpan.FromSeconds(seconds)).Token;
 
-    public Task SendAsync(Message message) =>
+    public Task SendAsync(NetMessage message) =>
         m_socket.SendAsync(message.ToBytes(), WebSocketMessageType.Binary, true, Timeout(10));
 
     public Task JoinAsync(string name, bool vsAi, params string[] team) =>
-        SendAsync(new Message { Type = "join", Name = name, VsAi = vsAi, Team = [.. team] });
+        SendAsync(new NetMessage { Type = "join", Name = name, VsAi = vsAi, Team = [.. team] });
 
     /// The next message, or null when the server closes the socket.
-    public async Task<Message?> ReceiveAsync(double seconds = 10)
+    public async Task<NetMessage?> ReceiveAsync(double seconds = 10)
     {
         byte[] buffer = new byte[65536];
         int used = 0;
@@ -54,15 +54,15 @@ public sealed class TestClient : IAsyncDisposable
             return null;
         }
 
-        Message? m = Message.Parse(buffer.AsSpan(0, used));
+        NetMessage? m = NetMessage.Parse(buffer.AsSpan(0, used));
         Assert.NotNull(m);
         return m;
     }
 
     /// The next message, which must be of `type`.
-    public async Task<Message> ExpectAsync(string type, double seconds = 10)
+    public async Task<NetMessage> ExpectAsync(string type, double seconds = 10)
     {
-        Message? m = await ReceiveAsync(seconds);
+        NetMessage? m = await ReceiveAsync(seconds);
         Assert.NotNull(m);
         Assert.True(m.Type == type, $"expected {type}, got {m.Type} ({m.Text})");
         return m;
@@ -70,7 +70,7 @@ public sealed class TestClient : IAsyncDisposable
 
     /// Follows one message on its copy of the battle: start builds it, turn begins the turn (whose
     /// it is must agree), played applies the command (the fingerprints must agree).
-    public void Follow(Message m)
+    public void Follow(NetMessage m)
     {
         switch (m.Type)
         {
@@ -92,21 +92,21 @@ public sealed class TestClient : IAsyncDisposable
     }
 
     /// Whether the turn `m` announces is this player's.
-    public bool IsMine(Message m) => (m.Type == "turn") && (Battle!.Unit(m.Actor).Team == Side);
+    public bool IsMine(NetMessage m) => (m.Type == "turn") && (Battle!.Unit(m.Actor).Team == Side);
 
     /// A command for its turn, as the AI would choose (from the player's own generator).
-    public Message Choose()
+    public NetMessage Choose()
     {
         TurnCommand c = BattleAi.Choose(Battle!, m_rng);
-        return new Message { Type = "command", Skill = c.Skill, Target = c.Target };
+        return new NetMessage { Type = "command", Actor = c.Actor, Skill = c.Skill, Target = c.Target };
     }
 
     /// Plays to the end: ready and a choice on its own turns (or nothing, when `idle`). The over.
-    public async Task<Message> PlayOutAsync(bool idle = false)
+    public async Task<NetMessage> PlayOutAsync(bool idle = false)
     {
         while (true)
         {
-            Message? m = await ReceiveAsync(30);
+            NetMessage? m = await ReceiveAsync(30);
             Assert.NotNull(m);
             Follow(m);
             if (m.Type == "over")
@@ -116,7 +116,7 @@ public sealed class TestClient : IAsyncDisposable
 
             if (IsMine(m))
             {
-                await SendAsync(new Message { Type = "ready", Actor = m.Actor });
+                await SendAsync(new NetMessage { Type = "ready", Actor = m.Actor });
                 if (!idle)
                 {
                     await SendAsync(Choose());

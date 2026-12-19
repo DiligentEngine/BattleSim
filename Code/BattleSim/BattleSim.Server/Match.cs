@@ -37,7 +37,7 @@ public sealed class Match
     private readonly Action<string> m_log;
 
     // What the players say, as (side, message); a null message is that side's connection closing.
-    private readonly Channel<(int Side, Message? Message)> m_said = Channel.CreateUnbounded<(int, Message?)>();
+    private readonly Channel<(int Side, NetMessage? NetMessage)> m_said = Channel.CreateUnbounded<(int, NetMessage?)>();
 
     public Match(Seat first, Seat second, ulong seed, float turnSeconds, float showLimit, Action<string> log)
     {
@@ -45,12 +45,12 @@ public sealed class Match
         m_turnSeconds = turnSeconds;
         m_showLimit = showLimit;
         m_log = log;
-        Units = m_seats.SelectMany((seat, side) => seat.Team.Select((card, slot) => new UnitInfo(side, slot, card.Name))).ToList();
+        Units = m_seats.SelectMany((seat, side) => seat.Team.Select((card, slot) => new NetUnit(side, slot, card.Name))).ToList();
         m_battle = new Battle(Units.Select(u => (u.Team, u.Slot, Card.Named(u.Card))), seed);
         m_aiRng = new BattleRng(seed ^ 0xA1A1A1A1UL);
     }
 
-    public IReadOnlyList<UnitInfo> Units { get; }
+    public IReadOnlyList<NetUnit> Units { get; }
 
     public Battle Battle => m_battle;
 
@@ -62,7 +62,7 @@ public sealed class Match
             if (m_seats[side].Connection is Connection c)
             {
                 _ = ForwardAsync(side, c);
-                await c.SendAsync(new Message
+                await c.SendAsync(new NetMessage
                 {
                     Type = "start", Side = side, Seed = m_battle.Seed, Units = [.. Units],
                     Opponent = m_seats[1 - side].Name, TurnSeconds = m_turnSeconds,
@@ -82,7 +82,7 @@ public sealed class Match
 
             int actor = m_battle.Actor;
             int side = m_battle.Unit(actor).Team;
-            await SendAllAsync(new Message { Type = "turn", Actor = actor, Seconds = m_seats[side].IsAi ? 0.0f : m_turnSeconds });
+            await SendAllAsync(new NetMessage { Type = "turn", Actor = actor, Seconds = m_seats[side].IsAi ? 0.0f : m_turnSeconds });
             (TurnCommand command, bool timedOut, int left) = m_seats[side].IsAi
                 ? (BattleAi.Choose(m_battle, m_aiRng), false, -1)
                 : await AwaitCommandAsync(side, actor, cancel);
@@ -95,7 +95,7 @@ public sealed class Match
             }
 
             _ = m_battle.Apply(command);
-            await SendAllAsync(new Message
+            await SendAllAsync(new NetMessage
             {
                 Type = "played", Actor = command.Actor, Skill = command.Skill, Target = command.Target,
                 TimedOut = timedOut, Fingerprint = m_battle.Fingerprint(),
@@ -115,7 +115,7 @@ public sealed class Match
         while (true)
         {
             TimeSpan left = deadline - DateTime.UtcNow;
-            (int Side, Message? Message) said;
+            (int Side, NetMessage? NetMessage) said;
             using (CancellationTokenSource wait = CancellationTokenSource.CreateLinkedTokenSource(cancel))
             {
                 wait.CancelAfter(left > TimeSpan.Zero ? left : TimeSpan.Zero);
@@ -136,12 +136,12 @@ public sealed class Match
                 }
             }
 
-            if (said.Message == null)
+            if (said.NetMessage == null)
             {
                 return (default, false, said.Side);
             }
 
-            Message m = said.Message;
+            NetMessage m = said.NetMessage;
             Connection from = m_seats[said.Side].Connection!;
             if (m.Type == "ready")
             {
@@ -156,13 +156,19 @@ public sealed class Match
 
             if (m.Type != "command")
             {
-                await from.SendAsync(new Message { Type = "error", Text = "a battle takes commands only" });
+                await from.SendAsync(new NetMessage { Type = "error", Text = "a battle takes commands only" });
                 continue;
             }
 
             if (said.Side != side)
             {
-                await from.SendAsync(new Message { Type = "error", Text = "not your turn" });
+                await from.SendAsync(new NetMessage { Type = "error", Text = "not your turn" });
+                continue;
+            }
+
+            if (m.Actor != actor)
+            {
+                await from.SendAsync(new NetMessage { Type = "error", Text = "not that unit's turn" });
                 continue;
             }
 
@@ -170,7 +176,7 @@ public sealed class Match
             string? wrong = m_battle.Check(command);
             if (wrong != null)
             {
-                await from.SendAsync(new Message { Type = "error", Text = wrong });
+                await from.SendAsync(new NetMessage { Type = "error", Text = wrong });
                 continue;
             }
 
@@ -180,7 +186,7 @@ public sealed class Match
 
     private async Task ForwardAsync(int side, Connection connection)
     {
-        await foreach (Message m in connection.Inbox.ReadAllAsync())
+        await foreach (NetMessage m in connection.Inbox.ReadAllAsync())
         {
             await m_said.Writer.WriteAsync((side, m));
         }
@@ -188,7 +194,7 @@ public sealed class Match
         await m_said.Writer.WriteAsync((side, null));
     }
 
-    private async Task SendAllAsync(Message message)
+    private async Task SendAllAsync(NetMessage message)
     {
         foreach (Seat seat in m_seats)
         {
@@ -202,6 +208,6 @@ public sealed class Match
     private async Task EndAsync(int winner, string reason)
     {
         m_log($"match {m_seats[0].Name} vs {m_seats[1].Name}: side {winner} {reason} after {m_battle.Turns} turns");
-        await SendAllAsync(new Message { Type = "over", Winner = winner, Reason = reason });
+        await SendAllAsync(new NetMessage { Type = "over", Winner = winner, Reason = reason });
     }
 }
