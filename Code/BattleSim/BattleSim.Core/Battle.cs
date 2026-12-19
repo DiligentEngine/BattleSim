@@ -68,6 +68,43 @@ public sealed class Battle
 
     public BattleUnit Unit(int id) => m_units[id];
 
+    /// A digest of the battle's state (turns, the generator, every unit's HP, turn bar, cooldowns
+    /// and effects): two copies of a battle that agree on it have played out alike. A server sends
+    /// it with each command so a client can tell its copy has drifted.
+    public ulong Fingerprint()
+    {
+        ulong h = 14695981039346656037UL;
+        void Mix(long v)
+        {
+            h = (h ^ (ulong)v) * 1099511628211UL;
+        }
+
+        Mix(Turns);
+        Mix((long)Rng.State);
+        Mix(Actor);
+        foreach (BattleUnit u in m_units)
+        {
+            Mix(u.Hp);
+            Mix(u.TurnBar);
+            for (int i = 0; i < u.Card.Skills.Length; i++)
+            {
+                Mix(u.IsReady(i) ? 1 : 0);
+            }
+
+            foreach (ActiveEffect e in u.Effects)
+            {
+                foreach (char c in e.Effect.Id)
+                {
+                    Mix(c); // not string.GetHashCode: that differs from process to process
+                }
+
+                Mix(e.TurnsLeft);
+            }
+        }
+
+        return h;
+    }
+
     public IEnumerable<BattleUnit> Living(int team) => m_units.Where(u => (u.Team == team) && !u.IsDead);
 
     public IEnumerable<BattleUnit> Enemies(BattleUnit of) => Living(1 - of.Team);
