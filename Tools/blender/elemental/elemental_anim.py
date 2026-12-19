@@ -168,7 +168,7 @@ CLIPS = [
     ("Idle", 96, idle, []),
     ("TakeHit", 24, take_hit, [("recovered", 18)]),
     ("Bolt", 26, bolt, [("windup", 7), ("projectile", 12), ("recovered", 22)]),
-    ("Imbue", 30, imbue, [("windup", 10), ("projectile", 14), ("recovered", 26)]),
+    ("Imbue", 30, imbue, [("windup", 10), ("projectile", 14), ("hit", 14), ("recovered", 26)]),
     ("Surge", 34, surge, [("windup", 10), ("hit", 18), ("recovered", 30)]),
     ("Die", 54, die, [("hit_ground", 20), ("settled", 36)]),
     ("Celebrate", 40, celebrate, [("jump", 4), ("land", 16)]),

@@ -333,6 +333,9 @@ public sealed class Battle
             case ActionTarget.AllAllies:
                 return Living(actor.Team).ToList();
 
+            case ActionTarget.OtherAllies:
+                return Living(actor.Team).Where(u => u != actor).ToList();
+
             case ActionTarget.RandomEnemy:
                 List<BattleUnit> enemies = Enemies(actor).ToList();
                 return (enemies.Count == 0) ? [] : [enemies[Rng.Next(enemies.Count)]];
@@ -364,6 +367,12 @@ public sealed class Battle
                 int healed = Math.Min(target.MaxHp - target.Hp, Math.Max(0, amount));
                 target.Hp += healed;
                 events.Add(new Healed(target.Id, healed, target.Hp));
+                return 0;
+
+            case ActionKind.Hasten:
+                int raised = (int)MathF.Round(action.Value * target.Speed * 2, MidpointRounding.AwayFromZero);
+                target.TurnBar += raised;
+                events.Add(new TurnBarRaised(target.Id, raised, target.TurnBar));
                 return 0;
 
             case ActionKind.ApplyEffect when action.Effect != null:

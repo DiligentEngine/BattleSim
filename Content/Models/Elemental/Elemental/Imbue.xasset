@@ -3407,14 +3407,16 @@
 						<f32 name="w">0</f32>
 					</object>
 				</array>
-				<array name="eventTime" count="3">
+				<array name="eventTime" count="4">
 					<f32>0.33333</f32>
+					<f32>0.46667</f32>
 					<f32>0.46667</f32>
 					<f32>0.86667</f32>
 				</array>
-				<array name="eventName" count="3">
+				<array name="eventName" count="4">
 					<string>windup</string>
 					<string>projectile</string>
+					<string>hit</string>
 					<string>recovered</string>
 				</array>
 				<string name="rootBone"/>

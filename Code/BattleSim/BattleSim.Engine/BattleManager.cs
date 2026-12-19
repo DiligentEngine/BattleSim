@@ -407,6 +407,10 @@ public sealed partial class BattleManager : SceneBehavior
                 case EffectDropped d:
                     m_fighters[d.Unit].ShowEffects(UnitOf(m_fighters[d.Unit]).Effects);
                     break;
+
+                case TurnBarRaised r:
+                    m_fighters[r.Unit].SpawnAt(Moveset.FxHaste);
+                    break;
             }
         }
     }
@@ -740,6 +744,11 @@ public sealed partial class BattleManager : SceneBehavior
                     }));
                     break;
 
+                case ActionKind.Hasten:
+                    parts.Add(whom + " act sooner (" + (action.Value * 100.0f).ToString("0", CultureInfo.InvariantCulture)
+                        + "% of a round)");
+                    break;
+
                 case ActionKind.ApplyEffect when action.Effect is StatusEffect effect:
                     string turns = effect.Turns.ToString(CultureInfo.InvariantCulture) + " turns";
                     string pct = System.Math.Abs(effect.Amount).ToString(CultureInfo.InvariantCulture) + "% of max HP";
@@ -775,6 +784,7 @@ public sealed partial class BattleManager : SceneBehavior
         ActionTarget.Caster => "itself",
         ActionTarget.AllAllies => "all allies",
         ActionTarget.RandomEnemy => "a random enemy",
+        ActionTarget.OtherAllies => "the other allies",
         _ => "its target",
     };
 

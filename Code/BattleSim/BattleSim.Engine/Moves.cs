@@ -147,6 +147,22 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_fennel;
     private static Moveset? s_ripple;
     private static Moveset? s_ember;
+    private static Moveset? s_glimmer;
+
+    private static readonly Guid GlimmerIdle = new Guid("99711567-8e59-47ba-ab8b-79b94ef67842");
+    private static readonly Guid GlimmerTakeHit = new Guid("5adb7606-1777-4af4-ab84-6acc00e7cf90");
+    private static readonly Guid GlimmerDie = new Guid("c013b9b2-b2e6-4820-a9dd-2b9ec989e02a");
+    private static readonly Guid GlimmerCelebrate = new Guid("1bb5cb14-3700-4c88-8c7a-11fd55ca0335");
+    private static readonly Guid GlimmerWalk = new Guid("457a8c87-3bfd-44c1-b906-ebe73383219d");
+    private static readonly Guid GlimmerStarKick = new Guid("4a070b2f-7cb4-43cd-8736-f9e51b390196");
+    private static readonly Guid GlimmerBlessing = new Guid("33be8cf0-e4c4-406c-8d5a-055d843e37f8");
+    private static readonly Guid GlimmerStarfall = new Guid("07b435c3-365b-4d78-81e2-2218fe73c9e5");
+    private static readonly Guid FxStarHit = new Guid("3d4c074c-0770-4d41-aa58-3b2d92aa3f97");
+    private static readonly Guid FxBlessing = new Guid("f9af858d-2203-41d7-8d8b-a75fd23cb928");
+    private static readonly Guid FxStarfall = new Guid("7f0ec98b-b195-4110-a64d-767d503a44a3");
+
+    /// Haste taking hold on an ally (Starfall's turn bars): blue streaks rushing past it.
+    public static readonly Guid FxHaste = new Guid("7722625c-3b93-4382-95f0-d78620e5863f");
     private static readonly Dictionary<string, Moveset> s_elementals = [];
 
     private static readonly Guid ElementalIdle = new Guid("5728b9d2-6082-4bb9-abcb-7f044cad27df");
@@ -252,6 +268,15 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(EmberFireSpit, MoveKind.Projectile, FxBigFireball, FxFireBurst),
                         new Move(EmberFlare, MoveKind.Slam, FxFlare, Shake: 0.4f),
                     ], 0.42f, 0.22f)) : null;
+
+            case "Glimmer":
+                return Ready(GlimmerIdle) ? (s_glimmer ??= new Moveset(GlimmerIdle, GlimmerTakeHit, GlimmerDie,
+                    GlimmerCelebrate, GlimmerWalk,
+                    [
+                        new Move(GlimmerStarKick, MoveKind.Melee, FxStarHit),
+                        new Move(GlimmerBlessing, MoveKind.Guard, FxBlessing),
+                        new Move(GlimmerStarfall, MoveKind.Slam, FxStarfall, Shake: 0.3f),
+                    ], 0.4f, 0.2f)) : null;
 
             case "Fire Elemental":
                 return Elemental(card,

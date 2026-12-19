@@ -755,6 +755,64 @@ def cyclone(t):
                [drag(2.0), size_over_life((0, 0.5), (1, 1.5)), alpha_over_life((0, 0), (0.25, 0.7), (1, 0))], texture=DOT, burst=10, space=WORLD, blend=ALPHA),
     ]
 
+# Glimmer's: Star Kick's hit (a gold star flash, sparkles thrown out), Blessing on each ally (gold
+# motes rising round it in a ring of light), Starfall on each enemy (stars streaking down onto it
+# from high above, bursting where they land) and Haste on each hastened ally (blue streaks rushing
+# forward past it).
+STARLIGHT = (1.0, 0.9, 0.54, 1.0); STAR_WHITE = (1.0, 0.98, 0.88, 1.0); NIGHT = (0.55, 0.6, 1.0, 1.0)
+
+def star_hit(t):
+    return [
+        system(t, "Flash", 2, [position(), lifetime(0.25, 0.25), velocity((0, 0, 0), (0, 0, 0)), size((0.8, 0.8), (0.8, 0.8)), color(STAR_WHITE)],
+               [size_over_life((0, 0.3), (1, 1.2)), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Ring", 2, [position(), lifetime(0.35, 0.35), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(STARLIGHT)],
+               [size_over_life((0, 0.2), (1, 1.1)), alpha_over_life((0, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Sparkles", 50, [position(kind=1, radius=0.06), lifetime(0.35, 0.6), velocity((0, 0.8, 0), (2.0, 1.4, 2.0), outward=2.0, kind=1, radius=0.06),
+                                   size((0.04, 0.04), (0.07, 0.07)), color(STARLIGHT, STAR_WHITE)],
+               [drag(2.5), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=36, space=WORLD),
+    ]
+
+def blessing_fx(t):
+    return [
+        system(t, "Ring", 2, [position(), lifetime(0.8, 0.8), velocity((0, 0, 0), (0, 0, 0)), size((1.2, 1.2), (1.2, 1.2)), color(STARLIGHT)],
+               [size_over_life((0, 1.4), (1, 0.6)), alpha_over_life((0, 0), (0.3, 0.9), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Motes", 60, [position(kind=1, radius=0.35), lifetime(0.8, 1.3), velocity((0, 1.1, 0), (0.2, 0.4, 0.2)),
+                                size((0.04, 0.04), (0.08, 0.08)), color(STARLIGHT, STAR_WHITE)],
+               [drag(0.6), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=45, space=WORLD),
+        system(t, "Glow", 2, [position(), lifetime(0.6, 0.6), velocity((0, 0.4, 0), (0, 0, 0)), size((0.9, 0.9), (0.9, 0.9)), color((1.0, 0.85, 0.45, 0.6))],
+               [size_over_life((0, 0.5), (0.4, 1.0), (1, 1.2)), alpha_over_life((0, 0), (0.3, 0.7), (1, 0))], texture=DOT, burst=1, space=WORLD),
+    ]
+
+def starfall_fx(t):
+    """Spawned high over the target (the prefab's emitter is raised): stars streak down and burst."""
+    return [
+        system(t, "Stars", 16, [position(kind=1, radius=0.45), lifetime(0.45, 0.6), velocity((0, -5.5, 0), (0.6, 0.6, 0.6)),
+                                size((0.16, 0.16), (0.22, 0.22)), color(STARLIGHT, STAR_WHITE)],
+               [alpha_over_life((0, 1), (0.9, 1), (1, 0))], texture=DOT, burst=10, space=WORLD),
+        system(t, "Trails", 160, [position(kind=1, radius=0.45), lifetime(0.45, 0.6), velocity((0, -5.5, 0), (0.6, 0.6, 0.6)),
+                                  size((0.05, 0.05), (0.07, 0.07)), color(NIGHT, STARLIGHT)],
+               [alpha_over_life((0, 0.9), (1, 0))], texture=DOT, render=STRETCHED, burst=60, space=WORLD),
+    ]
+
+def starfall_land(t):
+    return [
+        # The stars take about half a second to fall: these stay unseen until then.
+        system(t, "Flash", 2, [position(), lifetime(0.8, 0.8), velocity((0, 0, 0), (0, 0, 0)), size((1.2, 1.2), (1.2, 1.2)), color(STAR_WHITE)],
+               [size_over_life((0, 0.2), (0.55, 0.3), (1, 1.3)), alpha_over_life((0, 0), (0.55, 0), (0.62, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Sparkles", 60, [position(kind=1, radius=0.3), lifetime(1.0, 1.3), velocity((0, 0.8, 0), (0.9, 0.5, 0.9), outward=0.8, kind=1, radius=0.3),
+                                   size((0.04, 0.04), (0.07, 0.07)), color(STARLIGHT, STAR_WHITE)],
+               [drag(0.5), alpha_over_life((0, 0), (0.4, 0), (0.45, 1), (1, 0))], texture=DOT, burst=45, space=WORLD),
+    ]
+
+def haste_fx(t):
+    return [
+        system(t, "Streaks", 60, [position(kind=1, radius=0.35), lifetime(0.3, 0.5), velocity((0, 0.3, 0), (0.2, 0.3, 0.2)),
+                                  size((0.04, 0.04), (0.06, 0.06)), color(NIGHT, (0.8, 0.9, 1.0, 1.0))],
+               [alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, render=STRETCHED, burst=40, space=WORLD),
+        system(t, "Swirl", 4, [position(), lifetime(0.5, 0.6), velocity((0, 1.0, 0), (0, 0.2, 0)), size((0.8, 0.8), (0.8, 0.8)), color(NIGHT)],
+               [size_over_life((0, 0.5), (1, 1.3)), alpha_over_life((0, 0), (0.3, 0.8), (1, 0))], texture=RING, burst=3, space=WORLD),
+    ]
+
 def burn_tick(t):
     return [
         system(t, "Flames", 30, [position(kind=1, radius=0.22), lifetime(0.4, 0.7), velocity((0, 1.4, 0), (0.25, 0.4, 0.25)),
@@ -804,13 +862,21 @@ def fist_prefab(name, fist_model, trail_guid, lifetime_class, seconds, scale):
     return g
 
 
-def prefab(name, effect_guid, lifetime_class, seconds):
-    """A one-shot effect prefab: the effect, and FxLifetime to remove it after `seconds`."""
+def prefab(name, effect_guid, lifetime_class, seconds, raised=0.0, then=None):
+    """A one-shot effect prefab: the effect, and FxLifetime to remove it after `seconds`. `raised`
+    lifts the emitter that far over where the prefab is spawned (Starfall's stars fall from high);
+    `then` a second effect at the spawn point itself."""
     from bsgen import Doc
     have = {a["name"]: a["guid"] for a in assets() if a["type"].endswith("PrefabDocument") and a.get("group") == "Effects"}
     d = Doc(name)
     r = d.entity(name)
-    d.add(r, "particle_effect", effect=effect_guid)
+    if raised:
+        high = d.entity("High", (0.0, raised, 0.0), parent=r)
+        d.add(high, "particle_effect", effect=effect_guid)
+        if then:
+            d.add(r, "particle_effect", effect=then)
+    else:
+        d.add(r, "particle_effect", effect=effect_guid)
     d.script(r, (lifetime_class, {"lifetime": float(seconds)}))
     g = d.write(have.get(name), prefab=True, group="Effects")
     print("prefab %-14s %s" % (name, g))
@@ -853,6 +919,11 @@ def main():
     prefab("FxWindHit", effect("ElementalWindHit", wind_hit), lifetime_class, 1.2)
     prefab("FxSquall", effect("ElementalSquall", squall), lifetime_class, 1.6)
     prefab("FxCyclone", effect("ElementalCyclone", cyclone), lifetime_class, 1.6)
+    prefab("FxStarHit", effect("GlimmerStarHit", star_hit), lifetime_class, 1.0)
+    prefab("FxBlessing", effect("GlimmerBlessing", blessing_fx), lifetime_class, 1.6)
+    prefab("FxStarfall", effect("GlimmerStarfall", starfall_fx), lifetime_class, 1.6, raised=2.6,
+           then=effect("GlimmerStarfallLand", starfall_land))
+    prefab("FxHaste", effect("GlimmerHaste", haste_fx), lifetime_class, 1.0)
     prefab("FxWaterBall", effect("RippleWaterBall", goo_blob(WATER, WATER_DARK)), lifetime_class, 3.0)
     prefab("FxWaterSplash", effect("RippleWaterSplash", goo_splat(WATER, WATER_DARK)), lifetime_class, 1.2)
     prefab("FxSoak", effect("RippleSoak", soak), lifetime_class, 1.8)

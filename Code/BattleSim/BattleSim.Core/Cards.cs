@@ -21,6 +21,9 @@ public enum ActionTarget
     Caster,
     AllAllies,
     RandomEnemy,
+
+    /// Every living ally but the caster (whose own bar empties as its turn ends).
+    OtherAllies,
 }
 
 public enum ActionKind
@@ -30,6 +33,10 @@ public enum ActionKind
 
     /// Puts a status effect (Effect) on.
     ApplyEffect,
+
+    /// Fills the target's turn bar by Value of what a round of its speed fills (0.5: half a
+    /// round's): it acts sooner.
+    Hasten,
 }
 
 /// What an action's Value is a share of.
@@ -121,6 +128,8 @@ public static class Effects
         new StatusEffect("slowed", "Slowed", Stat.Speed, -15, 2);
     public static readonly StatusEffect Burned =
         new StatusEffect("burned", "Burned", Stat.Hp, -8, 2);
+    public static readonly StatusEffect Blessed =
+        new StatusEffect("blessed", "Blessed", Stat.Attack, 13, 2);
     public static readonly StatusEffect Soaked =
         new StatusEffect("soaked", "Soaked", Stat.Defense, -15, 2);
 }
@@ -217,6 +226,18 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
             33, Cooldown: 4),
     ]);
 
+    /// Glimmer, the star fawn (support): Star Kick its basic attack, Blessing raises every ally's
+    /// attack, Starfall rains stars on every enemy and hastens the rest of its team.
+    public static readonly Card Glimmer = new Card("Glimmer", 170, 47, 33, 54,
+    [
+        new Skill("Star Kick", "Kicks the enemy with starlit hooves.", SkillTarget.SingleEnemy, 1.7f, 46),
+        new Skill("Blessing", "Blesses every ally: their attack up for two turns.", SkillTarget.Self,
+            [SkillAction.Apply(Effects.Blessed, ActionTarget.AllAllies)], 47, Cooldown: 3),
+        new Skill("Starfall", "Rains stars on every enemy; the rest of the team acts sooner.", SkillTarget.AllEnemies,
+            [SkillAction.Hit(1.1f, ActionTarget.AllEnemies), new SkillAction(ActionKind.Hasten, ActionTarget.OtherAllies, 0.5f, ActionScale.Flat)],
+            48, Cooldown: 4),
+    ]);
+
     /// The Elementals: one creature in four elements, each a card of its own on the same three
     /// skills (a bolt, a charged shot that leaves the element's mark, a surge over every enemy),
     /// its stats leaning its element's way: fire hits hardest, water steadiest, earth sturdiest,
@@ -254,7 +275,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         ]);
 
     public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple, Ember,
-        FireElemental, WaterElemental, EarthElemental, AirElemental];
+        FireElemental, WaterElemental, EarthElemental, AirElemental, Glimmer];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -270,6 +291,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Water Elemental" => WaterElemental,
         "Earth Elemental" => EarthElemental,
         "Air Elemental" => AirElemental,
+        "Glimmer" => Glimmer,
         _ => Slime,
     };
 }

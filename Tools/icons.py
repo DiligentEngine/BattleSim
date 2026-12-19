@@ -86,6 +86,16 @@ ICONS = {
             + p("M60 64 Q72 56 86 62 Q80 72 66 72 Z", "#FFF4C8", 4),
     "Flare": badge("#D9532B", "#A83A1C") + p("M64 14 L74 44 L104 30 L88 58 L116 68 L86 76 L98 106 L68 88 L56 116 L50 86 L20 96 L38 70 L12 56 L42 50 L32 22 L56 42 Z", "#FFD36E")
             + p("M64 50 Q78 60 72 76 Q64 84 56 76 Q50 62 64 50 Z", "#FFF4C8", 4),
+    # Glimmer
+    "StarKick": badge("#3D438C", "#292D66") + inked("M18 30 L36 44 M12 52 L32 58 M18 76 L36 70", "#CDD3FF", 5)
+            + p("M50 92 L58 40 Q60 30 70 32 L84 36 Q92 40 90 50 L80 96 Z", "#3D438C") + p("M48 92 L82 96 L80 110 L46 106 Z", "#FFD45A")
+            + '<g transform="translate(96 28) scale(0.32) translate(-64 -64)">' + p("M64 14 L76 48 L112 48 L83 70 L94 104 L64 84 L34 104 L45 70 L16 48 L52 48 Z", "#FFE68A", 9) + "</g>",
+    "Blessing": badge("#FFD45A", "#E0A030") + p("M64 14 L76 48 L112 48 L83 70 L94 104 L64 84 L34 104 L45 70 L16 48 L52 48 Z", "#FFF6C8")
+            + inked("M64 112 L64 96", "#FFFFFF", 5) + inked("M30 30 L38 38 M98 30 L90 38", "#FFFFFF", 5),
+    "Starfall": badge("#292D66", "#1C1D3C") + "".join('<g transform="translate(%d %d) scale(%g) translate(-64 -64)">' % (x, y, k) + p("M64 14 L76 48 L112 48 L83 70 L94 104 L64 84 L34 104 L45 70 L16 48 L52 48 Z", "#FFE68A", 10) + "</g>"
+            + inked("M%d %d L%d %d" % (x - 14, y - 16, x - 26, y - 30), "#CDD3FF", 4) for x, y, k in ((86, 46, 0.36), (48, 74, 0.3), (88, 96, 0.24))),
+    "StatusAttackUp": badge("#C9902A", "#9E6E18") + p("M30 92 L82 24 L94 34 L42 102 Z", "#FFF6C8") + p("M26 84 L48 106", "none", 8)
+            + p("M92 70 L110 92 L100 92 L100 112 L84 112 L84 92 L74 92 Z", "#7CE08A", 4),
     # the plates' role badges (a glyph alone: the plate draws the round badge) and the HUD's Auto
     "RoleDamage": p("M84 16 L108 16 L108 40 L54 94 L36 76 Z", "#E6E9F2", 7) + p("M28 72 L58 102 L50 110 L40 100 L26 114 L16 104 L30 90 L20 80 Z", "#E8B84A", 7),
     "RoleTank": p("M64 12 L108 28 Q108 84 64 116 Q20 84 20 28 Z", "#8FC8FF", 7) + p("M64 32 L90 42 Q88 78 64 96 Z", "#D6ECFF", 5),

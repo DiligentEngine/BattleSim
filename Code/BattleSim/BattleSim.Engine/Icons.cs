@@ -33,6 +33,10 @@ public static class Icons
     public const string IconFlick = "{958bd779-7199-48d4-b1ed-ff506a998e6d}";
     public const string IconFireSpit = "{56ca7ba2-004c-4334-bd43-cef573ed72ab}";
     public const string IconFlare = "{8dc02d06-0a4f-483a-b76e-d53050e2ad56}";
+    public const string IconStarKick = "{18908a19-7d16-45f7-b2e8-4834876bec4e}";
+    public const string IconBlessing = "{7ea0ab33-9372-419d-bbcf-d20fe17146c8}";
+    public const string IconStarfall = "{6ff9ebb4-b0cc-42f6-9dfd-d636502864cc}";
+    public const string IconStatusAttackUp = "{a7d5d921-999a-4a4f-be27-ee96bbbbb454}";
     public const string IconFlameBolt = "{3a1472f1-b8d4-4d06-8069-a0b8feb05dc2}";
     public const string IconScorch = "{24e90f8d-1d38-4a6a-a605-461537aa126a}";
     public const string IconInferno = "{58a40008-e984-47d4-a717-cbbca046e980}";
@@ -75,6 +79,9 @@ public static class Icons
         "Flick" => IconFlick,
         "Fire Spit" => IconFireSpit,
         "Flare" => IconFlare,
+        "Star Kick" => IconStarKick,
+        "Blessing" => IconBlessing,
+        "Starfall" => IconStarfall,
         "Flame Bolt" => IconFlameBolt,
         "Scorch" => IconScorch,
         "Inferno" => IconInferno,
@@ -95,6 +102,7 @@ public static class Icons
     {
         "Bramble" or "Golem" => IconRoleTank,
         "Fennel" => IconRoleHealer,
+        "Glimmer" => IconRoleSupport,
         _ => IconRoleDamage,
     };
 
@@ -107,6 +115,7 @@ public static class Icons
         "slowed" => IconStatusSpeedDown,
         "soaked" => IconStatusDefenseDown,
         "burned" => IconStatusBurn,
+        "blessed" => IconStatusAttackUp,
         _ => effect.IsDebuff ? IconStatusAttackDown : IconStatusDefenseUp,
     };
 }
