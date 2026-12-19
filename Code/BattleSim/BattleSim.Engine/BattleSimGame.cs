@@ -21,7 +21,7 @@ using Action = System.Action;
 ///   ends as a battle does, and Play again goes online again.
 /// - Back on the HUD of either ("BackToTitle") loads the Title scene and its screen again.
 /// - Result: the Win or Lose screen over the battle's last frame: Play again loads the Battle
-///   scene afresh, Quit leaves.
+///   scene afresh (or goes online again), Title goes back to the title screen.
 public sealed class BattleSimGame : RunBehavior
 {
     /// The screens, on the engine GUI's screen stack: their documents by asset id.
@@ -257,8 +257,11 @@ public sealed class BattleSimGame : RunBehavior
         Screens?.Clear();
         Screen? screen = Screens?.PushDocument(won ? WinDoc : LoseDoc);
         Wire(screen, "again-btn", m_wasOnline ? StartOnline : StartBattle);
-        Wire(screen, "quit-btn", Quit);
+        Wire(screen, "title-btn", BackToTitle);
     }
+
+    /// The Title scene and its screen again, at the next update (as the HUD's Back does).
+    private void BackToTitle() => m_back = true;
 
     private void Quit() => Run?.RequestExit(0);
 

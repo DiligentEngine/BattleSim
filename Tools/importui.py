@@ -52,7 +52,8 @@ for ext in (".xml", ".css"):
         check = mcp("gui_validate", {"source": open(source).read(), "kind": "document" if ext == ".xml" else "sheet"})
         if not check["valid"] or check["diagnostics"]:
             sys.exit("%s: %s" % (f, check["diagnostics"]))
-        r = mcp("asset_import", {"source": source, "group": "UI"})
+        # replace: the asset keeps its id when its filled copy moved (the project moved to its own repo).
+        r = mcp("asset_import", {"source": source, "group": "UI", "onConflict": "replace"})
         print("UI/" + name, r["guid"])
         if ext == ".css":
             sheets.append(r["guid"])

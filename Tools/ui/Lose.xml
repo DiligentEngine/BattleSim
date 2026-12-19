@@ -6,7 +6,7 @@
     <Label class="result-sub" text="Your team has fallen."/>
     <Panel class="menu">
       <Button id="again-btn" class="menu-btn go" text="Play again"/>
-      <Button id="quit-btn" class="menu-btn" text="Quit"/>
+      <Button id="title-btn" class="menu-btn" text="Title"/>
     </Panel>
   </Panel>
 </Screen>
