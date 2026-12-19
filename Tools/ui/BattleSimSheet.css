@@ -91,6 +91,7 @@ button.pick.on { background-color: rgba(138, 90, 18, 0.95); border: 2px solid #F
 .plate { flex-direction: column; align-items: center; width: 150px; pointer-events: none; }
 .dmg { font-size: 30px; color: #FF6B5E; text-shadow: 0 2px 4px rgba(0, 0, 0, 1); height: 36px; pointer-events: none; }
 .dmg.heal { color: #6CF08A; }
+.dmg.crit { font-size: 40px; height: 46px; color: #FFD866; }
 /* Its name and hit points: shown while it acts or is pointed at, their room kept. */
 .plate-info { flex-direction: row; gap: 6px; align-items: baseline; height: 20px; visibility: hidden; pointer-events: none; }
 .plate.acting .plate-info { visibility: visible; }

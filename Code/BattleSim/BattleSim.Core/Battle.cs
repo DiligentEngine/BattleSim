@@ -243,18 +243,18 @@ public sealed class Battle
 
     /// `amount` off `target` (no more than it has), and its death if that was the last of it.
     /// In practice it leaves at least 1 HP, though the event tells the whole amount.
-    private static int Hurt(BattleUnit target, int amount, List<BattleEvent> events, bool practice = false)
+    private static int Hurt(BattleUnit target, int amount, List<BattleEvent> events, bool practice = false, bool crit = false)
     {
         if (practice)
         {
             target.Hp = Math.Max(1, target.Hp - amount);
-            events.Add(new Damaged(target.Id, amount, target.Hp));
+            events.Add(new Damaged(target.Id, amount, target.Hp, crit));
             return amount;
         }
 
         int taken = Math.Min(target.Hp, amount);
         target.Hp -= taken;
-        events.Add(new Damaged(target.Id, taken, target.Hp));
+        events.Add(new Damaged(target.Id, taken, target.Hp, crit));
         if (target.IsDead)
         {
             foreach (ActiveEffect e in target.Effects)
@@ -375,7 +375,7 @@ public sealed class Battle
                     reached.Add(target.Id);
                 }
 
-                dealt += Act(actor, target, action, dealt, events, Practice);
+                dealt += Act(actor, target, action, dealt, events, Practice, Rng);
             }
         }
 
@@ -430,7 +430,7 @@ public sealed class Battle
 
     // One action on one unit: the damage it dealt (for a later action scaled by it).
     private static int Act(BattleUnit actor, BattleUnit target, SkillAction action, int dealtBefore,
-        List<BattleEvent> events, bool practice)
+        List<BattleEvent> events, bool practice, BattleRng rng)
     {
         float basis = action.Scale switch
         {
@@ -444,7 +444,14 @@ public sealed class Battle
         switch (action.Kind)
         {
             case ActionKind.Damage:
-                return Hurt(target, BattleGlobals.DamageReceived(amount, target.Defense), events, practice);
+                // A hit from the caster's attack may be critical: more before the defense.
+                bool crit = (action.Scale == ActionScale.CasterAttack) && rng.Roll(BattleGlobals.CritChance);
+                if (crit)
+                {
+                    amount = (int)MathF.Round(amount * BattleGlobals.CritMultiplier, MidpointRounding.AwayFromZero);
+                }
+
+                return Hurt(target, BattleGlobals.DamageReceived(amount, target.Defense), events, practice, crit);
 
             case ActionKind.Heal:
                 int healed = Math.Min(target.MaxHp - target.Hp, Math.Max(0, amount));

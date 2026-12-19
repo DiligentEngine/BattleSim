@@ -323,11 +323,8 @@ public sealed partial class BattleManager : SceneBehavior
     /// This scene's camera: its shots and its shake.
     private readonly BattleCamera m_camera = new BattleCamera();
 
-    /// A hit worth a push in: at least this share of the struck fighter's most HP.
-    private const float HeavyHit = 0.25f;
-
-    /// A moment of what just landed, framed: a fighter going down, else the heaviest hit when it
-    /// is heavy, else a move that struck a whole team.
+    /// A moment of what just landed, framed: a fighter going down, else a critical hit, else a
+    /// move that struck a whole team.
     private void FrameMoment(List<BattleEvent> events)
     {
         if (Scene is not Scene scene)
@@ -341,10 +338,9 @@ public sealed partial class BattleManager : SceneBehavior
             return;
         }
 
-        Damaged? heaviest = events.OfType<Damaged>().OrderByDescending(d => d.Amount).FirstOrDefault();
-        if ((heaviest != null) && (heaviest.Amount >= HeavyHit * UnitOf(m_fighters[heaviest.Unit]).MaxHp))
+        if (events.OfType<Damaged>().Where(d => d.Crit).OrderByDescending(d => d.Amount).FirstOrDefault() is Damaged crit)
         {
-            _ = m_camera.Play(scene, BattleCamera.Shot.Impact, scene.GetWorldPosition(m_fighters[heaviest.Unit].Entity));
+            _ = m_camera.Play(scene, BattleCamera.Shot.Impact, scene.GetWorldPosition(m_fighters[crit.Unit].Entity));
             return;
         }
 
@@ -501,7 +497,12 @@ public sealed partial class BattleManager : SceneBehavior
             switch (e)
             {
                 case Damaged d:
-                    m_fighters[d.Unit].ShowHit(d.Amount, d.HpAfter);
+                    m_fighters[d.Unit].ShowHit(d.Amount, d.HpAfter, d.Crit);
+                    if (d.Crit)
+                    {
+                        SetText("hint", "Critical hit on " + m_fighters[d.Unit].Name + "!");
+                    }
+
                     break;
 
                 case Healed h:

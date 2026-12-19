@@ -86,6 +86,6 @@ public class AiAndReplayTests
         Assert.Equal(PinnedEvents, log.Count);
     }
 
-    private const int PinnedTurns = 40;
-    private const int PinnedEvents = 165;
+    private const int PinnedTurns = 46;
+    private const int PinnedEvents = 185;
 }

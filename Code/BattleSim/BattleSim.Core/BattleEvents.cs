@@ -15,7 +15,7 @@ public sealed record TurnStarted(int Actor) : BattleEvent;
 /// `Actor` uses skill `Skill` aimed at `Target`, its actions reaching `Targets` (each unit once).
 public sealed record SkillUsed(int Actor, int Skill, int Target, IReadOnlyList<int> Targets) : BattleEvent;
 
-public sealed record Damaged(int Unit, int Amount, int HpAfter) : BattleEvent;
+public sealed record Damaged(int Unit, int Amount, int HpAfter, bool Crit = false) : BattleEvent;
 
 public sealed record Healed(int Unit, int Amount, int HpAfter) : BattleEvent;
 

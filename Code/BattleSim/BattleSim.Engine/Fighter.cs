@@ -171,10 +171,10 @@ public sealed partial class Fighter : EntityBehavior
     // ---- what the battle asks of it ----
 
     /// Shows a hit the battle dealt: `taken` off, `hpAfter` left (nought: it dies).
-    public void ShowHit(int taken, int hpAfter)
+    public void ShowHit(int taken, int hpAfter, bool crit = false)
     {
         Hp = Math.Clamp(hpAfter, 0, BattleGlobals.MaxHp);
-        ShowNumber("-" + taken.ToString(CultureInfo.InvariantCulture), false);
+        ShowNumber("-" + taken.ToString(CultureInfo.InvariantCulture) + (crit ? "!" : ""), false, crit);
         m_hit = 0.0f;
         if (IsDead)
         {
@@ -219,20 +219,26 @@ public sealed partial class Fighter : EntityBehavior
         ShowNumber("+" + amount.ToString(CultureInfo.InvariantCulture), true);
     }
 
-    private void ShowNumber(string text, bool heal)
+    private void ShowNumber(string text, bool heal, bool crit = false)
     {
         m_number = 0.0f;
         if (Plate("dmg") is Label number)
         {
             number.Text = text;
-            if (heal)
-            {
-                number.AddClass("heal");
-            }
-            else
-            {
-                number.RemoveClass("heal");
-            }
+            Mark(number, "heal", heal);
+            Mark(number, "crit", crit); // a critical hit's: bigger, gold
+        }
+    }
+
+    private static void Mark(Label label, string name, bool on)
+    {
+        if (on)
+        {
+            label.AddClass(name);
+        }
+        else
+        {
+            label.RemoveClass(name);
         }
     }
 

@@ -7,7 +7,7 @@ a rotation's y swings it round the middle of the arena), and Lens, the Camera (i
 keyed from the scene's FOV and back). The game slides the rig toward the moment's target as the
 shot plays and plays it with the finish "restore", so everything goes back where it was.
 
-  ShotImpact     a heavy hit: a quick push in and a lens punch, then ease back
+  ShotImpact     a critical hit: a quick push in and a lens punch, then ease back
   ShotKnockout   a fighter going down: a slower push, lower and swung round, held
   ShotSweep      a move that hits a whole team: a pull back and up to take it in
 

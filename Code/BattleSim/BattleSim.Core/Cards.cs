@@ -370,6 +370,13 @@ public static class BattleGlobals
     public const int MaxDamage = 200;
     public const int MaxHp = 999;
 
+    /// A hit's chance to be critical: a skill's damage from the caster's attack (not a share of
+    /// max HP, not a burn), rolled for each target it reaches.
+    public const float CritChance = 0.1f;
+
+    /// A critical hit's damage before the target's defense, times its usual.
+    public const float CritMultiplier = 1.5f;
+
     /// What a hit of `damage` takes from a target of `defense` (the original's GetDamageReceived).
     public static int DamageReceived(int damage, int defense) =>
         Math.Clamp(damage - defense, MinDamage, MaxDamage);
