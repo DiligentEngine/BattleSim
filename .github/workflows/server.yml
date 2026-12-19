@@ -1,0 +1,85 @@
+# The battle server: its tests on every push and pull request, and on main a self-contained Linux
+# build deployed to the box behind battlesim.diligentengine.net (nginx takes wss:// on 443 and hands
+# it to the server on the box's port 7420; the box is set up as Tools/deploy/README.md says).
+#
+# Secrets: DEPLOY_SSH_KEY (the deploy user's private key), DEPLOY_KNOWN_HOSTS (the box's host key
+# line, from ssh-keyscan). Variable: DEPLOY_HOST (the box's name or address).
+name: Battle server
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Code/BattleSim/BattleSim.Core/**
+      - Code/BattleSim/BattleSim.Core.Tests/**
+      - Code/BattleSim/BattleSim.Server/**
+      - Code/BattleSim/BattleSim.Server.Tests/**
+      - Directory.Build.*
+      - Tools/deploy/**
+      - .github/workflows/server.yml
+  pull_request:
+    paths:
+      - Code/BattleSim/BattleSim.Core/**
+      - Code/BattleSim/BattleSim.Core.Tests/**
+      - Code/BattleSim/BattleSim.Server/**
+      - Code/BattleSim/BattleSim.Server.Tests/**
+      - Directory.Build.*
+      - .github/workflows/server.yml
+  workflow_dispatch:
+
+concurrency:
+  group: battle-server-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Rules tests
+        run: dotnet test Code/BattleSim/BattleSim.Core.Tests -c Release
+      - name: Server tests
+        run: dotnet test Code/BattleSim/BattleSim.Server.Tests -c Release
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Build for Linux
+        run: |
+          dotnet publish Code/BattleSim/BattleSim.Server -c Release -r linux-x64 --self-contained \
+            -p:InvariantGlobalization=true -o publish
+          echo "RELEASE=$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::8}" >> "$GITHUB_ENV"
+          tar -czf server.tar.gz -C publish .
+      - name: SSH key
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      - name: Deploy
+        env:
+          HOST: ${{ vars.DEPLOY_HOST }}
+        run: |
+          ssh_opts="-i $HOME/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          scp $ssh_opts server.tar.gz "deploy@$HOST:/opt/battlesim/releases/$RELEASE.tar.gz"
+          scp $ssh_opts Tools/deploy/install-release.sh "deploy@$HOST:/opt/battlesim/install-release.sh"
+          ssh $ssh_opts "deploy@$HOST" "bash /opt/battlesim/install-release.sh '$RELEASE'"
+      - name: Answers over wss
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --http1.1 --max-time 10 \
+            -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' \
+            -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' https://battlesim.diligentengine.net/ || true)
+          echo "handshake: $code"
+          test "$code" = 101
