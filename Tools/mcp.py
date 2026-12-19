@@ -8,10 +8,10 @@ Prints each result's text (JSON pretty printed when it parses); exit 1 on an err
 """
 import json, os, subprocess, sys, urllib.error, urllib.request
 
-# The engine checkout (for Tools.Mcp in stdio mode): $GAMEENGINE_ROOT, else the one this project
-# sits in (Data/SampleProjects/SkyHopper/Tools).
-ENGINE = os.environ.get("GAMEENGINE_ROOT",
-                        os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../..")))
+# The engine checkout (for Tools.Mcp in stdio mode): $GAMEENGINE_ROOT, else $DiligentRoot (the
+# build's), else one this project sits in (Data/SampleProjects/<game>/Tools).
+ENGINE = os.environ.get("GAMEENGINE_ROOT") or os.environ.get("DiligentRoot") or \
+    os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
 
 # The .NET layout puts a tool under its own folder and configuration, and Windows gives it an
 # extension: $MCP_HOST overrides both for a Release or a published host.

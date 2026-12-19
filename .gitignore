@@ -16,3 +16,13 @@ __pycache__/
 # The filled copies of the screens and sheet importui.py imports, and atlas.py's atlas when no
 # scratch folder is given; asset_import copies them into Sources/.
 /Tools/generated/
+
+# .NET build output and IDE state (the engine repo's own ignores covered these before the move).
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# The battle server's profiles when it runs from here (--profiles, profiles.json by default).
+/profiles.json

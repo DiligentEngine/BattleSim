@@ -49,6 +49,25 @@ Lick (x1.5) and three Crush, now Bounce (x1.5) and Goo Spit (x2); Golem 120/45/5
 model flies over the title, but it does not fight. With these numbers the player's team is much the
 stronger (Ragnarok alone fells both slimes), as it was in the original once its skills count.
 
+## Building
+
+The game builds against a checkout of the [Diligent engine](https://github.com/DiligentEngine/DiligentEngine)'s
+source. Inside one (as `Data/SampleProjects/BattleSim`) it finds it by itself; anywhere else, name it:
+
+```
+set DiligentRoot=C:\path\to\DiligentEngine
+dotnet build BattleSim.slnx -c Release
+```
+
+or `-p:DiligentRoot=...` on the command line. Open the project in the engine's editor
+(`Diligent.Tools.Editor <this folder>`) to play it, and run the battle server with
+`dotnet run --project Code/BattleSim/BattleSim.Server -c Release`.
+
+## Licence
+
+BattleSim is free software under the GNU General Public License, version 3 (`LICENSE`); the
+fonts keep their own licences (`CREDITS.md`, `Licenses/`).
+
 ## Bugs of the original, fixed
 
 - `BattleCard.GetBaseStat` returned the attack for the defense, so a fighter defended with its
