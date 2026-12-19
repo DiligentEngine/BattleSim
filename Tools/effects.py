@@ -813,6 +813,58 @@ def haste_fx(t):
                [size_over_life((0, 0.5), (1, 1.3)), alpha_over_life((0, 0), (0.3, 0.8), (1, 0))], texture=RING, burst=3, space=WORLD),
     ]
 
+# Wisp's: Spook's fright on its foe (a violet puff with ghostly rings bursting out), Mend's lantern
+# light on the one it mends (a warm glow and gold motes drifting up), Purify's wash on each ally (a
+# bright mint flash and white sparkles rising, flecks of dark shaken off) and the Mending tick (a
+# small warm glow as it heals at the start of its turn).
+GHOSTLY = (0.75, 0.7, 1.0, 1.0); LANTERN = (1.0, 0.85, 0.45, 1.0); MINT = (0.6, 1.0, 0.88, 1.0)
+
+def spook_hit(t):
+    return [
+        system(t, "Puff", 12, [position(kind=1, radius=0.15), lifetime(0.5, 0.8), velocity((0, 0.3, 0), (0.6, 0.4, 0.6), outward=1.2, kind=1, radius=0.15),
+                               size((0.35, 0.35), (0.55, 0.55)), color((0.6, 0.55, 0.9, 0.6))],
+               [drag(2.0), size_over_life((0, 0.5), (1, 1.5)), alpha_over_life((0, 0), (0.15, 1), (1, 0))], texture=DOT, burst=10, space=WORLD, blend=ALPHA),
+        system(t, "Rings", 4, [position(), lifetime(0.45, 0.6), velocity((0, 0, 0), (0, 0, 0)), size((0.8, 0.8), (0.8, 0.8)), color(GHOSTLY)],
+               [size_over_life((0, 0.2), (1, 1.6)), alpha_over_life((0, 1), (1, 0))], texture=RING, burst=3, space=WORLD),
+        system(t, "Wisps", 40, [position(kind=1, radius=0.1), lifetime(0.4, 0.7), velocity((0, 0.6, 0), (1.6, 0.8, 1.6), outward=1.8, kind=1, radius=0.1),
+                                size((0.05, 0.05), (0.08, 0.08)), color(GHOSTLY, (1, 1, 1, 1))],
+               [drag(2.5), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=30, space=WORLD),
+    ]
+
+def mend_fx(t):
+    return [
+        system(t, "Glow", 2, [position(), lifetime(1.0, 1.0), velocity((0, 0, 0), (0, 0, 0)), size((1.6, 1.6), (1.6, 1.6)), color((1.0, 0.85, 0.5, 0.55))],
+               [size_over_life((0, 0.4), (0.4, 1.0), (1, 1.1)), alpha_over_life((0, 0), (0.3, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Motes", 60, [position(kind=1, radius=0.4), lifetime(0.9, 1.4), velocity((0, 0.8, 0), (0.2, 0.3, 0.2)),
+                                size((0.05, 0.05), (0.09, 0.09)), color(LANTERN, (1.0, 0.97, 0.8, 1.0))],
+               [drag(0.6), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=45, space=WORLD),
+        system(t, "Ring", 2, [position(), lifetime(0.7, 0.7), velocity((0, 0.8, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(LANTERN)],
+               [size_over_life((0, 1.5), (1, 1.0)), alpha_over_life((0, 0), (0.2, 0.9), (1, 0))], texture=RING, burst=1, space=WORLD),
+    ]
+
+def purify_fx(t):
+    return [
+        system(t, "Flash", 2, [position(), lifetime(0.5, 0.5), velocity((0, 0, 0), (0, 0, 0)), size((1.8, 1.8), (1.8, 1.8)), color((0.8, 1.0, 0.95, 0.8))],
+               [size_over_life((0, 0.3), (0.5, 1.0), (1, 1.2)), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Ring", 2, [position(), lifetime(0.6, 0.6), velocity((0, 0, 0), (0, 0, 0)), size((1.4, 1.4), (1.4, 1.4)), color(MINT)],
+               [size_over_life((0, 0.3), (1, 1.4)), alpha_over_life((0, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Sparkles", 60, [position(kind=1, radius=0.4), lifetime(0.8, 1.2), velocity((0, 1.2, 0), (0.3, 0.4, 0.3)),
+                                   size((0.05, 0.05), (0.09, 0.09)), color(MINT, (1, 1, 1, 1))],
+               [drag(0.8), alpha_over_life((0, 0), (0.15, 1), (1, 0))], texture=DOT, burst=45, space=WORLD),
+        system(t, "Flecks", 30, [position(kind=1, radius=0.25), lifetime(0.5, 0.8), velocity((0, 0.4, 0), (0.8, 0.3, 0.8), outward=1.4, kind=1, radius=0.25),
+                                 size((0.06, 0.06), (0.09, 0.09)), color((0.3, 0.25, 0.4, 0.9))],
+               [gravity(0.6), drag(1.5), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=18, space=WORLD, blend=ALPHA),
+    ]
+
+def mending_tick(t):
+    return [
+        system(t, "Glow", 2, [position(), lifetime(0.7, 0.7), velocity((0, 0.2, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color((1.0, 0.85, 0.5, 0.5))],
+               [size_over_life((0, 0.5), (1, 1.1)), alpha_over_life((0, 0), (0.3, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Motes", 30, [position(kind=1, radius=0.3), lifetime(0.6, 1.0), velocity((0, 0.7, 0), (0.15, 0.2, 0.15)),
+                                size((0.04, 0.04), (0.07, 0.07)), color(LANTERN)],
+               [alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=18, space=WORLD),
+    ]
+
 def burn_tick(t):
     return [
         system(t, "Flames", 30, [position(kind=1, radius=0.22), lifetime(0.4, 0.7), velocity((0, 1.4, 0), (0.25, 0.4, 0.25)),
@@ -924,6 +976,10 @@ def main():
     prefab("FxStarfall", effect("GlimmerStarfall", starfall_fx), lifetime_class, 1.6, raised=2.6,
            then=effect("GlimmerStarfallLand", starfall_land))
     prefab("FxHaste", effect("GlimmerHaste", haste_fx), lifetime_class, 1.0)
+    prefab("FxSpookHit", effect("WispSpookHit", spook_hit), lifetime_class, 1.2)
+    prefab("FxMend", effect("WispMend", mend_fx), lifetime_class, 1.8)
+    prefab("FxPurify", effect("WispPurify", purify_fx), lifetime_class, 1.6)
+    prefab("FxMendingTick", effect("WispMendingTick", mending_tick), lifetime_class, 1.2)
     prefab("FxWaterBall", effect("RippleWaterBall", goo_blob(WATER, WATER_DARK)), lifetime_class, 3.0)
     prefab("FxWaterSplash", effect("RippleWaterSplash", goo_splat(WATER, WATER_DARK)), lifetime_class, 1.2)
     prefab("FxSoak", effect("RippleSoak", soak), lifetime_class, 1.8)

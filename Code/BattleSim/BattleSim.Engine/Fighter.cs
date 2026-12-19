@@ -346,7 +346,9 @@ public sealed partial class Fighter : EntityBehavior
             }
         }
 
-        bool buffed = effects.Any(e => !e.Effect.IsDebuff);
+        // The guard bubble shows a defense buff (Harden, Guard); other buffs (Blessing's attack,
+        // Mending's heal) show only on the plate.
+        bool buffed = effects.Any(e => !e.Effect.IsDebuff && (e.Effect.Stat == Stat.Defense));
         SetClass("guarded", buffed);
         Scene? scene = Scene;
         if (scene == null)

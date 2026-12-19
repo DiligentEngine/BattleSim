@@ -281,6 +281,9 @@ public sealed class Battle
         List<BattleEvent> events = [];
         List<int> reached = [];
         int dealt = 0;
+        // The weakest ally is found once, as the skill begins: Mend's heal-over-time goes on the
+        // one its heal reached, though the heal may have left another lower.
+        BattleUnit? weakest = Living(actor.Team).OrderBy(u => (float)u.Hp / u.MaxHp).ThenBy(u => u.Slot).FirstOrDefault();
         foreach (SkillAction action in skill.Actions)
         {
             if (!Rng.Roll(action.Chance))
@@ -288,7 +291,7 @@ public sealed class Battle
                 continue;
             }
 
-            foreach (BattleUnit target in Targets(actor, skill, aimed, action.Target))
+            foreach (BattleUnit target in Targets(actor, skill, aimed, action.Target, weakest))
             {
                 if (!reached.Contains(target.Id))
                 {
@@ -312,7 +315,7 @@ public sealed class Battle
         return events;
     }
 
-    private List<BattleUnit> Targets(BattleUnit actor, Skill skill, BattleUnit aimed, ActionTarget target)
+    private List<BattleUnit> Targets(BattleUnit actor, Skill skill, BattleUnit aimed, ActionTarget target, BattleUnit? weakest)
     {
         switch (target)
         {
@@ -335,6 +338,9 @@ public sealed class Battle
 
             case ActionTarget.OtherAllies:
                 return Living(actor.Team).Where(u => u != actor).ToList();
+
+            case ActionTarget.WeakestAlly:
+                return ((weakest == null) || weakest.IsDead) ? [] : [weakest];
 
             case ActionTarget.RandomEnemy:
                 List<BattleUnit> enemies = Enemies(actor).ToList();
@@ -373,6 +379,14 @@ public sealed class Battle
                 int raised = (int)MathF.Round(action.Value * target.Speed * 2, MidpointRounding.AwayFromZero);
                 target.TurnBar += raised;
                 events.Add(new TurnBarRaised(target.Id, raised, target.TurnBar));
+                return 0;
+
+            case ActionKind.Cleanse:
+                foreach (StatusEffect taken in target.Cleanse())
+                {
+                    events.Add(new EffectDropped(target.Id, taken));
+                }
+
                 return 0;
 
             case ActionKind.ApplyEffect when action.Effect != null:

@@ -42,7 +42,20 @@ public static class BattleAi
     private static bool AlreadyOn(BattleUnit actor, Skill skill) =>
         (skill.Target == SkillTarget.Self) && (skill.Effect is StatusEffect e) && actor.Has(e.Id);
 
-    // A skill that only heals, while every living ally is at full health.
-    private static bool NoOneToHeal(Battle battle, BattleUnit actor, Skill skill) =>
-        skill.Actions.All(a => a.Kind == ActionKind.Heal) && battle.Living(actor.Team).All(u => u.Hp >= u.MaxHp);
+    // A skill that only mends (heals, heals over time, takes debuffs off), while every living ally
+    // is at full health and, for one that takes debuffs off, none has one.
+    private static bool NoOneToHeal(Battle battle, BattleUnit actor, Skill skill)
+    {
+        if (!skill.Actions.All(Mends))
+        {
+            return false;
+        }
+
+        bool cleanses = skill.Actions.Any(a => a.Kind == ActionKind.Cleanse);
+        return battle.Living(actor.Team).All(u => (u.Hp >= u.MaxHp) && !(cleanses && u.Effects.Any(e => e.Effect.IsDebuff)));
+    }
+
+    private static bool Mends(SkillAction a) =>
+        (a.Kind == ActionKind.Heal) || (a.Kind == ActionKind.Cleanse)
+        || ((a.Kind == ActionKind.ApplyEffect) && (a.Effect is StatusEffect e) && (e.Stat == Stat.Hp) && (e.Amount > 0));
 }

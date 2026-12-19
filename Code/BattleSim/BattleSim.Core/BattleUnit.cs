@@ -107,4 +107,12 @@ public sealed class BattleUnit
     }
 
     internal void ClearEffects() => m_effects.Clear();
+
+    /// Takes its debuffs off: those taken are returned.
+    internal List<StatusEffect> Cleanse()
+    {
+        List<StatusEffect> taken = m_effects.Where(e => e.Effect.IsDebuff).Select(e => e.Effect).ToList();
+        _ = m_effects.RemoveAll(e => e.Effect.IsDebuff);
+        return taken;
+    }
 }

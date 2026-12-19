@@ -148,6 +148,22 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_ripple;
     private static Moveset? s_ember;
     private static Moveset? s_glimmer;
+    private static Moveset? s_wisp;
+
+    private static readonly Guid WispIdle = new Guid("9b266205-b10c-444b-986b-7d45527a807d");
+    private static readonly Guid WispTakeHit = new Guid("09d9ef53-dac0-4dbd-9711-a29499bc9fe1");
+    private static readonly Guid WispDie = new Guid("3a6ecd4f-a290-4ce6-8789-6a0f3d929ca0");
+    private static readonly Guid WispCelebrate = new Guid("3daf255b-4951-4192-83c0-f17149e946e3");
+    private static readonly Guid WispWalk = new Guid("a6445fac-559f-4d9b-bb32-090ec622d267");
+    private static readonly Guid WispSpook = new Guid("058e7269-541d-4e9f-8461-17a9d088c12d");
+    private static readonly Guid WispMend = new Guid("2e361c5c-6bc4-4892-8bc0-ce3e45fc14eb");
+    private static readonly Guid WispPurify = new Guid("f8cdfaed-5fcd-44c4-b4da-a5225fbed108");
+    private static readonly Guid FxSpookHit = new Guid("62814ecd-e01b-4ef1-9e2c-21584e2f5cf0");
+    private static readonly Guid FxMend = new Guid("327a156a-1a52-4042-8789-c469fd104ce7");
+    private static readonly Guid FxPurify = new Guid("ebb94b06-4aee-44e1-920d-78a535d7a737");
+
+    /// Mending's heal as a turn begins: a small warm glow.
+    public static readonly Guid FxMendingTick = new Guid("a2d6b878-9462-441b-a7a7-a77005e11b09");
 
     private static readonly Guid GlimmerIdle = new Guid("99711567-8e59-47ba-ab8b-79b94ef67842");
     private static readonly Guid GlimmerTakeHit = new Guid("5adb7606-1777-4af4-ab84-6acc00e7cf90");
@@ -277,6 +293,15 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(GlimmerBlessing, MoveKind.Guard, FxBlessing),
                         new Move(GlimmerStarfall, MoveKind.Slam, FxStarfall, Shake: 0.3f),
                     ], 0.4f, 0.2f)) : null;
+
+            case "Wisp":
+                return Ready(WispIdle) ? (s_wisp ??= new Moveset(WispIdle, WispTakeHit, WispDie,
+                    WispCelebrate, WispWalk,
+                    [
+                        new Move(WispSpook, MoveKind.Melee, FxSpookHit),
+                        new Move(WispMend, MoveKind.Guard, FxMend),
+                        new Move(WispPurify, MoveKind.Guard, FxPurify),
+                    ], 0.5f, 0.24f)) : null;
 
             case "Fire Elemental":
                 return Elemental(card,

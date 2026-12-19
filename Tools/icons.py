@@ -96,6 +96,17 @@ ICONS = {
             + inked("M%d %d L%d %d" % (x - 14, y - 16, x - 26, y - 30), "#CDD3FF", 4) for x, y, k in ((86, 46, 0.36), (48, 74, 0.3), (88, 96, 0.24))),
     "StatusAttackUp": badge("#C9902A", "#9E6E18") + p("M30 92 L82 24 L94 34 L42 102 Z", "#FFF6C8") + p("M26 84 L48 106", "none", 8)
             + p("M92 70 L110 92 L100 92 L100 112 L84 112 L84 92 L74 92 Z", "#7CE08A", 4),
+    # Wisp
+    "Spook": badge("#5E5A8C", "#403C6A") + p("M34 100 L34 54 Q34 24 64 24 Q94 24 94 54 L94 100 L84 90 L74 100 L64 90 L54 100 L44 90 Z", "#DFF7F2")
+            + p("M48 52 Q54 44 60 52 Q54 62 48 52 Z", "#1F1A24", 3) + p("M68 52 Q74 44 80 52 Q74 62 68 52 Z", "#1F1A24", 3)
+            + p("M56 70 Q64 64 72 70 Q72 82 64 82 Q56 82 56 70 Z", "#1F1A24", 3),
+    "Mend": badge("#E8B84A", "#B8862A") + p("M46 34 L82 34 L88 40 L88 92 L82 98 L46 98 L40 92 L40 40 Z", "#FFF4C8")
+            + p("M64 46 Q78 62 76 76 Q74 90 64 90 Q54 90 52 76 Q50 62 64 46 Z", "#FFC75A", 4)
+            + p("M52 24 Q64 12 76 24", "none", 6) + p("M36 34 L92 34 L92 42 L36 42 Z", "#E8B84A", 4) + p("M36 92 L92 92 L92 100 L36 100 Z", "#E8B84A", 4),
+    "Purify": badge("#7FD8C8", "#4FA898") + p("M64 16 L72 52 L108 60 L72 68 L64 104 L56 68 L20 60 L56 52 Z", "#FFFFFF")
+            + inked("M24 24 L34 34 M104 24 L94 34 M24 100 L34 90 M104 100 L94 90", "#FFF4C8", 5),
+    "StatusRegen": badge("#3FA868", "#2A7E4A") + p("M52 24 L76 24 L76 52 L104 52 L104 76 L76 76 L76 104 L52 104 L52 76 L24 76 L24 52 L52 52 Z", "#FFF1DC")
+            + inked("M92 112 Q104 100 92 90 Q80 80 92 68", "#C8FFD8", 5),
     # the plates' role badges (a glyph alone: the plate draws the round badge) and the HUD's Auto
     "RoleDamage": p("M84 16 L108 16 L108 40 L54 94 L36 76 Z", "#E6E9F2", 7) + p("M28 72 L58 102 L50 110 L40 100 L26 114 L16 104 L30 90 L20 80 Z", "#E8B84A", 7),
     "RoleTank": p("M64 12 L108 28 Q108 84 64 116 Q20 84 20 28 Z", "#8FC8FF", 7) + p("M64 32 L90 42 Q88 78 64 96 Z", "#D6ECFF", 5),

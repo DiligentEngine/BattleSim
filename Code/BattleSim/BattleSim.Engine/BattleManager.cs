@@ -281,6 +281,11 @@ public sealed partial class BattleManager : SceneBehavior
             m_fighters[burned.Unit].SpawnAt(Moveset.FxBurnTick); // a burn taking its share
         }
 
+        foreach (Healed mended in begun.OfType<Healed>())
+        {
+            m_fighters[mended.Unit].SpawnAt(Moveset.FxMendingTick); // a heal over time
+        }
+
         if (battle.IsOver)
         {
             ShowOver(); // the last of a side burned down as its turn began
@@ -744,6 +749,10 @@ public sealed partial class BattleManager : SceneBehavior
                     }));
                     break;
 
+                case ActionKind.Cleanse:
+                    parts.Add("takes debuffs off " + whom);
+                    break;
+
                 case ActionKind.Hasten:
                     parts.Add(whom + " act sooner (" + (action.Value * 100.0f).ToString("0", CultureInfo.InvariantCulture)
                         + "% of a round)");
@@ -785,6 +794,7 @@ public sealed partial class BattleManager : SceneBehavior
         ActionTarget.AllAllies => "all allies",
         ActionTarget.RandomEnemy => "a random enemy",
         ActionTarget.OtherAllies => "the other allies",
+        ActionTarget.WeakestAlly => "the most hurt ally",
         _ => "its target",
     };
 

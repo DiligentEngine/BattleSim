@@ -37,6 +37,10 @@ public static class Icons
     public const string IconBlessing = "{7ea0ab33-9372-419d-bbcf-d20fe17146c8}";
     public const string IconStarfall = "{6ff9ebb4-b0cc-42f6-9dfd-d636502864cc}";
     public const string IconStatusAttackUp = "{a7d5d921-999a-4a4f-be27-ee96bbbbb454}";
+    public const string IconSpook = "{f8bdea94-524b-4131-9bde-e196e6c174cf}";
+    public const string IconMend = "{f8ef0093-6a3c-4bad-9d11-613bb4b99234}";
+    public const string IconPurify = "{7c966ba4-921c-41da-9d3a-22cdb408974e}";
+    public const string IconStatusRegen = "{afa0d2ca-6b30-43a6-99ce-7c0bd481a50e}";
     public const string IconFlameBolt = "{3a1472f1-b8d4-4d06-8069-a0b8feb05dc2}";
     public const string IconScorch = "{24e90f8d-1d38-4a6a-a605-461537aa126a}";
     public const string IconInferno = "{58a40008-e984-47d4-a717-cbbca046e980}";
@@ -82,6 +86,9 @@ public static class Icons
         "Star Kick" => IconStarKick,
         "Blessing" => IconBlessing,
         "Starfall" => IconStarfall,
+        "Spook" => IconSpook,
+        "Mend" => IconMend,
+        "Purify" => IconPurify,
         "Flame Bolt" => IconFlameBolt,
         "Scorch" => IconScorch,
         "Inferno" => IconInferno,
@@ -101,7 +108,7 @@ public static class Icons
     public static string ForRole(string card) => card switch
     {
         "Bramble" or "Golem" => IconRoleTank,
-        "Fennel" => IconRoleHealer,
+        "Fennel" or "Wisp" => IconRoleHealer,
         "Glimmer" => IconRoleSupport,
         _ => IconRoleDamage,
     };
@@ -116,6 +123,7 @@ public static class Icons
         "soaked" => IconStatusDefenseDown,
         "burned" => IconStatusBurn,
         "blessed" => IconStatusAttackUp,
+        "mending" => IconStatusRegen,
         _ => effect.IsDebuff ? IconStatusAttackDown : IconStatusDefenseUp,
     };
 }

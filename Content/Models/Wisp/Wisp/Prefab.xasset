@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">075fb5c8-eeb4-4690-aec9-d55fca5a89c1</string>
+	<string name="typeName">Diligent.Scenes.Resource.PrefabDocument</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16808521968715413185</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="name">Wisp</string>
+		</object>
+	</object>
+</root>

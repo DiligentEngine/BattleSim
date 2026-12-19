@@ -262,6 +262,26 @@ MODELS = {
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },
     },
+    "Wisp": {
+        "toon": {
+            "Wisp_Ghost": ((0.738, 0.93, 0.888), (0.392, 0.745, 0.672)),
+            "Wisp_Gold": ((0.807, 0.479, 0.068), (0.479, 0.238, 0.023)),
+            "Wisp_Eye": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+        },
+        "textured": [],
+        "unlit": {"Wisp_Glint": (1.0, 1.0, 1.0, 1.0), "Wisp_Blush": (0.93, 0.381, 0.479, 1.0), "Wisp_Mouth": (0.014, 0.01, 0.018, 1.0), "Wisp_Glow": (1.0, 0.88, 0.552, 1.0), "Wisp_Flame": (1.0, 0.791, 0.352, 1.0), "Wisp_Core": (1.0, 0.571, 0.102, 1.0), "Wisp_Glass": (1.0, 0.905, 0.578, 1.0), "Wisp_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 18)]),
+            "Spook": (False, [("windup", 7), ("hit", 12), ("recovered", 20)]),
+            "Mend": (False, [("windup", 10), ("shell", 16), ("recovered", 30)]),
+            "Purify": (False, [("windup", 10), ("shell", 18), ("recovered", 30)]),
+            "Die": (False, [("hit_ground", 22), ("settled", 36)]),
+            "Celebrate": (True, [("jump", 2), ("land", 16)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
     # Rock Throw's projectile: the Golem's right fist on its own (exported beside the Golem).
     "GolemFist": {
         "dir": "Golem",

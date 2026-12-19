@@ -24,6 +24,10 @@ public enum ActionTarget
 
     /// Every living ally but the caster (whose own bar empties as its turn ends).
     OtherAllies,
+
+    /// The living ally (the caster too) with the least of its max HP left; on a tie, the first
+    /// in the row.
+    WeakestAlly,
 }
 
 public enum ActionKind
@@ -37,6 +41,9 @@ public enum ActionKind
     /// Fills the target's turn bar by Value of what a round of its speed fills (0.5: half a
     /// round's): it acts sooner.
     Hasten,
+
+    /// Takes every debuff (a status effect with a negative amount) off.
+    Cleanse,
 }
 
 /// What an action's Value is a share of.
@@ -130,6 +137,10 @@ public static class Effects
         new StatusEffect("burned", "Burned", Stat.Hp, -8, 2);
     public static readonly StatusEffect Blessed =
         new StatusEffect("blessed", "Blessed", Stat.Attack, 13, 2);
+
+    /// Wisp's Mend: lantern light that heals a share of max HP at the start of each turn.
+    public static readonly StatusEffect Mending =
+        new StatusEffect("mending", "Mending", Stat.Hp, 8, 2);
     public static readonly StatusEffect Soaked =
         new StatusEffect("soaked", "Soaked", Stat.Defense, -15, 2);
 }
@@ -238,6 +249,19 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
             48, Cooldown: 4),
     ]);
 
+    /// Wisp, the lantern spirit (healer and cleanser): Spook its basic attack, Mend heals the
+    /// most hurt ally and keeps healing it, Purify takes every debuff off the team.
+    public static readonly Card Wisp = new Card("Wisp", 170, 47, 32, 52,
+    [
+        new Skill("Spook", "Spooks the enemy with a ghostly fright.", SkillTarget.SingleEnemy, 1.7f, 49),
+        new Skill("Mend", "Mends the most hurt ally, and its lantern light keeps healing it for two turns.", SkillTarget.Self,
+            [new SkillAction(ActionKind.Heal, ActionTarget.WeakestAlly, 0.4f, ActionScale.TargetMaxHp),
+             SkillAction.Apply(Effects.Mending, ActionTarget.WeakestAlly)], 50, Cooldown: 3),
+        new Skill("Purify", "Purifies every ally: takes their debuffs off and heals them a little.", SkillTarget.Self,
+            [new SkillAction(ActionKind.Cleanse, ActionTarget.AllAllies, 0.0f, ActionScale.Flat),
+             new SkillAction(ActionKind.Heal, ActionTarget.AllAllies, 0.2f, ActionScale.TargetMaxHp)], 51, Cooldown: 4),
+    ]);
+
     /// The Elementals: one creature in four elements, each a card of its own on the same three
     /// skills (a bolt, a charged shot that leaves the element's mark, a surge over every enemy),
     /// its stats leaning its element's way: fire hits hardest, water steadiest, earth sturdiest,
@@ -275,7 +299,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         ]);
 
     public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple, Ember,
-        FireElemental, WaterElemental, EarthElemental, AirElemental, Glimmer];
+        FireElemental, WaterElemental, EarthElemental, AirElemental, Glimmer, Wisp];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -292,6 +316,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Earth Elemental" => EarthElemental,
         "Air Elemental" => AirElemental,
         "Glimmer" => Glimmer,
+        "Wisp" => Wisp,
         _ => Slime,
     };
 }
