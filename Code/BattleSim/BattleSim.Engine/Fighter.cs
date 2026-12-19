@@ -321,6 +321,7 @@ public sealed partial class Fighter : EntityBehavior
     private const int StatusSlots = 3;
 
     private EntityHandle m_aura = EntityHandle.Invalid;
+    private EntityHandle m_sleep = EntityHandle.Invalid; // the Zzz over its head while it is asleep (a stun)
 
     /// Shows the effects it holds now: their icons on its card, the card's border while a buff
     /// holds, and the glow round it (Moveset.FxGuardAura) while one does.
@@ -373,6 +374,35 @@ public sealed partial class Fighter : EntityBehavior
             }
 
             m_aura = EntityHandle.Invalid;
+        }
+
+        bool asleep = effects.Any(e => e.Effect.Stat == Stat.Stun);
+        if (asleep && !m_sleep.IsAssigned && (Moveset.FxAsleep != Guid.Empty))
+        {
+            m_sleep = scene.GetSystem<PrefabSpawnSystem>()?.Spawn(Moveset.FxAsleep, HeadPoint) ?? EntityHandle.Invalid;
+            if (m_sleep.IsAssigned)
+            {
+                scene.SetParent(m_sleep, Entity, true); // it moves with the fighter
+            }
+        }
+        else if (!asleep && m_sleep.IsAssigned)
+        {
+            if (scene.IsValid(m_sleep))
+            {
+                scene.DestroyEntity(m_sleep);
+            }
+
+            m_sleep = EntityHandle.Invalid;
+        }
+    }
+
+    /// An effect over its head, left where it was spawned (a sleeper's Zzz as its turn passes).
+    public void SpawnAtHead(Guid prefab)
+    {
+        Scene? scene = Scene;
+        if ((scene != null) && (prefab != Guid.Empty))
+        {
+            _ = scene.GetSystem<PrefabSpawnSystem>()?.Spawn(prefab, HeadPoint);
         }
     }
 

@@ -306,6 +306,28 @@ MODELS = {
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },
     },
+    "Puffcap": {
+        "toon": {
+            "Puffcap_Cap": ((0.159, 0.392, 0.716), (0.068, 0.212, 0.479)),
+            "Puffcap_Spot": ((0.905, 0.939, 1.0), (0.658, 0.73, 0.855)),
+            "Puffcap_Body": ((1.0, 0.88, 0.716), (0.831, 0.624, 0.392)),
+            "Puffcap_Gill": ((0.831, 0.624, 0.392), (0.584, 0.381, 0.195)),
+            "Puffcap_Puff": ((0.799, 0.871, 1.0), (0.521, 0.631, 0.823)),
+        },
+        "textured": [],
+        "unlit": {"Puffcap_Ink": (0.014, 0.01, 0.018, 1.0), "Puffcap_Blush": (0.913, 0.323, 0.434, 1.0), "Puffcap_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 18)]),
+            "Bonk": (False, [("windup", 4), ("hit", 12), ("recovered", 20)]),
+            "SnoozeSpores": (False, [("windup", 8), ("hit", 16), ("recovered", 30)]),
+            "SporeCloud": (False, [("windup", 10), ("hit", 18), ("recovered", 30)]),
+            "Die": (False, [("hit_ground", 20), ("settled", 36)]),
+            "Celebrate": (True, [("jump", 4), ("land", 16)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
     # Rock Throw's projectile: the Golem's right fist on its own (exported beside the Golem).
     "GolemFist": {
         "dir": "Golem",

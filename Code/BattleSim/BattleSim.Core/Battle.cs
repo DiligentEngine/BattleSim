@@ -117,13 +117,30 @@ public sealed class Battle
                 continue;
             }
 
+            bool stunned = actor.Stunned;
             foreach (StatusEffect dropped in actor.CountDown())
             {
                 events.Add(new EffectDropped(actor.Id, dropped));
             }
 
+            if (stunned)
+            {
+                // Asleep: its turn passes to the next fullest bar.
+                events.Add(new TurnSkipped(actor.Id));
+                Actor = -1;
+                actor.TurnBar = 0;
+                _ = living.Remove(actor);
+                continue;
+            }
+
             events.Add(new TurnStarted(actor.Id));
             return events;
+        }
+
+        // Every living unit slept through this round (each stun is gone now): the next round.
+        if (!IsOver && (Actor < 0) && events.OfType<TurnSkipped>().Any())
+        {
+            events.AddRange(BeginTurn());
         }
 
         return events;

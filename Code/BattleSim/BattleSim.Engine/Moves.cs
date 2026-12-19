@@ -32,9 +32,12 @@ public sealed record Move(Guid Clip, MoveKind Kind, Guid Effect, Guid Splat = de
 /// attack for each of its card's skills (by index; a card with more skills than moves repeats the
 /// last). A fighter whose card has none keeps the placeholder's procedural lunge, shake and sink.
 /// HitHeight is where a hit lands over its feet and BodyRadius how far its body's surface is from
-/// that point (the beam stops there), both in the model's own units.
+/// that point (the beam stops there), HeadHeight the top of its head over its feet and
+/// HeadForward how far its head is out in front of its middle (where a sleeper's Zzz rise), all
+/// in the model's own units.
 public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, Guid Walk,
-    Move[] Skills, float HitHeight, float BodyRadius, Guid DeathEffect = default)
+    Move[] Skills, float HitHeight, float BodyRadius, Guid DeathEffect = default, float HeadHeight = 0.0f,
+    float HeadForward = 0.0f)
 {
     // The ids are the project's assets: codeids.py writes them (clips by model, the effects by
     // name); nothing here is typed by hand.
@@ -150,6 +153,25 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_glimmer;
     private static Moveset? s_wisp;
     private static Moveset? s_thistle;
+    private static Moveset? s_puffcap;
+
+    private static readonly Guid PuffcapIdle = new Guid("d9705632-64bf-4073-84ca-b11fa2360513");
+    private static readonly Guid PuffcapTakeHit = new Guid("8d2021b4-37b9-4a40-b1ec-c83609f56846");
+    private static readonly Guid PuffcapDie = new Guid("2192198b-b9a3-4dc8-8399-4f6b313f6def");
+    private static readonly Guid PuffcapCelebrate = new Guid("6350ec55-49d3-4234-ad02-31bb529479c4");
+    private static readonly Guid PuffcapWalk = new Guid("386a59c6-09fb-45ac-9c96-271a1329f690");
+    private static readonly Guid PuffcapBonk = new Guid("5ab60973-a5e8-493d-ae24-b4321df161e7");
+    private static readonly Guid PuffcapSnoozeSpores = new Guid("3e1342e7-bd26-4ad2-822a-6bebb9332e39");
+    private static readonly Guid PuffcapSporeCloud = new Guid("a74a7d6a-88b4-443f-a3e6-ace4694ef180");
+    private static readonly Guid FxBonkHit = new Guid("0584a7e6-ad6b-4acb-8ba4-875a72b1cc20");
+    private static readonly Guid FxSnoozeSpores = new Guid("0197105c-eca0-4e14-961b-6567df1e022d");
+    private static readonly Guid FxSporeCloud = new Guid("b3b52878-b85a-464c-a14c-2db0d0bd9a0d");
+
+    /// Over a sleeper's head for as long as its stun lasts (looping): Zs drifting up.
+    public static readonly Guid FxAsleep = new Guid("459c54e0-ad56-4f62-8e41-e6a8dccff9f7");
+
+    /// Over a sleeper's head as its turn passes: a puff of Zs.
+    public static readonly Guid FxSnooze = new Guid("3be4f721-6056-4a75-a18a-c1ac13cef99b");
 
     private static readonly Guid ThistleIdle = new Guid("35ed9b13-c767-435e-93c2-255b8a63e9bd");
     private static readonly Guid ThistleTakeHit = new Guid("5fa8642f-9325-4537-b65c-846b095fee40");
@@ -225,7 +247,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(PipSlash, MoveKind.Melee, FxClaw),
                         new Move(PipBite, MoveKind.Melee, FxBite),
                         new Move(PipDragonBeam, MoveKind.Beam, FxBeamImpact),
-                    ], 0.42f, 0.2f)) : null;
+                    ], 0.42f, 0.2f, HeadHeight: 0.98f)) : null;
 
             case "Slime":
                 if (!Ready(SlimeIdle))
@@ -241,7 +263,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                     [
                         new Move(SlimeBounce, MoveKind.Melee, splat),
                         new Move(SlimeGooSpit, MoveKind.Projectile, blob, splat),
-                    ], 0.2f, 0.24f);
+                    ], 0.2f, 0.24f, HeadHeight: 0.42f);
                 return green ? (s_slimeGreen ??= Make()) : (s_slimeBlue ??= Make());
 
             case "Golem":
@@ -251,7 +273,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(GolemGroundSlam, MoveKind.Slam, FxSlam),
                         new Move(GolemRockThrow, MoveKind.Projectile, FxGolemFist, FxRockHit),
                         new Move(GolemHarden, MoveKind.Guard, FxHarden),
-                    ], 0.45f, 0.3f, FxCrumble)) : null; // in its own units: HitHeight, BodyRadius
+                    ], 0.45f, 0.3f, FxCrumble, HeadHeight: 1.02f)) : null; // in its own units: HitHeight, BodyRadius
 
             case "Bat":
                 return Ready(BatIdle) ? (s_bat ??= new Moveset(BatIdle, BatTakeHit, BatDie,
@@ -260,7 +282,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(BatSwoop, MoveKind.Melee, FxClaw),
                         new Move(BatScreech, MoveKind.Slam, FxScreech, Shake: 0.3f),
                         new Move(BatDrain, MoveKind.Melee, FxDrain),
-                    ], 0.62f, 0.25f)) : null;
+                    ], 0.62f, 0.25f, HeadHeight: 0.88f)) : null;
 
             case "Bramble":
                 return Ready(BrambleIdle) ? (s_bramble ??= new Moveset(BrambleIdle, BrambleTakeHit, BrambleDie,
@@ -269,7 +291,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(BrambleShellBash, MoveKind.Melee, FxLeafBurst),
                         new Move(BrambleGuard, MoveKind.Guard, FxHarden),
                         new Move(BrambleSpinAttack, MoveKind.Slam, FxLeafBurst, Shake: 0.5f),
-                    ], 0.4f, 0.42f)) : null;
+                    ], 0.4f, 0.42f, HeadHeight: 0.6f, HeadForward: 0.55f)) : null;
 
             case "Fennel":
                 return Ready(FennelIdle) ? (s_fennel ??= new Moveset(FennelIdle, FennelTakeHit, FennelDie,
@@ -278,7 +300,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(FennelLeafSwipe, MoveKind.Melee, FxLeafBurst),
                         new Move(FennelHeal, MoveKind.Guard, FxHeal),
                         new Move(FennelPollenPuff, MoveKind.Slam, FxPollen, Shake: 0.0f),
-                    ], 0.45f, 0.22f)) : null;
+                    ], 0.45f, 0.22f, HeadHeight: 0.8f)) : null;
 
             case "Ripple":
                 return Ready(RippleIdle) ? (s_ripple ??= new Moveset(RippleIdle, RippleTakeHit, RippleDie,
@@ -287,7 +309,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(RippleSplash, MoveKind.Projectile, FxWaterBall, FxWaterSplash),
                         new Move(RippleSoak, MoveKind.Slam, FxSoak, Shake: 0.0f),
                         new Move(RippleTidalWave, MoveKind.Slam, FxTidalWave, Shake: 0.4f),
-                    ], 0.42f, 0.22f)) : null;
+                    ], 0.42f, 0.22f, HeadHeight: 0.78f)) : null;
 
             case "Ember":
                 return Ready(EmberIdle) ? (s_ember ??= new Moveset(EmberIdle, EmberTakeHit, EmberDie,
@@ -296,7 +318,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(EmberFlick, MoveKind.Projectile, FxEmberSpark, FxSparkHit),
                         new Move(EmberFireSpit, MoveKind.Projectile, FxBigFireball, FxFireBurst),
                         new Move(EmberFlare, MoveKind.Slam, FxFlare, Shake: 0.4f),
-                    ], 0.42f, 0.22f)) : null;
+                    ], 0.42f, 0.22f, HeadHeight: 0.78f)) : null;
 
             case "Glimmer":
                 return Ready(GlimmerIdle) ? (s_glimmer ??= new Moveset(GlimmerIdle, GlimmerTakeHit, GlimmerDie,
@@ -305,7 +327,16 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(GlimmerStarKick, MoveKind.Melee, FxStarHit),
                         new Move(GlimmerBlessing, MoveKind.Guard, FxBlessing),
                         new Move(GlimmerStarfall, MoveKind.Slam, FxStarfall, Shake: 0.3f),
-                    ], 0.4f, 0.2f)) : null;
+                    ], 0.4f, 0.2f, HeadHeight: 0.76f, HeadForward: 0.19f)) : null;
+
+            case "Puffcap":
+                return Ready(PuffcapIdle) ? (s_puffcap ??= new Moveset(PuffcapIdle, PuffcapTakeHit, PuffcapDie,
+                    PuffcapCelebrate, PuffcapWalk,
+                    [
+                        new Move(PuffcapBonk, MoveKind.Melee, FxBonkHit),
+                        new Move(PuffcapSnoozeSpores, MoveKind.Slam, FxSnoozeSpores, Shake: 0.0f),
+                        new Move(PuffcapSporeCloud, MoveKind.Slam, FxSporeCloud, Shake: 0.15f),
+                    ], 0.3f, 0.2f, HeadHeight: 0.66f)) : null;
 
             case "Thistle":
                 return Ready(ThistleIdle) ? (s_thistle ??= new Moveset(ThistleIdle, ThistleTakeHit, ThistleDie,
@@ -314,7 +345,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(ThistleRoll, MoveKind.Melee, FxRollHit),
                         new Move(ThistleCurlUp, MoveKind.Guard, FxCurl),
                         new Move(ThistleQuillBurst, MoveKind.Slam, FxQuillBurst, Shake: 0.25f),
-                    ], 0.45f, 0.3f)) : null;
+                    ], 0.45f, 0.3f, HeadHeight: 0.62f)) : null;
 
             case "Wisp":
                 return Ready(WispIdle) ? (s_wisp ??= new Moveset(WispIdle, WispTakeHit, WispDie,
@@ -323,7 +354,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(WispSpook, MoveKind.Melee, FxSpookHit),
                         new Move(WispMend, MoveKind.Guard, FxMend),
                         new Move(WispPurify, MoveKind.Guard, FxPurify),
-                    ], 0.5f, 0.24f)) : null;
+                    ], 0.5f, 0.24f, HeadHeight: 0.8f)) : null;
 
             case "Fire Elemental":
                 return Elemental(card,
@@ -365,7 +396,7 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
         if (!s_elementals.TryGetValue(card, out Moveset? moves))
         {
             moves = new Moveset(ElementalIdle, ElementalTakeHit, ElementalDie, ElementalCelebrate, ElementalWalk,
-                [bolt, imbue, surge], 0.55f, 0.24f);
+                [bolt, imbue, surge], 0.55f, 0.24f, HeadHeight: 0.85f);
             s_elementals[card] = moves;
         }
 

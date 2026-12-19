@@ -120,6 +120,17 @@ ICONS = {
                       for a in [i * math.pi / 4 for i in range(8)]),
     "StatusTaunt": badge("#C24A3A", "#962E22") + p("M30 34 L98 34 L98 82 L70 82 L52 100 L54 82 L30 82 Z", "#FFF1DC")
             + p("M60 42 L68 42 L66 64 L62 64 Z", "#C24A3A", 3) + p("M60 70 L68 70 L68 76 L60 76 Z", "#C24A3A", 3),
+    # Puffcap
+    "Bonk": badge("#6FA8DC", "#4A7FB8") + p("M24 60 Q24 24 64 24 Q104 24 104 60 Q84 68 64 68 Q44 68 24 60 Z", "#6FA8DC")
+            + p("M44 40 Q50 34 56 40 Q50 46 44 40 Z", "#F4F8FF", 3) + p("M72 36 Q80 30 86 38 Q78 44 72 36 Z", "#F4F8FF", 3)
+            + inked("M30 86 L44 78 M64 100 L64 82 M98 86 L84 78", "#FFF1DC", 5),
+    "SnoozeSpores": badge("#8E7BC8", "#6A58A6") + '<g transform="translate(14 40) scale(0.6)">' + p("M40 30 L88 30 L88 42 L58 84 L90 84 L90 96 L38 96 L38 84 L70 42 L40 42 Z", "#FFF6D6", 6) + "</g>"
+            + '<g transform="translate(62 18) scale(0.45)">' + p("M40 30 L88 30 L88 42 L58 84 L90 84 L90 96 L38 96 L38 84 L70 42 L40 42 Z", "#FFF6D6", 7) + "</g>"
+            + "".join(p("M%d %d m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0" % (x, y), "#E7F0FF", 3) for x, y in ((90, 76), (100, 96), (76, 100))),
+    "SporeCloud": badge("#4A7FB8", "#2F5F92") + p("M26 82 Q18 64 36 58 Q38 38 60 42 Q72 28 88 42 Q108 42 104 62 Q114 78 96 86 Z", "#E7F0FF")
+            + "".join(p("M%d %d m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0" % (x, y), "#BFD0EA", 3) for x, y in ((40, 100), (64, 106), (88, 100))),
+    "StatusSleep": badge("#5E5A8C", "#403C6A") + '<g transform="translate(22 30) scale(0.62)">' + p("M40 30 L88 30 L88 42 L58 84 L90 84 L90 96 L38 96 L38 84 L70 42 L40 42 Z", "#FFF6D6", 7) + "</g>"
+            + '<g transform="translate(66 14) scale(0.42)">' + p("M40 30 L88 30 L88 42 L58 84 L90 84 L90 96 L38 96 L38 84 L70 42 L40 42 Z", "#FFF6D6", 8) + "</g>",
     # the plates' role badges (a glyph alone: the plate draws the round badge) and the HUD's Auto
     "RoleDamage": p("M84 16 L108 16 L108 40 L54 94 L36 76 Z", "#E6E9F2", 7) + p("M28 72 L58 102 L50 110 L40 100 L26 114 L16 104 L30 90 L20 80 Z", "#E8B84A", 7),
     "RoleTank": p("M64 12 L108 28 Q108 84 64 116 Q20 84 20 28 Z", "#8FC8FF", 7) + p("M64 32 L90 42 Q88 78 64 96 Z", "#D6ECFF", 5),

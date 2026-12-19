@@ -26,6 +26,9 @@ public sealed record EffectDropped(int Unit, StatusEffect Effect) : BattleEvent;
 public sealed record Died(int Unit) : BattleEvent;
 
 /// `Unit`'s turn bar filled by `Amount` (hastened), to `BarAfter`.
+/// A stunned unit's turn came and passed: it did nothing (its bar emptied, its effects counted down).
+public sealed record TurnSkipped(int Unit) : BattleEvent;
+
 public sealed record TurnBarRaised(int Unit, int Amount, int BarAfter) : BattleEvent;
 
 /// The battle is over: `Winner` the side left standing.

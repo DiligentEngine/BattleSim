@@ -45,6 +45,10 @@ public static class Icons
     public const string IconCurlUp = "{325bb1a3-2653-4bf5-bb1c-48ccf2988251}";
     public const string IconQuillBurst = "{6b4ebc9f-fb3c-4ebe-818f-7ba46bd8792c}";
     public const string IconStatusTaunt = "{ec2530d4-5bad-43a5-b5ba-4f120b3bcd43}";
+    public const string IconBonk = "{c1e16d4a-0e51-4ae7-b45e-0eaec2ff5fff}";
+    public const string IconSnoozeSpores = "{67c1c7a7-eed4-495b-8fd3-d7c7c511bb37}";
+    public const string IconSporeCloud = "{efc4a773-bc9b-4d0c-9fbf-14ca29136c3b}";
+    public const string IconStatusSleep = "{bdaef4f8-341b-49fe-9691-6152631dd280}";
     public const string IconFlameBolt = "{3a1472f1-b8d4-4d06-8069-a0b8feb05dc2}";
     public const string IconScorch = "{24e90f8d-1d38-4a6a-a605-461537aa126a}";
     public const string IconInferno = "{58a40008-e984-47d4-a717-cbbca046e980}";
@@ -96,6 +100,9 @@ public static class Icons
         "Roll" => IconRoll,
         "Curl Up" => IconCurlUp,
         "Quill Burst" => IconQuillBurst,
+        "Bonk" => IconBonk,
+        "Snooze Spores" => IconSnoozeSpores,
+        "Spore Cloud" => IconSporeCloud,
         "Flame Bolt" => IconFlameBolt,
         "Scorch" => IconScorch,
         "Inferno" => IconInferno,
@@ -116,7 +123,7 @@ public static class Icons
     {
         "Bramble" or "Golem" or "Thistle" => IconRoleTank,
         "Fennel" or "Wisp" => IconRoleHealer,
-        "Glimmer" => IconRoleSupport,
+        "Glimmer" or "Puffcap" => IconRoleSupport,
         _ => IconRoleDamage,
     };
 
@@ -133,6 +140,7 @@ public static class Icons
         "mending" => IconStatusRegen,
         "curled" => IconStatusDefenseUp,
         "taunting" => IconStatusTaunt,
+        "asleep" => IconStatusSleep,
         _ => effect.IsDebuff ? IconStatusAttackDown : IconStatusDefenseUp,
     };
 }

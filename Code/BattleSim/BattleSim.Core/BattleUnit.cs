@@ -80,6 +80,9 @@ public sealed class BattleUnit
 
     public bool Has(string effectId) => m_effects.Any(e => e.Effect.Id == effectId);
 
+    /// Whether it loses its next turn (Puffcap's Snooze Spores).
+    public bool Stunned => m_effects.Any(e => e.Effect.Stat == Stat.Stun);
+
     /// Whether its enemies' single-target skills must aim at it (Thistle's Curl Up).
     public bool Taunts => !IsDead && m_effects.Any(e => e.Effect.Stat == Stat.Taunt);
 

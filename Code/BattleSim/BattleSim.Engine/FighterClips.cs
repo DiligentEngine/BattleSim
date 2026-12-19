@@ -121,6 +121,31 @@ public sealed partial class Fighter
         }
     }
 
+    /// The top of this fighter's head (its moveset's HeadHeight and HeadForward, as the scene
+    /// scales and turns the model); for a model without them, or a placeholder, twice HitPoint's
+    /// height.
+    public Float3 HeadPoint
+    {
+        get
+        {
+            Scene? scene = Scene;
+            if (scene == null)
+            {
+                return default;
+            }
+
+            Float3 feet = scene.GetWorldPosition(Entity);
+            if ((m_moves == null) || !m_anim.IsAssigned || (m_moves.HeadHeight <= 0.0f))
+            {
+                return feet + ((HitPoint - feet) * 2.0f);
+            }
+
+            float scale = scene.GetWorldScale(m_anim).Y;
+            Float3 facing = Diligent.Core.Math.RotateVector(scene.GetWorldRotation(m_anim), Float3.UnitZ);
+            return feet + new Float3(0.0f, m_moves.HeadHeight * scale, 0.0f) + (facing * (m_moves.HeadForward * scale));
+        }
+    }
+
     /// How far this fighter's body reaches out from HitPoint: the model's, as the scene scales it,
     /// or a placeholder's by its size class.
     public float BodyRadius

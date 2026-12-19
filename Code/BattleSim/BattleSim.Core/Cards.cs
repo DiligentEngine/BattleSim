@@ -113,6 +113,10 @@ public enum Stat
     /// Taunting (Amount unused): while its holder lives, its enemies' single-target skills can be
     /// aimed only at it (or another taunting unit).
     Taunt,
+
+    /// Stunned (Amount unused): when its holder's turn comes, it does nothing (the stun counts as
+    /// a debuff, though its Amount is 0).
+    Stun,
 }
 
 /// A buff or debuff (the old games' StatusEffectType rows): it moves Stat by Amount until Turns of
@@ -120,7 +124,7 @@ public enum Stat
 /// stack). The game shows it by its Id (an icon on the holder's card: Icons.ForEffect).
 public sealed record StatusEffect(string Id, string Name, Stat Stat, int Amount, int Turns)
 {
-    public bool IsDebuff => Amount < 0;
+    public bool IsDebuff => (Amount < 0) || (Stat == Stat.Stun);
 }
 
 /// The effects the skills put on.
@@ -149,6 +153,10 @@ public static class Effects
     /// Thistle's Curl Up: enemies must aim their single-target skills at it.
     public static readonly StatusEffect Taunting =
         new StatusEffect("taunting", "Taunting", Stat.Taunt, 0, 2);
+
+    /// Puffcap's Snooze Spores: fast asleep, its next turn lost.
+    public static readonly StatusEffect Asleep =
+        new StatusEffect("asleep", "Asleep", Stat.Stun, 0, 1);
 
     /// Wisp's Mend: lantern light that heals a share of max HP at the start of each turn.
     public static readonly StatusEffect Mending =
@@ -271,6 +279,16 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         new Skill("Quill Burst", "Bursts its quills over every enemy.", SkillTarget.AllEnemies, 1.2f, 54, cooldown: 3),
     ]);
 
+    /// Puffcap, the sleepy mushroom sprite (control): Bonk its basic attack, Snooze Spores puts one
+    /// enemy to sleep (its next turn lost), Spore Cloud hits every enemy.
+    public static readonly Card Puffcap = new Card("Puffcap", 179, 50, 35, 48,
+    [
+        new Skill("Bonk", "Bonks the enemy with its cap.", SkillTarget.SingleEnemy, 1.7f, 55),
+        new Skill("Snooze Spores", "Puffs sleepy spores at the enemy: it falls asleep and loses its next turn.", SkillTarget.SingleEnemy,
+            [SkillAction.Hit(1.3f), SkillAction.Apply(Effects.Asleep, ActionTarget.Aimed)], 56, Cooldown: 3),
+        new Skill("Spore Cloud", "Shakes a cloud of spores over every enemy.", SkillTarget.AllEnemies, 1.2f, 57, cooldown: 3),
+    ]);
+
     /// Wisp, the lantern spirit (healer and cleanser): Spook its basic attack, Mend heals the
     /// most hurt ally and keeps healing it, Purify takes every debuff off the team.
     public static readonly Card Wisp = new Card("Wisp", 170, 47, 32, 52,
@@ -321,7 +339,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         ]);
 
     public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple, Ember,
-        FireElemental, WaterElemental, EarthElemental, AirElemental, Glimmer, Wisp, Thistle];
+        FireElemental, WaterElemental, EarthElemental, AirElemental, Glimmer, Wisp, Thistle, Puffcap];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -340,6 +358,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Glimmer" => Glimmer,
         "Wisp" => Wisp,
         "Thistle" => Thistle,
+        "Puffcap" => Puffcap,
         _ => Slime,
     };
 }

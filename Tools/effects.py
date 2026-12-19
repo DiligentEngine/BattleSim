@@ -237,11 +237,23 @@ def write_claw():
     asset("ClawMarks", "TextureAsset", source=p, group="Effects")
     return "Effects/ClawMarks"
 
+def write_snooze():
+    """A sleepy "Z" (cream with an ink outline, as the roster's style), for the Zzz over a sleeper."""
+    from PIL import Image, ImageDraw, ImageFont
+    os.makedirs(TEX, exist_ok=True); p = os.path.join(TEX, "SnoozeZ.png")
+    n = 128; img = Image.new("RGBA", (n, n), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    font = ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", 104)
+    d.text((n / 2, n / 2 + 4), "Z", font=font, anchor="mm", fill=(255, 246, 214, 255), stroke_width=9, stroke_fill=(31, 26, 36, 255))
+    img.save(p)
+    asset("SnoozeZ", "TextureAsset", source=p, group="Effects")
+    return "Effects/SnoozeZ"
+
 def rotation(lo, hi):
     return module("RotationInitializer", el("f32", "min", float(lo)), el("f32", "max", float(hi)), el("f32", "min", 0.0), el("f32", "max", 0.0))
 
 CLAW = "Effects/ClawMarks"  # drawn and imported by write_claw() (main)
 BITE = "Effects/BiteMarks"  # drawn and imported by write_bite() (main)
+SNOOZE_Z = "Effects/SnoozeZ"  # drawn and imported by write_snooze() (main)
 
 def bite_texture(n=256):
     """Two rows of teeth facing each other across a gap, the upper pointing down and the lower up,
@@ -908,6 +920,66 @@ def quill_burst_fx(t):
                [gravity(1.4), alpha_over_life((0, 0), (0.3, 0), (0.35, 1), (1, 0))], texture=DOT, burst=18, space=WORLD),
     ]
 
+# Puffcap's: Bonk's hit (a soft thump of spores), Snooze Spores on its target (a drowsy lilac puff
+# and sparkling spores), Spore Cloud on each enemy (a pale blue cloud billowing), and sleep itself,
+# for any unit: Asleep (looping over its head while the stun lasts: Zs drifting up, swaying, growing)
+# and Snooze (as its turn is slept through: a puff of Zs).
+SPORE = (0.82, 0.9, 1.0, 1.0); SPORE_BLUE = (0.45, 0.66, 0.86, 1.0); DROWSY = (0.8, 0.7, 1.0, 1.0)
+
+def bonk_hit(t):
+    return [
+        system(t, "Flash", 2, [position(), lifetime(0.22, 0.22), velocity((0, 0, 0), (0, 0, 0)), size((0.8, 0.8), (0.8, 0.8)), color((1, 1, 1, 1))],
+               [size_over_life((0, 0.4), (1, 1.2)), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Ring", 2, [position(), lifetime(0.35, 0.35), velocity((0, 0, 0), (0, 0, 0)), size((0.9, 0.9), (0.9, 0.9)), color(SPORE)],
+               [size_over_life((0, 0.3), (1, 1.3)), alpha_over_life((0, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Spores", 40, [position(kind=1, radius=0.1), lifetime(0.5, 0.9), velocity((0, 0.6, 0), (1.2, 0.6, 1.2), outward=1.4, kind=1, radius=0.1),
+                                 size((0.04, 0.04), (0.07, 0.07)), color(SPORE, SPORE_BLUE)],
+               [drag(2.0), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=28, space=WORLD),
+    ]
+
+def snooze_spores(t):
+    return [
+        system(t, "Puff", 12, [position(kind=1, radius=0.2), lifetime(0.8, 1.2), velocity((0, 0.25, 0), (0.4, 0.2, 0.4), outward=0.6, kind=1, radius=0.2),
+                               size((0.4, 0.4), (0.6, 0.6)), color((0.75, 0.65, 0.95, 0.55))],
+               [drag(1.5), size_over_life((0, 0.5), (1, 1.6)), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=10, space=WORLD, blend=ALPHA),
+        system(t, "Sparkles", 50, [position(kind=1, radius=0.4), lifetime(0.8, 1.3), velocity((0, 0.3, 0), (0.3, 0.3, 0.3)),
+                                   size((0.04, 0.04), (0.07, 0.07)), color(DROWSY, (1, 1, 1, 1))],
+               [drag(0.8), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=36, space=WORLD),
+    ]
+
+def spore_cloud(t):
+    return [
+        system(t, "Cloud", 16, [position(kind=1, radius=0.35), lifetime(1.0, 1.4), velocity((0, 0.2, 0), (0.5, 0.2, 0.5), outward=0.7, kind=1, radius=0.35),
+                                size((0.5, 0.5), (0.8, 0.8)), color((0.7, 0.82, 0.95, 0.6))],
+               [drag(1.6), size_over_life((0, 0.5), (1, 1.6)), alpha_over_life((0, 0), (0.15, 1), (0.7, 0.6), (1, 0))], texture=DOT, burst=12, space=WORLD, blend=ALPHA),
+        system(t, "Spores", 60, [position(kind=1, radius=0.5), lifetime(1.0, 1.5), velocity((0, 0.15, 0), (0.4, 0.2, 0.4)),
+                                 size((0.04, 0.04), (0.07, 0.07)), color(SPORE, SPORE_BLUE)],
+               [gravity(0.1), drag(1.2), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=45, space=WORLD),
+    ]
+
+def asleep(t):
+    """Looping over a sleeper's head: a Z every half second drifting up and to the side, growing,
+    tilting, fading; a faint lilac haze."""
+    return [
+        system(t, "Zs", 6, [position(kind=1, radius=0.05), lifetime(1.6, 1.8), velocity((0.14, 0.3, 0), (0.04, 0.04, 0.04)),
+                            size((0.08, 0.08), (0.08, 0.08)), color((1, 1, 1, 1)), rotation(-0.3, -0.1)],
+               [size_over_life((0, 0.3), (0.5, 0.55), (1, 0.75)), alpha_over_life((0, 0), (0.15, 1), (0.75, 1), (1, 0))],
+               texture=SNOOZE_Z, space=WORLD, rate=1.8, blend=ALPHA),
+        system(t, "Haze", 4, [position(), lifetime(1.4, 1.4), velocity((0, 0.05, 0), (0, 0, 0)), size((0.35, 0.35), (0.35, 0.35)), color((0.7, 0.6, 1.0, 0.25))],
+               [alpha_over_life((0, 0), (0.5, 1), (1, 0))], texture=DOT, rate=1.4),
+    ]
+
+def snooze(t):
+    """As a sleeper's turn passes: three Zs puffed up together and a soft lilac ring."""
+    return [
+        system(t, "Zs", 4, [position(kind=1, radius=0.12), lifetime(1.0, 1.2), velocity((0, 0.8, 0), (0.5, 0.2, 0.5)),
+                            size((0.06, 0.06), (0.09, 0.09)), color((1, 1, 1, 1)), rotation(-0.4, 0.2)],
+               [drag(1.2), size_over_life((0, 0.25), (0.3, 0.6), (1, 0.75)), alpha_over_life((0, 0), (0.1, 1), (0.7, 1), (1, 0))],
+               texture=SNOOZE_Z, burst=3, space=WORLD, blend=ALPHA),
+        system(t, "Ring", 2, [position(), lifetime(0.6, 0.6), velocity((0, 0, 0), (0, 0, 0)), size((0.9, 0.9), (0.9, 0.9)), color(DROWSY)],
+               [size_over_life((0, 0.3), (1, 1.4)), alpha_over_life((0, 0.8), (1, 0))], texture=RING, burst=1, space=WORLD),
+    ]
+
 def burn_tick(t):
     return [
         system(t, "Flames", 30, [position(kind=1, radius=0.22), lifetime(0.4, 0.7), velocity((0, 1.4, 0), (0.25, 0.4, 0.25)),
@@ -979,7 +1051,7 @@ def prefab(name, effect_guid, lifetime_class, seconds, raised=0.0, then=None):
 
 
 def main():
-    soft_dot(); write_claw(); write_bite()
+    soft_dot(); write_claw(); write_bite(); write_snooze()
     lifetime_class = {a["name"]: a["guid"] for a in assets()
                       if a["type"].endswith("BehaviorClassAsset")}.get("FxLifetime")
     if lifetime_class is None:
@@ -1026,6 +1098,11 @@ def main():
     prefab("FxRollHit", effect("ThistleRollHit", roll_hit), lifetime_class, 1.2)
     prefab("FxCurl", effect("ThistleCurl", curl_fx), lifetime_class, 1.2)
     prefab("FxQuillBurst", effect("ThistleQuillBurst", quill_burst_fx), lifetime_class, 1.4)
+    prefab("FxBonkHit", effect("PuffcapBonkHit", bonk_hit), lifetime_class, 1.2)
+    prefab("FxSnoozeSpores", effect("PuffcapSnoozeSpores", snooze_spores), lifetime_class, 1.6)
+    prefab("FxSporeCloud", effect("PuffcapSporeCloud", spore_cloud), lifetime_class, 1.8)
+    prefab("FxSnooze", effect("Snooze", snooze), lifetime_class, 1.4)
+    looping_prefab("FxAsleep", effect("Asleep", asleep))
     prefab("FxWaterBall", effect("RippleWaterBall", goo_blob(WATER, WATER_DARK)), lifetime_class, 3.0)
     prefab("FxWaterSplash", effect("RippleWaterSplash", goo_splat(WATER, WATER_DARK)), lifetime_class, 1.2)
     prefab("FxSoak", effect("RippleSoak", soak), lifetime_class, 1.8)

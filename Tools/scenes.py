@@ -66,11 +66,12 @@ TEST_UNITS = [
     ("Glimmer", "Glimmer", "medium", 0.66, ("", "")),
     ("Wisp", "Wisp", "medium", 0.66, ("", "")),
     ("Thistle", "Thistle", "medium", 0.66, ("", "")),
+    ("Puffcap", "Puffcap", "medium", 0.66, ("", "")),
 ]
 TEST_AT = ((-2.4, 0.0, 0.6), (2.4, 0.0, 0.6))
 
 # Where each fighter's plate hangs: just over its head (or its ears, gills or wings), in metres.
-PLATE_HEIGHT = {"Pip": 1.55, "Fennel": 1.6, "Bramble": 1.25, "Golem": 2.9, "Bat": 1.95, "Slime": 1.3, "Ripple": 1.5, "Ember": 1.45, "Elemental": 2.05, "Glimmer": 1.75, "Wisp": 1.65, "Thistle": 1.55}
+PLATE_HEIGHT = {"Pip": 1.55, "Fennel": 1.6, "Bramble": 1.25, "Golem": 2.9, "Bat": 1.95, "Slime": 1.3, "Ripple": 1.5, "Ember": 1.45, "Elemental": 2.05, "Glimmer": 1.75, "Wisp": 1.65, "Thistle": 1.55, "Puffcap": 1.4}
 
 # The animated models: their scale on the stage, their sockets, and the placeholder each stands in
 # for until it is imported (by variant).
@@ -83,6 +84,7 @@ ANIMATED = {
     "Fennel": {"scale": 1.5, "socket": "cast", "placeholder": {"": "Julius"}},
     "Ripple": {"scale": 1.5, "socket": "cast", "placeholder": {"": "SlimeBlue"}},
     "Ember": {"scale": 1.5, "socket": "cast", "placeholder": {"": "SlimeGreen"}},
+    "Puffcap": {"scale": 1.6, "socket": "cast", "placeholder": {"": "SlimeBlue"}},
     "Thistle": {"scale": 1.6, "socket": "cast", "placeholder": {"": "SlimeBlue"}},
     "Wisp": {"scale": 1.5, "socket": "cast", "placeholder": {"": "SlimeBlue"}},
     "Glimmer": {"scale": 1.5, "socket": "cast", "placeholder": {"": "SlimeBlue"}},

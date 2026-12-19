@@ -413,6 +413,11 @@ public sealed partial class BattleManager : SceneBehavior
                     m_fighters[d.Unit].ShowEffects(UnitOf(m_fighters[d.Unit]).Effects);
                     break;
 
+                case TurnSkipped skipped:
+                    m_fighters[skipped.Unit].SpawnAtHead(Moveset.FxSnooze);
+                    SetText("hint", m_fighters[skipped.Unit].Name + " is fast asleep!");
+                    break;
+
                 case TurnBarRaised r:
                     m_fighters[r.Unit].SpawnAt(Moveset.FxHaste);
                     break;
@@ -764,6 +769,12 @@ public sealed partial class BattleManager : SceneBehavior
                     string chance = (action.Chance < 1.0f)
                         ? (action.Chance * 100.0f).ToString("0", CultureInfo.InvariantCulture) + "% chance: "
                         : "";
+                    if (effect.Stat == Stat.Stun)
+                    {
+                        parts.Add(chance + "puts " + whom + " to sleep: it loses its next turn");
+                        break;
+                    }
+
                     if (effect.Stat == Stat.Taunt)
                     {
                         parts.Add("enemies must aim single attacks at " + whom + " for " + turns);
