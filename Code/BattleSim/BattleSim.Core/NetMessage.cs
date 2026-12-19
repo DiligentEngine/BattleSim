@@ -92,20 +92,14 @@ public sealed class NetMessage
     // error
     public string? Text { get; set; }
 
-    private static readonly JsonSerializerOptions s_json = new JsonSerializerOptions
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
-    };
-
-    public byte[] ToBytes() => JsonSerializer.SerializeToUtf8Bytes(this, s_json);
+    public byte[] ToBytes() => JsonSerializer.SerializeToUtf8Bytes(this, NetJson.Default.NetMessage);
 
     /// The message in `bytes`, or null when they are not one.
     public static NetMessage? Parse(System.ReadOnlySpan<byte> bytes)
     {
         try
         {
-            NetMessage? m = JsonSerializer.Deserialize<NetMessage>(bytes, s_json);
+            NetMessage? m = JsonSerializer.Deserialize(bytes, NetJson.Default.NetMessage);
             return string.IsNullOrEmpty(m?.Type) ? null : m;
         }
         catch (JsonException)
@@ -130,4 +124,13 @@ public sealed record NetProfile(string Id, string Name, int Wins, int Losses, st
         string clean = new string((name ?? "").Where(c => !char.IsControl(c)).ToArray()).Trim();
         return (clean.Length > MaxName) ? clean[..MaxName].TrimEnd() : clean;
     }
+}
+
+/// The messages' JSON, written at compile time: the web build (trimmed, its reflection-based JSON
+/// turned off) has no other way to read or write them.
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
+    DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault)]
+[JsonSerializable(typeof(NetMessage))]
+internal sealed partial class NetJson : JsonSerializerContext
+{
 }

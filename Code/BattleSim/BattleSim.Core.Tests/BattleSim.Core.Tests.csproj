@@ -7,6 +7,9 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <!-- As the web build: no reflection-based JSON, so a message type the source-generated
+         context (NetJson) misses fails here, not in the browser. -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
   </PropertyGroup>
 
   <ItemGroup>
