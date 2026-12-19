@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">0197105c-eca0-4e14-961b-6567df1e022d</string>
+	<string name="typeName">Diligent.Scenes.Resource.PrefabDocument</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16808521968715413185</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="name">FxSnoozeSpores</string>
+		</object>
+	</object>
+</root>

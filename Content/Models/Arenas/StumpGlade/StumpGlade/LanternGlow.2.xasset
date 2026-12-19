@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">4053da52-dbd6-48f2-8a12-ed8cf3318d31</string>
+	<string name="typeName">Diligent.Geometry.Pipeline.StaticMeshAsset</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">12794044361082307566</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="fileName"/>
+		</object>
+	</object>
+</root>

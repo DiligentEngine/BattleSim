@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">19cdcc24-11bf-46ae-9ae8-eb453ba93b6d</string>
+	<string name="typeName">Diligent.Scenes.Resource.PrefabDocument</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16808521968715413185</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="name">FxCrumble</string>
+		</object>
+	</object>
+</root>

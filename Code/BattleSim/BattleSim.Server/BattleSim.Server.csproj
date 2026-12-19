@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The battle server: a plain console program on the battle's rules (BattleSim.Core) alone, no
+       engine. Players connect over WebSocket (one JSON message per binary frame), are paired with
+       each other or with the server's AI, and the server plays each battle: it checks every
+       command, plays a turn the AI's way when its player runs out of time, and sends each command
+       played to both sides, whose own copies of the battle replay it.
+       Run it with dotnet run, giving a port and turn seconds as options (see Program.cs). -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BattleSim.Server</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../BattleSim.Core/BattleSim.Core.csproj" />
+  </ItemGroup>
+
+</Project>

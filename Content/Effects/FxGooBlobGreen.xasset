@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">30acf1e9-74e7-4d33-a6a9-355d1b58ffea</string>
+	<string name="typeName">Diligent.Scenes.Resource.PrefabDocument</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16808521968715413185</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="name">FxGooBlobGreen</string>
+		</object>
+	</object>
+</root>

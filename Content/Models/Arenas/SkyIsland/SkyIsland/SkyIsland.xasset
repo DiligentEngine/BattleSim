@@ -1,0 +1,551 @@
+<root>
+	<string name="guid">8468e5cd-7d45-466c-b3fe-b28b7a99b0b5</string>
+	<string name="typeName">Diligent.ModelImporter.ModelManifestAsset</string>
+	<string name="source">Models/Arenas/SkyIsland/SkyIsland/SkyIsland.glb</string>
+	<array name="dataVersions" count="1">
+		<u64 name="type">8403447224351198480</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="fileName">Models/Arenas/SkyIsland/SkyIsland/SkyIsland.glb</string>
+			<array name="dataVersions" count="1">
+				<u64 name="type">6498421922803685230</u64>
+				<u32 name="version">4</u32>
+			</array>
+			<object>
+				<array name="meshGuid" count="18">
+					<string>12bff28e-23f8-4bfb-bb7e-62267f4e0e10</string>
+					<string>815cb0b0-64e4-4c94-9891-a2a175de5ef9</string>
+					<string>4c4b4be3-7624-4303-a1b6-bd03002da2f8</string>
+					<string>85a12073-5215-463d-9759-49ed44240ef1</string>
+					<string>c4ee7edb-bbf4-4a24-ba9e-f16c38dafc66</string>
+					<string>de180321-8b8f-4082-ba33-6d87c606b039</string>
+					<string>c2cd28da-bb88-4f5c-913b-1cd6d2a3e411</string>
+					<string>5fe30db9-27c5-4d0c-98cf-b3109b24ffe5</string>
+					<string>24a0a676-65a3-4ae6-8678-1c281f90210d</string>
+					<string>4cfd84fc-52a7-4d45-b031-a231d0fa7ff8</string>
+					<string>ac32b7ce-9490-40d8-ac51-6e3f8673374f</string>
+					<string>69dcbee8-db3d-49c2-b2fe-f24237085561</string>
+					<string>9bfb079d-efbb-4ccb-ad44-50b7ebc2f724</string>
+					<string>d133edd0-dbd4-4144-868e-947744a6dc94</string>
+					<string>94ee8a89-ec19-4b39-8908-71a40917e398</string>
+					<string>85a465d6-ac3b-49d6-b9fa-0ce12c202607</string>
+					<string>62a1a649-8476-42d5-9737-49f55b7139b7</string>
+					<string>36550425-84da-42ea-8bac-2adde9abc37e</string>
+				</array>
+				<array name="meshSkinned" count="18">
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+					<bool>false</bool>
+				</array>
+				<array name="meshMaterial" count="18">
+					<i32>0</i32>
+					<i32>1</i32>
+					<i32>2</i32>
+					<i32>3</i32>
+					<i32>4</i32>
+					<i32>5</i32>
+					<i32>6</i32>
+					<i32>7</i32>
+					<i32>8</i32>
+					<i32>9</i32>
+					<i32>10</i32>
+					<i32>11</i32>
+					<i32>12</i32>
+					<i32>13</i32>
+					<i32>14</i32>
+					<i32>15</i32>
+					<i32>16</i32>
+					<i32>17</i32>
+				</array>
+				<array name="meshMaterialSlot" count="18">
+					<i32>0</i32>
+					<i32>1</i32>
+					<i32>2</i32>
+					<i32>3</i32>
+					<i32>4</i32>
+					<i32>5</i32>
+					<i32>6</i32>
+					<i32>7</i32>
+					<i32>8</i32>
+					<i32>9</i32>
+					<i32>10</i32>
+					<i32>11</i32>
+					<i32>12</i32>
+					<i32>13</i32>
+					<i32>14</i32>
+					<i32>15</i32>
+					<i32>16</i32>
+					<i32>17</i32>
+				</array>
+				<array name="meshSlotStart" count="18">
+					<i32>0</i32>
+					<i32>1</i32>
+					<i32>2</i32>
+					<i32>3</i32>
+					<i32>4</i32>
+					<i32>5</i32>
+					<i32>6</i32>
+					<i32>7</i32>
+					<i32>8</i32>
+					<i32>9</i32>
+					<i32>10</i32>
+					<i32>11</i32>
+					<i32>12</i32>
+					<i32>13</i32>
+					<i32>14</i32>
+					<i32>15</i32>
+					<i32>16</i32>
+					<i32>17</i32>
+				</array>
+				<array name="meshSlotCount" count="18">
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+					<i32>1</i32>
+				</array>
+				<array name="materialGuid" count="18">
+					<string>14816f81-6d3b-44bf-bff7-bcf49f31a2bd</string>
+					<string>6d4bd2cc-c164-4cb3-acf3-c3ed2c5575a7</string>
+					<string>85045091-17d4-4c6c-a448-7cedd23de57e</string>
+					<string>85c172e1-81d0-4167-87eb-bd3d01c6d8ec</string>
+					<string>0b2dfa5c-b8dd-4625-969e-5294b891350f</string>
+					<string>6ad2f984-f22b-42e3-98a9-662f518e7020</string>
+					<string>2d4689c0-8486-461c-b896-3caeeb959371</string>
+					<string>48ceacb5-a547-4e31-8b4c-799170b73287</string>
+					<string>7806f682-26ad-40af-b377-832162cc841e</string>
+					<string>9dd24550-89ea-4879-b998-7a78c6371126</string>
+					<string>b06e0efd-3859-441b-b3af-da78acd0de60</string>
+					<string>5f90d56b-d136-4202-a0ec-2198c16a22f6</string>
+					<string>baa7801a-73b0-4db6-99cf-e3ea302ee8d0</string>
+					<string>a1dff687-d82d-4bf4-ad92-a3d53fba93cf</string>
+					<string>71b5baed-92dc-4af6-9398-cefaebd983e9</string>
+					<string>1e89376c-4d5f-4fb8-8b20-e079d836a837</string>
+					<string>9303bef5-ee18-4ff2-8849-c7301a9bd13d</string>
+					<string>f609d101-457e-4e0e-9ac5-e3d4f4df24ce</string>
+				</array>
+				<array name="materialAlbedo" count="18">
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+					<string>00000000-0000-0000-0000-000000000000</string>
+				</array>
+				<array name="nodeName" count="18">
+					<string>Cloud.001</string>
+					<string>CloudShade</string>
+					<string>Crystal</string>
+					<string>CrystalDeep</string>
+					<string>FlowerPink</string>
+					<string>FlowerWhite</string>
+					<string>FlowerYellow</string>
+					<string>Foam</string>
+					<string>Gold</string>
+					<string>IslandGrass</string>
+					<string>IslandGrassDark</string>
+					<string>IslandRock</string>
+					<string>IslandRockDark</string>
+					<string>IslandSoil</string>
+					<string>RingEdge</string>
+					<string>RingHeart</string>
+					<string>RingStone</string>
+					<string>Waterfall</string>
+				</array>
+				<array name="nodeParent" count="18">
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+					<i32>-1</i32>
+				</array>
+				<array name="nodeTranslation" count="18">
+					<object>
+						<f32 name="x">-5.564521</f32>
+						<f32 name="y">-8.8</f32>
+						<f32 name="z">-4.864023</f32>
+					</object>
+					<object>
+						<f32 name="x">-9.514183</f32>
+						<f32 name="y">-3.713765</f32>
+						<f32 name="z">-2.7712462</f32>
+					</object>
+					<object>
+						<f32 name="x">-5.6606107</f32>
+						<f32 name="y">0.69674224</f32>
+						<f32 name="z">-4.709147</f32>
+					</object>
+					<object>
+						<f32 name="x">-5.285264</f32>
+						<f32 name="y">1.1678808</f32>
+						<f32 name="z">-4.2415166</f32>
+					</object>
+					<object>
+						<f32 name="x">-4.410469</f32>
+						<f32 name="y">0.22</f32>
+						<f32 name="z">-3.3158083</f32>
+					</object>
+					<object>
+						<f32 name="x">2.2670536</f32>
+						<f32 name="y">0.22</f32>
+						<f32 name="z">-4.572633</f32>
+					</object>
+					<object>
+						<f32 name="x">-6.168069</f32>
+						<f32 name="y">0.22</f32>
+						<f32 name="z">-2.139318</f32>
+					</object>
+					<object>
+						<f32 name="x">-5.4817133</f32>
+						<f32 name="y">-0.05</f32>
+						<f32 name="z">-4.533286</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">-0.175</f32>
+						<f32 name="z">-0.6</f32>
+					</object>
+					<object>
+						<f32 name="x">6.5170965</f32>
+						<f32 name="y">0.12</f32>
+						<f32 name="z">-0.98087084</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">-3.9</f32>
+						<f32 name="z">-0.6</f32>
+					</object>
+					<object>
+						<f32 name="x">2.4</f32>
+						<f32 name="y">-3</f32>
+						<f32 name="z">-1.2</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">-0.62</f32>
+						<f32 name="z">-0.6</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">-0.005</f32>
+						<f32 name="z">0</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+					</object>
+					<object>
+						<f32 name="x">-5.780667</f32>
+						<f32 name="y">-4.55</f32>
+						<f32 name="z">-4.2600613</f32>
+					</object>
+				</array>
+				<array name="nodeRotation" count="18">
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+					<object>
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+						<f32 name="w">1</f32>
+					</object>
+				</array>
+				<array name="nodeScale" count="18">
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+					<object>
+						<f32 name="x">1</f32>
+						<f32 name="y">1</f32>
+						<f32 name="z">1</f32>
+					</object>
+				</array>
+				<array name="nodeMesh" count="18">
+					<i32>0</i32>
+					<i32>1</i32>
+					<i32>2</i32>
+					<i32>3</i32>
+					<i32>4</i32>
+					<i32>5</i32>
+					<i32>6</i32>
+					<i32>7</i32>
+					<i32>8</i32>
+					<i32>9</i32>
+					<i32>10</i32>
+					<i32>11</i32>
+					<i32>12</i32>
+					<i32>13</i32>
+					<i32>14</i32>
+					<i32>15</i32>
+					<i32>16</i32>
+					<i32>17</i32>
+				</array>
+				<string name="skeletonGuid">00000000-0000-0000-0000-000000000000</string>
+				<array name="animationGuid" count="0"/>
+				<object name="boundsMin">
+					<f32 name="x">-16.64448</f32>
+					<f32 name="y">-8.529889</f32>
+					<f32 name="z">-14.928524</f32>
+				</object>
+				<object name="boundsMax">
+					<f32 name="x">33.51956</f32>
+					<f32 name="y">14.94098</f32>
+					<f32 name="z">12.133696</f32>
+				</object>
+				<i32 name="skeletonParentNode">-2</i32>
+				<array name="extraContributor" count="0"/>
+				<array name="extraMesh" count="0"/>
+				<array name="extraGuid" count="0"/>
+			</object>
+			<array name="entries" count="0"/>
+		</object>
+	</object>
+</root>

@@ -1,0 +1,191 @@
+<root>
+	<string name="guid">1d0fe152-20fb-4624-ab65-ce8c91ba65c1</string>
+	<string name="typeName">Diligent.Sequencing.Pipeline.SequenceAsset</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">10074549628473381378</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<array name="dataVersions" count="1">
+				<u64 name="type">10074549628473381378</u64>
+				<u32 name="version">1</u32>
+			</array>
+			<string name="fileName"/>
+			<f32 name="duration">1.1</f32>
+			<f32 name="frameRate">30</f32>
+			<array name="bindings" count="2">
+				<string>Shot</string>
+				<string>Lens</string>
+			</array>
+			<array name="markerTime" count="0"/>
+			<array name="markerName" count="0"/>
+			<array name="markerHold" count="0"/>
+			<array name="tracks" count="3">
+				<object>
+					<string name="type">Diligent.Sequencing.PropertySequenceTrack</string>
+					<string name="name"/>
+					<i32 name="binding">0</i32>
+					<bool name="muted">false</bool>
+					<string name="source">component</string>
+					<string name="target">Transform</string>
+					<string name="path">Position</string>
+					<u8 name="kind">1</u8>
+					<array name="keyCount" count="4">
+						<u32>0</u32>
+						<u32>0</u32>
+						<u32>4</u32>
+						<u32>0</u32>
+					</array>
+					<array name="keyTime" count="4">
+						<f32>0</f32>
+						<f32>0.12</f32>
+						<f32>0.6</f32>
+						<f32>1.1</f32>
+					</array>
+					<array name="keyValue" count="4">
+						<f32>0</f32>
+						<f32>-1.6</f32>
+						<f32>-1.8</f32>
+						<f32>0</f32>
+					</array>
+					<array name="keyTangentIn" count="4">
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+					</array>
+					<array name="keyTangentOut" count="4">
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+					</array>
+					<array name="keyInterpolation" count="4">
+						<u8>2</u8>
+						<u8>2</u8>
+						<u8>2</u8>
+						<u8>2</u8>
+					</array>
+					<array name="keyTangentMode" count="4">
+						<u8>3</u8>
+						<u8>3</u8>
+						<u8>3</u8>
+						<u8>3</u8>
+					</array>
+					<array name="quatTime" count="0"/>
+					<array name="quatValue" count="0"/>
+				</object>
+				<object>
+					<string name="type">Diligent.Sequencing.PropertySequenceTrack</string>
+					<string name="name"/>
+					<i32 name="binding">0</i32>
+					<bool name="muted">false</bool>
+					<string name="source">component</string>
+					<string name="target">Transform</string>
+					<string name="path">Rotation</string>
+					<u8 name="kind">2</u8>
+					<array name="keyCount" count="4">
+						<u32>0</u32>
+						<u32>0</u32>
+						<u32>0</u32>
+						<u32>0</u32>
+					</array>
+					<array name="keyTime" count="0"/>
+					<array name="keyValue" count="0"/>
+					<array name="keyTangentIn" count="0"/>
+					<array name="keyTangentOut" count="0"/>
+					<array name="keyInterpolation" count="0"/>
+					<array name="keyTangentMode" count="0"/>
+					<array name="quatTime" count="4">
+						<f32>0</f32>
+						<f32>0.12</f32>
+						<f32>0.6</f32>
+						<f32>1.1</f32>
+					</array>
+					<array name="quatValue" count="4">
+						<object>
+							<f32 name="x">0</f32>
+							<f32 name="y">0</f32>
+							<f32 name="z">0</f32>
+							<f32 name="w">1</f32>
+						</object>
+						<object>
+							<f32 name="x">0</f32>
+							<f32 name="y">0</f32>
+							<f32 name="z">0</f32>
+							<f32 name="w">1</f32>
+						</object>
+						<object>
+							<f32 name="x">0</f32>
+							<f32 name="y">0</f32>
+							<f32 name="z">0</f32>
+							<f32 name="w">1</f32>
+						</object>
+						<object>
+							<f32 name="x">0</f32>
+							<f32 name="y">0</f32>
+							<f32 name="z">0</f32>
+							<f32 name="w">1</f32>
+						</object>
+					</array>
+				</object>
+				<object>
+					<string name="type">Diligent.Sequencing.PropertySequenceTrack</string>
+					<string name="name"/>
+					<i32 name="binding">1</i32>
+					<bool name="muted">false</bool>
+					<string name="source">component</string>
+					<string name="target">CameraComponent</string>
+					<string name="path">FovYRadians</string>
+					<u8 name="kind">0</u8>
+					<array name="keyCount" count="4">
+						<u32>4</u32>
+						<u32>0</u32>
+						<u32>0</u32>
+						<u32>0</u32>
+					</array>
+					<array name="keyTime" count="4">
+						<f32>0</f32>
+						<f32>0.12</f32>
+						<f32>0.6</f32>
+						<f32>1.1</f32>
+					</array>
+					<array name="keyValue" count="4">
+						<f32>0.80285144</f32>
+						<f32>0.6743952</f32>
+						<f32>0.6583382</f32>
+						<f32>0.80285144</f32>
+					</array>
+					<array name="keyTangentIn" count="4">
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+					</array>
+					<array name="keyTangentOut" count="4">
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+						<f32>0</f32>
+					</array>
+					<array name="keyInterpolation" count="4">
+						<u8>2</u8>
+						<u8>2</u8>
+						<u8>2</u8>
+						<u8>2</u8>
+					</array>
+					<array name="keyTangentMode" count="4">
+						<u8>3</u8>
+						<u8>3</u8>
+						<u8>3</u8>
+						<u8>3</u8>
+					</array>
+					<array name="quatTime" count="0"/>
+					<array name="quatValue" count="0"/>
+				</object>
+			</array>
+		</object>
+	</object>
+</root>

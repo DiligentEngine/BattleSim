@@ -1,0 +1,14 @@
+<root>
+	<string name="guid">4f063c57-2a46-438d-90b3-6db2038d69bb</string>
+	<string name="typeName">Diligent.Scenes.Resource.PrefabDocument</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16808521968715413185</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="name">FxScreech</string>
+		</object>
+	</object>
+</root>

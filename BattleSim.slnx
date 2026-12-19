@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/BattleSim/">
+    <Project Path="Code/BattleSim/BattleSim.Core/BattleSim.Core.csproj" />
+    <Project Path="Code/BattleSim/BattleSim.Core.Tests/BattleSim.Core.Tests.csproj" />
+    <Project Path="Code/BattleSim/BattleSim.Engine/BattleSim.Engine.csproj" />
+    <Project Path="Code/BattleSim/BattleSim.Server/BattleSim.Server.csproj" />
+    <Project Path="Code/BattleSim/BattleSim.Server.Tests/BattleSim.Server.Tests.csproj" />
+  </Folder>
+</Solution>

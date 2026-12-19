@@ -1,0 +1,78 @@
+<!-- The battle's HUD (BattleManager fills it), kept to the edges so the arena has the screen: one
+     small line at the top saying whose turn it is and what to do; Speed and Auto as small square
+     buttons at the bottom left; on a player's turn, the acting fighter's skills as square icon
+     tiles at the bottom right (a cooling one dimmed, the turns it needs on it), and over them, as
+     a skill is pointed at or clicked, a tooltip with its name, what it does and its terms. It lies
+     over the stage and takes no pointer itself but on its buttons and tiles, so clicks on the
+     fighters go through. Back (top left) returns to the title. In the test scene a panel under it
+     picks your unit and its target from the roster (BattleManager fills the names, hides the
+     spare buttons). -->
+<Screen class="hud-screen" blocks="false" back="none">
+  <Panel class="hud">
+    <Panel class="hud-top">
+      <Label id="turn-label" class="turn-label" text="Battle start!"/>
+      <Label id="hint" class="hint" text=""/>
+    </Panel>
+    <Panel class="hud-back">
+      <Button id="back" class="option" text=""/>
+    </Panel>
+    <Panel id="test-panel" class="test-panel">
+      <Label class="test-head" text="Your unit"/>
+      <Panel class="test-list">
+          <Button id="mine-0" class="pick" text=""/>
+          <Button id="mine-1" class="pick" text=""/>
+          <Button id="mine-2" class="pick" text=""/>
+          <Button id="mine-3" class="pick" text=""/>
+          <Button id="mine-4" class="pick" text=""/>
+          <Button id="mine-5" class="pick" text=""/>
+          <Button id="mine-6" class="pick" text=""/>
+          <Button id="mine-7" class="pick" text=""/>
+          <Button id="mine-8" class="pick" text=""/>
+          <Button id="mine-9" class="pick" text=""/>
+          <Button id="mine-10" class="pick" text=""/>
+          <Button id="mine-11" class="pick" text=""/>
+          <Button id="mine-12" class="pick" text=""/>
+          <Button id="mine-13" class="pick" text=""/>
+          <Button id="mine-14" class="pick" text=""/>
+          <Button id="mine-15" class="pick" text=""/>
+      </Panel>
+      <Label class="test-head" text="Target"/>
+      <Panel class="test-list">
+          <Button id="target-0" class="pick" text=""/>
+          <Button id="target-1" class="pick" text=""/>
+          <Button id="target-2" class="pick" text=""/>
+          <Button id="target-3" class="pick" text=""/>
+          <Button id="target-4" class="pick" text=""/>
+          <Button id="target-5" class="pick" text=""/>
+          <Button id="target-6" class="pick" text=""/>
+          <Button id="target-7" class="pick" text=""/>
+          <Button id="target-8" class="pick" text=""/>
+          <Button id="target-9" class="pick" text=""/>
+          <Button id="target-10" class="pick" text=""/>
+          <Button id="target-11" class="pick" text=""/>
+          <Button id="target-12" class="pick" text=""/>
+          <Button id="target-13" class="pick" text=""/>
+          <Button id="target-14" class="pick" text=""/>
+          <Button id="target-15" class="pick" text=""/>
+      </Panel>
+    </Panel>
+    <Panel class="hud-options">
+      <Button id="speed" class="option" text="1x"/>
+      <Button id="auto" class="option auto" text=""/>
+    </Panel>
+    <Panel id="skills" class="skills">
+      <Panel id="skill-tip" class="skill-tip">
+        <Label id="tip-name" class="tip-name" text=""/>
+        <Panel class="tip-rule"/>
+        <Label id="tip-desc" class="tip-desc" text=""/>
+        <Label id="tip-terms" class="tip-terms" text=""/>
+      </Panel>
+      <Panel class="skill-row">
+        <Panel id="skill-0" class="skill"><Image id="skill-icon-0" class="skill-icon"/><Label id="skill-cd-0" class="skill-cd" text=""/></Panel>
+        <Panel id="skill-1" class="skill"><Image id="skill-icon-1" class="skill-icon"/><Label id="skill-cd-1" class="skill-cd" text=""/></Panel>
+        <Panel id="skill-2" class="skill"><Image id="skill-icon-2" class="skill-icon"/><Label id="skill-cd-2" class="skill-cd" text=""/></Panel>
+        <Panel id="skill-3" class="skill"><Image id="skill-icon-3" class="skill-icon"/><Label id="skill-cd-3" class="skill-cd" text=""/></Panel>
+      </Panel>
+    </Panel>
+  </Panel>
+</Screen>

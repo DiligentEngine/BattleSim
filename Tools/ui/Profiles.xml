@@ -1,0 +1,26 @@
+<!-- The profile screen (BattleSimGame), between Online on the title and the Online scene: the
+     profiles this game keeps for the battle server, the last played first, each a button that
+     plays as it; New profile shows the name field, which is all there is when none are kept yet.
+     Play registers the name on the server as a new profile. Back returns to the title. -->
+<Screen class="pops title-screen" back="none" nav-default="back-btn">
+  <Panel class="title">
+    <Label class="title-name profiles-name" text="Online"/>
+    <Label id="profiles-lead" class="title-sub" text="Play as"/>
+    <Panel id="profile-list" class="profile-list">
+      <Button id="profile-0" class="menu-btn profile-btn" text=""/>
+      <Button id="profile-1" class="menu-btn profile-btn" text=""/>
+      <Button id="profile-2" class="menu-btn profile-btn" text=""/>
+      <Button id="profile-3" class="menu-btn profile-btn" text=""/>
+      <Button id="profile-4" class="menu-btn profile-btn" text=""/>
+    </Panel>
+    <Panel id="name-panel" class="name-panel">
+      <TextField id="name-field" class="name-field" placeholder="your name"/>
+      <Button id="create-btn" class="menu-btn go" text="Play"/>
+    </Panel>
+    <Panel class="menu">
+      <Button id="back-btn" class="menu-btn" text="Back"/>
+      <Button id="new-btn" class="menu-btn" text="New profile"/>
+    </Panel>
+    <Label id="profiles-help" class="title-help" text=""/>
+  </Panel>
+</Screen>

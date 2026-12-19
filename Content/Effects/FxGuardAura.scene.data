@@ -1,0 +1,50 @@
+<root>
+	<u32 name="magic">3586350318</u32>
+	<u32 name="version">3</u32>
+	<string name="name">FxGuardAura</string>
+	<array name="entities" count="1">
+		<string name="id">3e51532b-f8ec-5aab-8caa-8e8999e742b8</string>
+		<string name="name">FxGuardAura</string>
+		<u8 name="active">1</u8>
+		<string name="parent">00000000-0000-0000-0000-000000000000</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+	</array>
+	<array name="components" count="1">
+		<object>
+			<string name="owner">3e51532b-f8ec-5aab-8caa-8e8999e742b8</string>
+			<string name="type">particle_effect</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16394791849041494097</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<string name="effect">a0ebf49b-f26a-4d22-b8e3-95b28090ea2e</string>
+				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
+				<string name="material">00000000-0000-0000-0000-000000000000</string>
+				<f32 name="meshScale">1</f32>
+				<f32 name="lightIntensity">4</f32>
+				<f32 name="lightRange">4</f32>
+				<bool name="visible">true</bool>
+				<bool name="autoPlay">true</bool>
+			</object>
+		</object>
+	</array>
+	<array name="systemSettings" count="0"/>
+	<u8 name="prefabMode">4</u8>
+	<array name="prefabInstances" count="0"/>
+</root>

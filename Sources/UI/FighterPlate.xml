@@ -1,0 +1,25 @@
+<!-- The compact bar over a fighter (Fighter fills it; the original's BattleCardUI): hung by its foot
+     over the fighter's head, the same size at any distance. From the top: the damage number that
+     rises as it is hit; its name and hit points (shown while it acts or is pointed at, their room
+     kept so nothing moves); its statuses (icons with the turns they have left, their room kept);
+     then the bar itself: a round badge with its role, the hit point bar and the turn bar under it.
+     A click on a fighter is the battle's (the ray under the pointer), not the plate's. -->
+<Panel class="plate">
+  <Label id="dmg" class="dmg" text=""/>
+  <Panel class="plate-info">
+    <Label id="name" class="plate-name" text="Fighter"/>
+    <Label id="hp-text" class="hp-text" text=""/>
+  </Panel>
+  <Panel class="status-row">
+    <Panel id="status-0" class="status"><Image id="status-icon-0" class="status-icon"/><Label id="status-n-0" class="status-n" text=""/></Panel>
+    <Panel id="status-1" class="status"><Image id="status-icon-1" class="status-icon"/><Label id="status-n-1" class="status-n" text=""/></Panel>
+    <Panel id="status-2" class="status"><Image id="status-icon-2" class="status-icon"/><Label id="status-n-2" class="status-n" text=""/></Panel>
+  </Panel>
+  <Panel class="bar-row">
+    <Panel class="badge"><Image id="badge" class="badge-icon"/></Panel>
+    <Panel class="bars">
+      <ProgressBar id="hp" class="hp-bar" value="1"/>
+      <ProgressBar id="turn" class="turn-bar" value="0"/>
+    </Panel>
+  </Panel>
+</Panel>

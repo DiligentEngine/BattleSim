@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The battle server tested over real sockets on this machine: players joining, matched with
+       each other or the AI, whole battles replayed on the players' own copies (their fingerprints
+       checked after every command), the turn timer, refused commands and players leaving.
+       xunit v3, as the Core's tests: dotnet test here. -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="1.1.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../BattleSim.Server/BattleSim.Server.csproj" />
+  </ItemGroup>
+
+</Project>
