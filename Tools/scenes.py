@@ -91,13 +91,18 @@ ANIMATED = {
     "Elemental": {"scale": 1.6, "socket": "cast",
                   "placeholder": {"Fire": "SlimeGreen", "Water": "SlimeBlue", "Earth": "SlimeGreen", "Air": "SlimeBlue"}},
 }
-FACING = {0: 62.0, 1: -62.0}  # the player's face +X (toward the enemy), turned a little to the camera
+# The teams face each other square: yours +X, the enemy's -X (the camera's slant does the rest).
+FACING = {0: float(os.environ.get("BATTLESIM_FACE_PLAYER", "90")), 1: float(os.environ.get("BATTLESIM_FACE_ENEMY", "-90"))}
 # The rows zigzag (the middle fighter wider out), so a front fighter's plate does not hide the one
 # behind it.
 
 CAMERA_POS = (0.0, 4.6, 9.6)
 CAMERA_LOOK = (0.0, 0.9, 0.2)
 FOV = math.radians(46.0)
+# The camera turned about the arena's middle toward your side (negative: from behind your left), so
+# the field runs away from you on a slant, the teams squared off across it, rather than straight
+# across the screen. BATTLESIM_CAMERA_YAW for a try.
+CAMERA_YAW = float(os.environ.get("BATTLESIM_CAMERA_YAW", "-40"))
 DIRECTIONAL, POINT = 0, 1
 RIM_STONES = 36
 # The arenas arenas.py imports (Blender models; see its docstring), in the order they are listed,
@@ -139,10 +144,15 @@ class Stage:
         left on; the battle picks its own at its start), or the primitive stage when none is
         imported."""
         d = self.d
-        # The camera, pitched down at the middle of the arena.
+        # The camera on a rig: CameraRig at the middle of the arena, turned CAMERA_YAW, and the
+        # camera under it, back and up, pitched down at the rig. Turning or moving the rig (or the
+        # camera under it) frames a moment of the battle; the battle's camera puts it back.
         dy = CAMERA_POS[1] - CAMERA_LOOK[1]
         dz = CAMERA_POS[2] - CAMERA_LOOK[2]
-        cam = d.entity("Camera", CAMERA_POS, pitch(-math.degrees(math.atan2(dy, dz))))
+        # CameraShot between them, the identity at rest, is what a shot's sequence moves (shots.py).
+        rig = d.entity("CameraRig", CAMERA_LOOK, yaw(CAMERA_YAW))
+        shot = d.entity("CameraShot", parent=rig)
+        cam = d.entity("Camera", (0.0, dy, dz), pitch(-math.degrees(math.atan2(dy, dz))), parent=shot)
         d.add(cam, "camera", fovYRadians=FOV, aspect=16.0 / 9.0, nearZ=0.1, farZ=200.0)
         # The sun: from the front left, low enough for long shadows.
         sun = d.entity("Sun", (0.0, 10.0, 0.0), qmul(yaw(-140.0), pitch(-48.0)))

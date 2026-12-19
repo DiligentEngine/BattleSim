@@ -32,6 +32,12 @@ IDS = {
     "BattleManager.cs": {
         "HudDoc": ("GuiDocumentAsset", "Hud"),
     },
+    # The battle camera's shots (shots.py).
+    "BattleCamera.cs": {
+        "ShotImpact": ("SequenceAsset", "ShotImpact"),
+        "ShotKnockout": ("SequenceAsset", "ShotKnockout"),
+        "ShotSweep": ("SequenceAsset", "ShotSweep"),
+    },
     # The animated fighters' clips (units.py imports them, one group per model) and the attack
     # effects' prefabs (effects.py).
     # The skill and status icons (icons.py), as the GUI's Image and Button take a texture: "{id}".

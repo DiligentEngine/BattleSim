@@ -106,6 +106,9 @@ public sealed partial class Fighter : EntityBehavior
     /// Its unit in the battle (Battle.Units), which decides everything it shows.
     public int UnitId { get; set; } = -1;
 
+    /// The battle's camera, which a slam shakes (its BattleManager's; none on the title's stage).
+    public BattleCamera? Camera { get; set; }
+
     public bool IsDead => Hp <= 0;
 
     /// An attack, a hit or a death still playing.

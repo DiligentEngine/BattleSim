@@ -279,7 +279,7 @@ public sealed partial class Fighter
 
                     if (m_move.Shake > 0.0f)
                     {
-                        StartShake(scene, SlamShake * m_move.Shake);
+                        Camera?.Shake(scene, SlamShake * m_move.Shake);
                     }
                 }
 
@@ -488,7 +488,6 @@ public sealed partial class Fighter
         }
 
         Fly(scene, deltaTime);
-        Shake(scene, deltaTime);
 
         if (m_hitClip >= 0.0f)
         {
@@ -565,53 +564,6 @@ public sealed partial class Fighter
     // A heavy landing shakes the camera: a jolt that dies away (its strength in metres), the
     // camera put back where it was at the end.
     private const float SlamShake = 0.16f;
-    private const float ShakeTime = 0.45f;
-    private const float ShakeRate = 38.0f;
-
-    private EntityHandle m_shakeCamera = EntityHandle.Invalid;
-    private Float3 m_shakeHome;
-    private float m_shakeTime = -1.0f;
-    private float m_shakeStrength;
-
-    private void StartShake(Scene scene, float strength)
-    {
-        if (m_shakeTime < 0.0f)
-        {
-            m_shakeCamera = scene.FindEntityByName("Camera");
-            if (!m_shakeCamera.IsAssigned)
-            {
-                return;
-            }
-
-            m_shakeHome = scene.GetWorldPosition(m_shakeCamera); // the camera has no parent: its local position
-        }
-
-        m_shakeTime = 0.0f;
-        m_shakeStrength = strength;
-    }
-
-    private void Shake(Scene scene, float deltaTime)
-    {
-        if ((m_shakeTime < 0.0f) || !m_shakeCamera.IsAssigned || !scene.IsValid(m_shakeCamera))
-        {
-            return;
-        }
-
-        m_shakeTime += deltaTime;
-        if (m_shakeTime >= ShakeTime)
-        {
-            scene.SetLocalPosition(m_shakeCamera, m_shakeHome);
-            m_shakeTime = -1.0f;
-            return;
-        }
-
-        // Decaying, mostly vertical (a ground quake), two unrelated rates so it does not read as a wobble.
-        float fall = 1.0f - (m_shakeTime / ShakeTime);
-        float a = m_shakeStrength * fall * fall;
-        float x = MathF.Sin(m_shakeTime * ShakeRate * 1.3f) * 0.5f;
-        float y = MathF.Sin((m_shakeTime * ShakeRate) + 1.7f);
-        scene.SetLocalPosition(m_shakeCamera, m_shakeHome + new Float3(x * a, y * a, 0.0f));
-    }
 
     // ---- the beam ----
 

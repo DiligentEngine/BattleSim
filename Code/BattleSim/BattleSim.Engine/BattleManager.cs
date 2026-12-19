@@ -156,6 +156,11 @@ public sealed partial class BattleManager : SceneBehavior
     public override void OnStop()
     {
         StopOnline();
+        if (Scene is Scene stopping)
+        {
+            m_camera.Stop(stopping);
+        }
+
         if ((m_hud != null) && ReferenceEquals(Gui?.Screens?.Top, m_hud))
         {
             _ = Gui?.Screens?.Pop();
@@ -164,6 +169,16 @@ public sealed partial class BattleManager : SceneBehavior
 
     public override void OnUpdate(float deltaTime)
     {
+        if (Scene is Scene here)
+        {
+            foreach (Fighter f in Fighter.In(here))
+            {
+                f.Camera = m_camera;
+            }
+
+            m_camera.Update(here, deltaTime);
+        }
+
         if (!m_tipHovered && (m_tipUntil > 0) && (Environment.TickCount64 >= m_tipUntil))
         {
             ShowTip(-1);
@@ -305,6 +320,47 @@ public sealed partial class BattleManager : SceneBehavior
 
     private BattleUnit UnitOf(Fighter f) => m_battle!.Unit(f.UnitId);
 
+    /// This scene's camera: its shots and its shake.
+    private readonly BattleCamera m_camera = new BattleCamera();
+
+    /// A hit worth a push in: at least this share of the struck fighter's most HP.
+    private const float HeavyHit = 0.25f;
+
+    /// A moment of what just landed, framed: a fighter going down, else the heaviest hit when it
+    /// is heavy, else a move that struck a whole team.
+    private void FrameMoment(List<BattleEvent> events)
+    {
+        if (Scene is not Scene scene)
+        {
+            return;
+        }
+
+        if (events.OfType<Died>().FirstOrDefault() is Died died)
+        {
+            _ = m_camera.Play(scene, BattleCamera.Shot.Knockout, scene.GetWorldPosition(m_fighters[died.Unit].Entity));
+            return;
+        }
+
+        Damaged? heaviest = events.OfType<Damaged>().OrderByDescending(d => d.Amount).FirstOrDefault();
+        if ((heaviest != null) && (heaviest.Amount >= HeavyHit * UnitOf(m_fighters[heaviest.Unit]).MaxHp))
+        {
+            _ = m_camera.Play(scene, BattleCamera.Shot.Impact, scene.GetWorldPosition(m_fighters[heaviest.Unit].Entity));
+            return;
+        }
+
+        if ((events.OfType<SkillUsed>().FirstOrDefault() is SkillUsed used) && (used.Targets.Count >= 2)
+            && events.OfType<Damaged>().Any())
+        {
+            Float3 middle = default;
+            foreach (int id in used.Targets)
+            {
+                middle += scene.GetWorldPosition(m_fighters[id].Entity);
+            }
+
+            _ = m_camera.Play(scene, BattleCamera.Shot.Sweep, middle * (1.0f / used.Targets.Count));
+        }
+    }
+
     private IEnumerable<Fighter> Living(int team) =>
         m_fighters.Where(f => (f.Team == team) && !UnitOf(f).IsDead);
 
@@ -439,6 +495,7 @@ public sealed partial class BattleManager : SceneBehavior
     /// The battle's events on the fighters: hits, heals, effects (deaths are hits to nought).
     private void Show(List<BattleEvent> events)
     {
+        FrameMoment(events);
         foreach (BattleEvent e in events)
         {
             switch (e)
