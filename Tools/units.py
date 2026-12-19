@@ -282,6 +282,30 @@ MODELS = {
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },
     },
+    "Thistle": {
+        "toon": {
+            "Thistle_Quill": ((0.254, 0.144, 0.084), (0.147, 0.078, 0.044)),
+            "Thistle_Tip": ((0.694, 0.546, 0.376), (0.479, 0.342, 0.209)),
+            "Thistle_Face": ((0.922, 0.723, 0.479), (0.768, 0.521, 0.27)),
+            "Thistle_Flower": ((0.479, 0.254, 0.745), (0.27, 0.122, 0.521)),
+            "Thistle_Leaf": ((0.202, 0.597, 0.147), (0.078, 0.342, 0.063)),
+            "Thistle_Eye": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+            "Thistle_Nose": ((0.023, 0.014, 0.021), (0.014, 0.01, 0.018)),
+        },
+        "textured": [],
+        "unlit": {"Thistle_Glint": (1.0, 1.0, 1.0, 1.0), "Thistle_Blush": (0.913, 0.323, 0.392, 1.0), "Thistle_Mouth": (0.014, 0.01, 0.018, 1.0), "Thistle_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 18)]),
+            "Roll": (False, [("windup", 6), ("hit", 14), ("recovered", 22)]),
+            "CurlUp": (False, [("windup", 8), ("shell", 16), ("recovered", 30)]),
+            "QuillBurst": (False, [("windup", 12), ("hit", 18), ("recovered", 30)]),
+            "Die": (False, [("hit_ground", 20), ("settled", 36)]),
+            "Celebrate": (True, [("jump", 4), ("land", 16)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
     # Rock Throw's projectile: the Golem's right fist on its own (exported beside the Golem).
     "GolemFist": {
         "dir": "Golem",

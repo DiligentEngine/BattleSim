@@ -262,8 +262,27 @@ public sealed class Battle
 
     /// Whether `skill` of `actor`'s may be aimed at `target`: itself for a skill on its user, else a
     /// living enemy.
-    public static bool CanAim(BattleUnit actor, Skill skill, BattleUnit target) =>
-        !target.IsDead && ((skill.Target == SkillTarget.Self) ? (target.Id == actor.Id) : (target.Team != actor.Team));
+    public bool CanAim(BattleUnit actor, Skill skill, BattleUnit target)
+    {
+        if (target.IsDead)
+        {
+            return false;
+        }
+
+        if (skill.Target == SkillTarget.Self)
+        {
+            return target.Id == actor.Id;
+        }
+
+        if (target.Team == actor.Team)
+        {
+            return false;
+        }
+
+        // A single-target skill must go to a taunting enemy while one lives.
+        return (skill.Target != SkillTarget.SingleEnemy) || target.Taunts
+            || !Enemies(actor).Any(u => u.Taunts);
+    }
 
     /// Plays `command` (which Check must pass): what happened, the skill's use first.
     public List<BattleEvent> Apply(TurnCommand command)

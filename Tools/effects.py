@@ -865,6 +865,49 @@ def mending_tick(t):
                [alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, burst=18, space=WORLD),
     ]
 
+# Thistle's: Roll's hit (dust kicked up and quill flecks), Curl Up on itself (quills flaring in a
+# ring and a red pulse: the taunt), Quill Burst on each enemy (a spray of quills streaking into it,
+# a puff where they stick).
+QUILL_BROWN = (0.55, 0.4, 0.3, 1.0); QUILL_PALE = (0.95, 0.85, 0.7, 1.0); TAUNT_RED = (1.0, 0.35, 0.25, 1.0)
+
+def roll_hit(t):
+    return [
+        system(t, "Dust", 12, [position(kind=1, radius=0.15), lifetime(0.5, 0.8), velocity((0, 0.4, 0), (0.8, 0.3, 0.8), outward=1.0, kind=1, radius=0.15),
+                               size((0.3, 0.3), (0.5, 0.5)), color((0.75, 0.65, 0.5, 0.7))],
+               [drag(2.0), size_over_life((0, 0.5), (1, 1.4)), alpha_over_life((0, 0), (0.15, 1), (1, 0))], texture=DOT, burst=10, space=WORLD, blend=ALPHA),
+        system(t, "Flecks", 40, [position(kind=1, radius=0.1), lifetime(0.35, 0.6), velocity((0, 1.0, 0), (1.8, 1.0, 1.8), outward=2.0, kind=1, radius=0.1),
+                                 size((0.05, 0.05), (0.08, 0.08)), color(QUILL_BROWN, QUILL_PALE)],
+               [gravity(1.5), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, burst=26, space=WORLD),
+        system(t, "Flash", 2, [position(), lifetime(0.2, 0.2), velocity((0, 0, 0), (0, 0, 0)), size((0.7, 0.7), (0.7, 0.7)), color((1, 0.95, 0.85, 1))],
+               [size_over_life((0, 0.4), (1, 1.1)), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+    ]
+
+def curl_fx(t):
+    return [
+        system(t, "Quills", 50, [position(kind=1, radius=0.35), lifetime(0.35, 0.5), velocity((0, 0.2, 0), (0.2, 0.2, 0.2), outward=2.2, kind=1, radius=0.35),
+                                 size((0.05, 0.05), (0.07, 0.07)), color(QUILL_PALE, QUILL_BROWN)],
+               [drag(4.0), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, burst=36, space=WORLD),
+        system(t, "Pulse", 4, [position(), lifetime(0.6, 0.6), velocity((0, 0, 0), (0, 0, 0)), size((1.4, 1.4), (1.4, 1.4)), color(TAUNT_RED)],
+               [size_over_life((0, 0.4), (1, 1.6)), alpha_over_life((0, 0.9), (1, 0))], texture=RING, burst=2, space=WORLD),
+        system(t, "Glow", 2, [position(), lifetime(0.5, 0.5), velocity((0, 0, 0), (0, 0, 0)), size((1.2, 1.2), (1.2, 1.2)), color((1.0, 0.4, 0.3, 0.45))],
+               [size_over_life((0, 0.6), (1, 1.2)), alpha_over_life((0, 0), (0.3, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+    ]
+
+def quill_burst_fx(t):
+    """On each enemy: quills streak in from Thistle's side (it stands to their -X... any side: they
+    come in from above and around) and stick with a puff."""
+    return [
+        system(t, "Quills", 40, [position(kind=1, radius=0.6), lifetime(0.18, 0.25), velocity((0, -1.5, 0), (0.3, 0.3, 0.3), outward=-3.5, kind=1, radius=0.6),
+                                 size((0.06, 0.06), (0.08, 0.08)), color(QUILL_PALE, QUILL_BROWN)],
+               [alpha_over_life((0, 0), (0.2, 1), (1, 1))], texture=DOT, render=STRETCHED, burst=24, space=WORLD),
+        system(t, "Puff", 10, [position(kind=1, radius=0.12), lifetime(0.5, 0.8), velocity((0, 0.3, 0), (0.6, 0.3, 0.6), outward=0.8, kind=1, radius=0.12),
+                               size((0.25, 0.25), (0.4, 0.4)), color((0.75, 0.65, 0.55, 0.6))],
+               [drag(2.0), size_over_life((0, 0.4), (1, 1.4)), alpha_over_life((0, 0), (0.3, 0), (0.4, 1), (1, 0))], texture=DOT, burst=8, space=WORLD, blend=ALPHA),
+        system(t, "Flecks", 30, [position(kind=1, radius=0.1), lifetime(0.4, 0.6), velocity((0, 0.8, 0), (1.2, 0.8, 1.2), outward=1.4, kind=1, radius=0.1),
+                                 size((0.04, 0.04), (0.06, 0.06)), color(QUILL_BROWN)],
+               [gravity(1.4), alpha_over_life((0, 0), (0.3, 0), (0.35, 1), (1, 0))], texture=DOT, burst=18, space=WORLD),
+    ]
+
 def burn_tick(t):
     return [
         system(t, "Flames", 30, [position(kind=1, radius=0.22), lifetime(0.4, 0.7), velocity((0, 1.4, 0), (0.25, 0.4, 0.25)),
@@ -980,6 +1023,9 @@ def main():
     prefab("FxMend", effect("WispMend", mend_fx), lifetime_class, 1.8)
     prefab("FxPurify", effect("WispPurify", purify_fx), lifetime_class, 1.6)
     prefab("FxMendingTick", effect("WispMendingTick", mending_tick), lifetime_class, 1.2)
+    prefab("FxRollHit", effect("ThistleRollHit", roll_hit), lifetime_class, 1.2)
+    prefab("FxCurl", effect("ThistleCurl", curl_fx), lifetime_class, 1.2)
+    prefab("FxQuillBurst", effect("ThistleQuillBurst", quill_burst_fx), lifetime_class, 1.4)
     prefab("FxWaterBall", effect("RippleWaterBall", goo_blob(WATER, WATER_DARK)), lifetime_class, 3.0)
     prefab("FxWaterSplash", effect("RippleWaterSplash", goo_splat(WATER, WATER_DARK)), lifetime_class, 1.2)
     prefab("FxSoak", effect("RippleSoak", soak), lifetime_class, 1.8)

@@ -80,6 +80,9 @@ public sealed class BattleUnit
 
     public bool Has(string effectId) => m_effects.Any(e => e.Effect.Id == effectId);
 
+    /// Whether its enemies' single-target skills must aim at it (Thistle's Curl Up).
+    public bool Taunts => !IsDead && m_effects.Any(e => e.Effect.Stat == Stat.Taunt);
+
     private int Bonus(Stat stat) => m_effects.Where(e => e.Effect.Stat == stat).Sum(e => e.Effect.Amount);
 
     /// Puts `effect` on (renewing one of the same id).

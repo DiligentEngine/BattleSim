@@ -149,6 +149,19 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_ember;
     private static Moveset? s_glimmer;
     private static Moveset? s_wisp;
+    private static Moveset? s_thistle;
+
+    private static readonly Guid ThistleIdle = new Guid("35ed9b13-c767-435e-93c2-255b8a63e9bd");
+    private static readonly Guid ThistleTakeHit = new Guid("5fa8642f-9325-4537-b65c-846b095fee40");
+    private static readonly Guid ThistleDie = new Guid("ffe13c8f-c179-4e8f-a7cb-daa2c9c4994e");
+    private static readonly Guid ThistleCelebrate = new Guid("fe55c9e3-6d37-4d61-8a89-3e2f4ab2d702");
+    private static readonly Guid ThistleWalk = new Guid("c9d8e15b-19a2-4f67-8f0a-adf2536b23c0");
+    private static readonly Guid ThistleRoll = new Guid("08c35830-b44d-49b1-9ece-a31e2ddf9a32");
+    private static readonly Guid ThistleCurlUp = new Guid("0be1b1f9-7c3d-486d-89a0-bbf59a3e0195");
+    private static readonly Guid ThistleQuillBurst = new Guid("12f3a30a-ae09-4915-8a01-ffca1fbb6ff4");
+    private static readonly Guid FxRollHit = new Guid("496e66ed-f495-4143-85c8-df72010d22a5");
+    private static readonly Guid FxCurl = new Guid("94a21f20-26ba-4b0e-b40e-a7e1dda116e4");
+    private static readonly Guid FxQuillBurst = new Guid("7640f098-6fa1-4041-83f9-a1bf3456667e");
 
     private static readonly Guid WispIdle = new Guid("9b266205-b10c-444b-986b-7d45527a807d");
     private static readonly Guid WispTakeHit = new Guid("09d9ef53-dac0-4dbd-9711-a29499bc9fe1");
@@ -293,6 +306,15 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(GlimmerBlessing, MoveKind.Guard, FxBlessing),
                         new Move(GlimmerStarfall, MoveKind.Slam, FxStarfall, Shake: 0.3f),
                     ], 0.4f, 0.2f)) : null;
+
+            case "Thistle":
+                return Ready(ThistleIdle) ? (s_thistle ??= new Moveset(ThistleIdle, ThistleTakeHit, ThistleDie,
+                    ThistleCelebrate, ThistleWalk,
+                    [
+                        new Move(ThistleRoll, MoveKind.Melee, FxRollHit),
+                        new Move(ThistleCurlUp, MoveKind.Guard, FxCurl),
+                        new Move(ThistleQuillBurst, MoveKind.Slam, FxQuillBurst, Shake: 0.25f),
+                    ], 0.45f, 0.3f)) : null;
 
             case "Wisp":
                 return Ready(WispIdle) ? (s_wisp ??= new Moveset(WispIdle, WispTakeHit, WispDie,

@@ -33,7 +33,7 @@ public static class BattleAi
             return new TurnCommand(actor.Id, skill, actor.Id);
         }
 
-        List<BattleUnit> enemies = battle.Enemies(actor).ToList();
+        List<BattleUnit> enemies = battle.Enemies(actor).Where(u => battle.CanAim(actor, skills[skill], u)).ToList();
         return new TurnCommand(actor.Id, skill, enemies[rng.Next(enemies.Count)].Id);
     }
 

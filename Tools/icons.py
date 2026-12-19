@@ -3,7 +3,7 @@ one SVG per icon on a rounded badge, all drawn on one page, rendered by headless
 background transparent), cut into 128 px PNGs (icon_textures/Icon<Name>.png) and imported as
 textures into UI/Icons. Icons.cs names them (codeids.py writes their ids there); a skill's icon is
 Icon<its name without spaces>, a status's IconStatus<Name>."""
-import os, subprocess, sys
+import math, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "icon_textures")
 INK = "#1F1A24"; S = 128
@@ -107,6 +107,19 @@ ICONS = {
             + inked("M24 24 L34 34 M104 24 L94 34 M24 100 L34 90 M104 100 L94 90", "#FFF4C8", 5),
     "StatusRegen": badge("#3FA868", "#2A7E4A") + p("M52 24 L76 24 L76 52 L104 52 L104 76 L76 76 L76 104 L52 104 L52 76 L24 76 L24 52 L52 52 Z", "#FFF1DC")
             + inked("M92 112 Q104 100 92 90 Q80 80 92 68", "#C8FFD8", 5),
+    # Thistle
+    "Roll": badge("#8A6A52", "#6B4F3B") + inked("M14 40 L30 46 M10 64 L28 64 M14 88 L30 82", "#F6DDB8", 5)
+            + p("M66 24 L74 36 L88 30 L90 44 L104 46 L98 58 L110 66 L98 74 L104 86 L90 88 L88 102 L74 96 L66 108 L58 96 L44 102 L42 88 L30 84 L38 72 L36 60 L42 48 L44 34 L58 36 Z", "#6B4F3B")
+            + p("M68 46 Q90 46 90 66 Q90 86 68 86 Q46 86 46 66 Q46 46 68 46 Z", "#8A6A52"),
+    "CurlUp": badge("#6B4F3B", "#4E3828") + p("M64 18 L72 32 L86 24 L88 40 L104 38 L98 52 L112 60 L98 68 L104 82 L88 82 L86 98 L72 90 L64 104 L56 90 L42 98 L40 82 L24 82 L30 68 L16 60 L30 52 L24 38 L40 40 L42 24 L56 32 Z", "#B8936E")
+            + p("M64 40 Q84 40 84 60 Q84 80 64 80 Q44 80 44 60 Q44 40 64 40 Z", "#8A6A52") + p("M56 54 Q64 48 72 54", "none", 5),
+    "QuillBurst": badge("#B88AE0", "#8E62BF") + p("M64 50 Q80 50 80 66 Q80 82 64 82 Q48 82 48 66 Q48 50 64 50 Z", "#8A6A52")
+            + "".join(p("M%d %d L%d %d L%d %d Z" % (64 + 22 * math.cos(a) - 5 * math.sin(a), 66 + 22 * math.sin(a) + 5 * math.cos(a),
+                                                     64 + 50 * math.cos(a), 66 + 50 * math.sin(a),
+                                                     64 + 22 * math.cos(a) + 5 * math.sin(a), 66 + 22 * math.sin(a) - 5 * math.cos(a)), "#F6DDB8", 4)
+                      for a in [i * math.pi / 4 for i in range(8)]),
+    "StatusTaunt": badge("#C24A3A", "#962E22") + p("M30 34 L98 34 L98 82 L70 82 L52 100 L54 82 L30 82 Z", "#FFF1DC")
+            + p("M60 42 L68 42 L66 64 L62 64 Z", "#C24A3A", 3) + p("M60 70 L68 70 L68 76 L60 76 Z", "#C24A3A", 3),
     # the plates' role badges (a glyph alone: the plate draws the round badge) and the HUD's Auto
     "RoleDamage": p("M84 16 L108 16 L108 40 L54 94 L36 76 Z", "#E6E9F2", 7) + p("M28 72 L58 102 L50 110 L40 100 L26 114 L16 104 L30 90 L20 80 Z", "#E8B84A", 7),
     "RoleTank": p("M64 12 L108 28 Q108 84 64 116 Q20 84 20 28 Z", "#8FC8FF", 7) + p("M64 32 L90 42 Q88 78 64 96 Z", "#D6ECFF", 5),

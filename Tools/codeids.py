@@ -33,7 +33,7 @@ IDS = {
     # The skill and status icons (icons.py), as the GUI's Image and Button take a texture: "{id}".
     "Icons.cs": {"Icon" + n: ("TextureAsset", "Icon" + n) for n in (
         "Slash", "Bite", "DragonBeam", "Bounce", "GooSpit", "GroundSlam", "RockThrow",
-        "Harden", "Swoop", "Screech", "Drain", "ShellBash", "Guard", "SpinAttack", "LeafSwipe", "Heal", "PollenPuff", "Splash", "Soak", "TidalWave", "Flick", "FireSpit", "Flare", "StatusBurn", "StatusSpeedDown", "StatusDefenseDown", "RoleDamage", "RoleTank", "RoleHealer", "RoleSupport", "Auto", "Back", "FlameBolt", "Scorch", "Inferno", "WaterBolt", "Drench", "Torrent", "StoneBolt", "Crush", "Quake", "Gust", "Squall", "Cyclone", "StarKick", "Blessing", "Starfall", "StatusAttackUp", "Spook", "Mend", "Purify", "StatusRegen", "StatusDefenseUp", "StatusAttackDown")},
+        "Harden", "Swoop", "Screech", "Drain", "ShellBash", "Guard", "SpinAttack", "LeafSwipe", "Heal", "PollenPuff", "Splash", "Soak", "TidalWave", "Flick", "FireSpit", "Flare", "StatusBurn", "StatusSpeedDown", "StatusDefenseDown", "RoleDamage", "RoleTank", "RoleHealer", "RoleSupport", "Auto", "Back", "FlameBolt", "Scorch", "Inferno", "WaterBolt", "Drench", "Torrent", "StoneBolt", "Crush", "Quake", "Gust", "Squall", "Cyclone", "StarKick", "Blessing", "Starfall", "StatusAttackUp", "Spook", "Mend", "Purify", "StatusRegen", "Roll", "CurlUp", "QuillBurst", "StatusTaunt", "StatusDefenseUp", "StatusAttackDown")},
     "Moves.cs": dict(
         [("Pip" + const, ("AnimationClipAsset", clip, "Models/Pip/Pip")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
@@ -59,6 +59,9 @@ IDS = {
         + [("Ember" + const, ("AnimationClipAsset", clip, "Models/Ember/Ember")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
             ("Walk", "MoveForward"), ("Flick", "Flick"), ("FireSpit", "FireSpit"), ("Flare", "Flare"))]
+        + [("Thistle" + const, ("AnimationClipAsset", clip, "Models/Thistle/Thistle")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
+            ("Walk", "MoveForward"), ("Roll", "Roll"), ("CurlUp", "CurlUp"), ("QuillBurst", "QuillBurst"))]
         + [("Wisp" + const, ("AnimationClipAsset", clip, "Models/Wisp/Wisp")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
             ("Walk", "MoveForward"), ("Spook", "Spook"), ("Mend", "Mend"), ("Purify", "Purify"))]
@@ -69,7 +72,7 @@ IDS = {
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"),
             ("Walk", "MoveForward"), ("Bolt", "Bolt"), ("Imbue", "Imbue"), ("Surge", "Surge"))]
         + [(fx, ("PrefabDocument", fx, "Effects")) for fx in (
-            "FxSpookHit", "FxMend", "FxPurify", "FxMendingTick", "FxStarHit", "FxBlessing", "FxStarfall", "FxHaste", "FxEmberSpark", "FxSparkHit", "FxBigFireball", "FxFireBurst", "FxStoneBolt", "FxRockfall", "FxWindBolt", "FxWindHit", "FxSquall", "FxCyclone",
+            "FxRollHit", "FxCurl", "FxQuillBurst", "FxSpookHit", "FxMend", "FxPurify", "FxMendingTick", "FxStarHit", "FxBlessing", "FxStarfall", "FxHaste", "FxEmberSpark", "FxSparkHit", "FxBigFireball", "FxFireBurst", "FxStoneBolt", "FxRockfall", "FxWindBolt", "FxWindHit", "FxSquall", "FxCyclone",
             "FxEmberBolt", "FxFireball", "FxFireHit", "FxFlare", "FxBurnTick", "FxWaterBall", "FxWaterSplash", "FxSoak", "FxTidalWave", "FxHeal", "FxPollen", "FxLeafBurst", "FxScreech", "FxDrain", "FxSlam", "FxRockHit", "FxGolemFist", "FxHarden", "FxGuardAura", "FxCrumble", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
 }
 

@@ -109,6 +109,10 @@ public enum Stat
     /// Hit points over time: as each of its holder's turns begins, Amount per cent of its max HP
     /// (a burn when negative, regeneration when positive), defense ignored.
     Hp,
+
+    /// Taunting (Amount unused): while its holder lives, its enemies' single-target skills can be
+    /// aimed only at it (or another taunting unit).
+    Taunt,
 }
 
 /// A buff or debuff (the old games' StatusEffectType rows): it moves Stat by Amount until Turns of
@@ -137,6 +141,14 @@ public static class Effects
         new StatusEffect("burned", "Burned", Stat.Hp, -8, 2);
     public static readonly StatusEffect Blessed =
         new StatusEffect("blessed", "Blessed", Stat.Attack, 13, 2);
+
+    /// Thistle's Curl Up: its quills out, defense up.
+    public static readonly StatusEffect Curled =
+        new StatusEffect("curled", "Curled up", Stat.Defense, 20, 2);
+
+    /// Thistle's Curl Up: enemies must aim their single-target skills at it.
+    public static readonly StatusEffect Taunting =
+        new StatusEffect("taunting", "Taunting", Stat.Taunt, 0, 2);
 
     /// Wisp's Mend: lantern light that heals a share of max HP at the start of each turn.
     public static readonly StatusEffect Mending =
@@ -249,6 +261,16 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
             48, Cooldown: 4),
     ]);
 
+    /// Thistle, the hedgehog (the taunt tank): Roll its basic attack, Curl Up raises its defense
+    /// and draws every enemy's single-target attacks onto it, Quill Burst hits every enemy.
+    public static readonly Card Thistle = new Card("Thistle", 210, 46, 44, 40,
+    [
+        new Skill("Roll", "Rolls into the enemy in a prickly ball.", SkillTarget.SingleEnemy, 1.7f, 52),
+        new Skill("Curl Up", "Curls up, quills out: its defense up, and enemies must aim their attacks at it, for two turns.",
+            SkillTarget.Self, [SkillAction.Apply(Effects.Curled), SkillAction.Apply(Effects.Taunting)], 53, Cooldown: 4),
+        new Skill("Quill Burst", "Bursts its quills over every enemy.", SkillTarget.AllEnemies, 1.2f, 54, cooldown: 3),
+    ]);
+
     /// Wisp, the lantern spirit (healer and cleanser): Spook its basic attack, Mend heals the
     /// most hurt ally and keeps healing it, Purify takes every debuff off the team.
     public static readonly Card Wisp = new Card("Wisp", 170, 47, 32, 52,
@@ -299,7 +321,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         ]);
 
     public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple, Ember,
-        FireElemental, WaterElemental, EarthElemental, AirElemental, Glimmer, Wisp];
+        FireElemental, WaterElemental, EarthElemental, AirElemental, Glimmer, Wisp, Thistle];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -317,6 +339,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Air Elemental" => AirElemental,
         "Glimmer" => Glimmer,
         "Wisp" => Wisp,
+        "Thistle" => Thistle,
         _ => Slime,
     };
 }

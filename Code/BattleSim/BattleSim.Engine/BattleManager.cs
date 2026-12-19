@@ -530,7 +530,7 @@ public sealed partial class BattleManager : SceneBehavior
 
     /// Whether `actor`'s `skill` can be aimed at `f`: a living enemy, or itself for a skill on its user.
     private bool CanTarget(Fighter actor, Skill skill, Fighter f) =>
-        Battle.CanAim(UnitOf(actor), skill, UnitOf(f));
+        m_battle!.CanAim(UnitOf(actor), skill, UnitOf(f));
 
     private void Hover(Fighter? over)
     {
@@ -764,6 +764,12 @@ public sealed partial class BattleManager : SceneBehavior
                     string chance = (action.Chance < 1.0f)
                         ? (action.Chance * 100.0f).ToString("0", CultureInfo.InvariantCulture) + "% chance: "
                         : "";
+                    if (effect.Stat == Stat.Taunt)
+                    {
+                        parts.Add("enemies must aim single attacks at " + whom + " for " + turns);
+                        break;
+                    }
+
                     parts.Add(chance + ((effect.Stat == Stat.Hp)
                         ? ((effect.Amount < 0) ? "burns " + whom + " " + pct : "heals " + whom + " " + pct)
                             + " a turn for " + turns
