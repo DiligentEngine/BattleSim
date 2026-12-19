@@ -32,8 +32,9 @@ public sealed class OnlineLink : IDisposable
 
     public string Address { get; }
 
-    /// The battle server when nothing names one.
-    public const string DefaultServer = "localhost:7420";
+    /// The battle server when nothing names one: the public one (Tools/deploy). A server run here
+    /// is BATTLESIM_SERVER=localhost:7420.
+    public const string DefaultServer = "wss://battlesim.diligentengine.net";
 
     /// The server to use: BATTLESIM_SERVER when set, else `configured`.
     public static string ResolveServer(string configured) =>

@@ -3,7 +3,8 @@
 The server runs on a DigitalOcean box (Ubuntu 24.04, 1 CPU, 512 MB) at `battlesim.diligentengine.net`.
 Players connect to `wss://battlesim.diligentengine.net`: nginx ends TLS (Let's Encrypt) and hands the
 WebSocket to the server on the box's own port 7420, which the firewall keeps closed from outside.
-`diligentengine.net` and `www` serve a placeholder page from `/var/www/diligentengine`.
+`playbattlesim.diligentengine.net` serves the game's web build from `/var/www/playbattlesim/current`,
+and `diligentengine.net` and `www` a placeholder page from `/var/www/diligentengine`.
 
 ## The pipeline
 
@@ -19,6 +20,17 @@ Repository settings it needs:
 - secret `DEPLOY_SSH_KEY`: the deploy user's private key;
 - secret `DEPLOY_KNOWN_HOSTS`: the box's host keys (`ssh-keyscan battlesim.diligentengine.net`);
 - variable `DEPLOY_HOST`: `battlesim.diligentengine.net`.
+
+## The web game
+
+`.github/workflows/web.yml` exports the game for the browser on every push to `main` that touches
+the game (its code, content, project or presets) and deploys it to playbattlesim.diligentengine.net.
+It checks out the engine (DiligentEngine at the `ENGINE_REF` variable, master when unset; a run by
+hand can name another), builds the native libraries the exporter cooks with (cached on their
+sources), the exporter, then runs `Diligent.Tools.Export <game> --preset Web`, which cooks the
+content and builds the game into a browser-wasm player (the wasm-tools workload). The site goes to
+`/var/www/playbattlesim/releases/<time>-<commit>` and `current` moves to it (`install-web.sh`); the
+last three are kept. Each run also keeps the site as an artifact for a week.
 
 ## On the box
 

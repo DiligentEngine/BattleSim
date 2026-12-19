@@ -5,13 +5,15 @@
 # /var/lib/battlesim (profiles.json); the `deploy` user the pipeline logs in as, owning
 # /opt/battlesim (releases/, current -> the live one) and allowed only to restart the service;
 # the battlesim systemd service; nginx serving diligentengine.net (and www) from
-# /var/www/diligentengine and passing battlesim.diligentengine.net's WebSockets to port 7420;
-# Let's Encrypt certificates for all three with HTTP sent to HTTPS (renewed by certbot's timer);
+# /var/www/diligentengine, the web game on playbattlesim.diligentengine.net from
+# /var/www/playbattlesim/current (owned by deploy), and passing battlesim.diligentengine.net's
+# WebSockets to port 7420; Let's Encrypt certificates for all four with HTTP sent to HTTPS (renewed by certbot's timer);
 # a firewall open to SSH, HTTP and HTTPS only.
 set -euo pipefail
-DEPLOY_KEY="${1:?the deploy user's public key}"
+DEPLOY_KEY="${1:?give the public key of the deploy user}"
 SITE=diligentengine.net
 GAME=battlesim.diligentengine.net
+PLAY=playbattlesim.diligentengine.net
 export DEBIAN_FRONTEND=noninteractive
 
 if ! swapon --show | grep -q /swapfile; then
@@ -23,8 +25,8 @@ apt-get install -y -qq nginx certbot python3-certbot-nginx ufw netcat-openbsd >/
 
 id battlesim >/dev/null 2>&1 || useradd --system --home /var/lib/battlesim --shell /usr/sbin/nologin battlesim
 id deploy >/dev/null 2>&1 || useradd --create-home --shell /bin/bash deploy
-mkdir -p /opt/battlesim/releases /var/lib/battlesim /var/www/diligentengine
-chown -R deploy:deploy /opt/battlesim
+mkdir -p /opt/battlesim/releases /var/lib/battlesim /var/www/diligentengine /var/www/playbattlesim/releases
+chown -R deploy:deploy /opt/battlesim /var/www/playbattlesim
 chown battlesim:battlesim /var/lib/battlesim && chmod 750 /var/lib/battlesim
 install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
 echo "$DEPLOY_KEY" > /home/deploy/.ssh/authorized_keys
@@ -101,6 +103,27 @@ server {
     }
 }
 NGX
+cat > /etc/nginx/sites-available/playbattlesim <<NGX
+server {
+    listen 80;
+    listen [::]:80;
+    server_name $PLAY;
+
+    # The game's web build: the live release is the folder \`current\` links to (install-web.sh).
+    root /var/www/playbattlesim/current;
+    index index.html;
+
+    gzip on;
+    gzip_types application/wasm application/javascript application/json application/octet-stream text/css text/plain;
+    gzip_min_length 1024;
+
+    location / { try_files \$uri \$uri/ =404; }
+    # The page itself is never cached, so a new release is seen at once; the rest may be.
+    location = /index.html { add_header Cache-Control "no-cache"; }
+    location ~* \.(wasm|js|dat|pak|bin|json)\$ { add_header Cache-Control "public, max-age=300"; }
+}
+NGX
+ln -sf /etc/nginx/sites-available/playbattlesim /etc/nginx/sites-enabled/playbattlesim
 ln -sf /etc/nginx/sites-available/diligentengine /etc/nginx/sites-enabled/diligentengine
 ln -sf /etc/nginx/sites-available/battlesim /etc/nginx/sites-enabled/battlesim
 rm -f /etc/nginx/sites-enabled/default
@@ -110,4 +133,4 @@ ufw allow OpenSSH >/dev/null; ufw allow 'Nginx Full' >/dev/null; ufw --force ena
 
 # No email given: no expiry mail, but certbot's timer renews them.
 certbot --nginx --non-interactive --agree-tos --register-unsafely-without-email --redirect \
-  -d "$SITE" -d "www.$SITE" -d "$GAME"
+  -d "$SITE" -d "www.$SITE" -d "$GAME" -d "$PLAY"
