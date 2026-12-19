@@ -7,9 +7,12 @@ using System.Threading.Tasks;
 
 namespace BattleSim.Server;
 
-/// One side of a match: a player's connection, or the server's AI (no connection).
-public sealed class Seat(string name, IReadOnlyList<Card> team, Connection? connection)
+/// One side of a match: a player's connection and profile, or the server's AI (neither).
+public sealed class Seat(string name, IReadOnlyList<Card> team, Connection? connection, NetProfile? profile)
 {
+    /// The profile as it joined: its record before this match.
+    public NetProfile? Profile { get; } = profile;
+
     public string Name { get; } = name;
 
     public IReadOnlyList<Card> Team { get; } = team;
@@ -35,12 +38,16 @@ public sealed class Match
     private readonly float m_turnSeconds;
     private readonly float m_showLimit;
     private readonly Action<string> m_log;
+    private readonly Func<Seat, bool, NetProfile?>? m_record;
 
     // What the players say, as (side, message); a null message is that side's connection closing.
     private readonly Channel<(int Side, NetMessage? NetMessage)> m_said = Channel.CreateUnbounded<(int, NetMessage?)>();
 
-    public Match(Seat first, Seat second, ulong seed, float turnSeconds, float showLimit, Action<string> log)
+    /// `record` counts a finished match for a seat with a profile (won or not): its record after.
+    public Match(Seat first, Seat second, ulong seed, float turnSeconds, float showLimit, Action<string> log,
+        Func<Seat, bool, NetProfile?>? record = null)
     {
+        m_record = record;
         m_seats = [first, second];
         m_turnSeconds = turnSeconds;
         m_showLimit = showLimit;
@@ -65,7 +72,7 @@ public sealed class Match
                 await c.SendAsync(new NetMessage
                 {
                     Type = "start", Side = side, Seed = m_battle.Seed, Units = [.. Units],
-                    Opponent = m_seats[1 - side].Name, TurnSeconds = m_turnSeconds,
+                    Opponent = m_seats[1 - side].Name, TurnSeconds = m_turnSeconds, Profile = m_seats[side].Profile,
                 });
             }
         }
@@ -208,6 +215,17 @@ public sealed class Match
     private async Task EndAsync(int winner, string reason)
     {
         m_log($"match {m_seats[0].Name} vs {m_seats[1].Name}: side {winner} {reason} after {m_battle.Turns} turns");
-        await SendAllAsync(new NetMessage { Type = "over", Winner = winner, Reason = reason });
+        for (int side = 0; side < 2; side++)
+        {
+            // Every profile's result counts, a leaver's too; only those still here are told.
+            Seat seat = m_seats[side];
+            NetProfile? after = ((seat.Profile != null) && (winner >= 0) && (m_record != null))
+                ? m_record(seat, side == winner)
+                : null;
+            if (seat.Connection is Connection c)
+            {
+                await c.SendAsync(new NetMessage { Type = "over", Winner = winner, Reason = reason, Profile = after });
+            }
+        }
     }
 }

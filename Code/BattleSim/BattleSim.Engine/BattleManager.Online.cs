@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Diligent.Behavior;
+using Diligent.Engine.Run;
 using Diligent.Scenes;
 
 /// The online scene's side of the BattleManager (`online` on): the battle is the battle server's
@@ -14,15 +15,21 @@ using Diligent.Scenes;
 /// server sends it back as played: an opponent's when they choose, yours at once, the AI's way
 /// when someone's time ran out. Your game says ready as your turn begins (once the moves before it
 /// have played), which starts the server's clock for it.
+///
+/// You play as a profile on the server: the one chosen on the profile screen (GameOptions.Profile),
+/// or a new one (GameOptions.NewName) registered first, then kept in the global store
+/// (LocalProfiles) so it can be chosen next time. A scene played alone registers one named by
+/// BATTLESIM_NAME, else "Player".
 public sealed partial class BattleManager
 {
     /// The online scene: a battle played on the battle server.
     [BehaviorProperty]
     private bool m_online;
 
-    /// The server: "host", "host:port" or "ws://host:port/path"; BATTLESIM_SERVER overrides it.
+    /// The server when the scene is played alone: "host", "host:port" or "ws://host:port/path";
+    /// BATTLESIM_SERVER overrides it. From the title, the game's (GameOptions.Server).
     [BehaviorProperty]
-    private string m_server = "localhost:7420";
+    private string m_server = OnlineLink.DefaultServer;
 
     /// Your team, front row first, by card name.
     [BehaviorProperty]
@@ -43,6 +50,9 @@ public sealed partial class BattleManager
     private bool m_overReceived;
     private string? m_lost;
     private RemoteController? m_remoteControl;
+    private string m_address = "";
+
+    private RunSaves? Saves => FindService<RunSaves>();
 
     /// Your side in the battle's numbering: 0 offline.
     private int MySide => m_online ? m_mySide : 0;
@@ -80,11 +90,19 @@ public sealed partial class BattleManager
         {
             switch (m.Type)
             {
+                case "profile" when m.Profile != null:
+                    // The profile register made: kept, then played as.
+                    LocalProfile made = LocalProfiles.Add(Saves, m_address, m.Profile);
+                    Options.Profile = made;
+                    Options.NewName = null;
+                    Join(made);
+                    break;
                 case "waiting":
                     SetText("hint", "Waiting for an opponent...");
                     break;
                 case "start":
                     m_start = m;
+                    KeepRecord(m.Profile);
                     break;
                 case "played":
                     m_played.Enqueue(m);
@@ -92,6 +110,20 @@ public sealed partial class BattleManager
                 case "over":
                     m_overReceived = true;
                     m_opponentLeft = m.Reason == "opponent left";
+                    KeepRecord(m.Profile);
+                    break;
+                case "error" when m.Text == "no such profile":
+                    // The server has lost it (or never had it): forgotten here too.
+                    if (Options.Profile is LocalProfile gone)
+                    {
+                        LocalProfiles.Forget(Saves, gone);
+                        Options.Profile = null;
+                    }
+
+                    Lose("The server no longer has that profile: make a new one");
+                    break;
+                case "error" when m.Text == "that profile is already playing":
+                    Lose("That profile is already playing on another game");
                     break;
                 case "error":
                     SetText("hint", "Server: " + m.Text);
@@ -133,17 +165,26 @@ public sealed partial class BattleManager
             }
 
             ShowHud();
-            string address = Environment.GetEnvironmentVariable("BATTLESIM_SERVER") is { Length: > 0 } set ? set : m_server;
+            GameOptions options = Options;
+            m_address = (options.Server.Length > 0) ? options.Server : OnlineLink.ResolveServer(m_server);
             SetText("turn-label", "Online");
-            SetText("hint", "Connecting to " + address + "...");
-            m_link = new OnlineLink(address);
-            m_link.Send(new NetMessage
+            SetText("hint", "Connecting to " + m_address + "...");
+            m_link = new OnlineLink(m_address);
+            if ((options.Profile is LocalProfile chosen)
+                && (chosen.Server == LocalProfiles.ServerKey(m_address)))
             {
-                Type = "join",
-                Name = Environment.GetEnvironmentVariable("BATTLESIM_NAME") is { Length: > 0 } name ? name : "Player",
-                Team = [.. m_onlineTeam.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)],
-                VsAi = m_vsAi || (Environment.GetEnvironmentVariable("BATTLESIM_ONLINE_AI") == "1"),
-            });
+                Join(chosen);
+            }
+            else
+            {
+                string name = NetProfile.CleanName(options.NewName);
+                if (name.Length == 0)
+                {
+                    name = NetProfile.CleanName(Environment.GetEnvironmentVariable("BATTLESIM_NAME"));
+                }
+
+                m_link.Send(new NetMessage { Type = "register", Name = (name.Length > 0) ? name : "Player" });
+            }
         }
 
         NetMessage? start = m_start;
@@ -178,8 +219,30 @@ public sealed partial class BattleManager
         }
 
         SetText("turn-label", "Battle start!");
-        SetText("hint", "Against " + start.Opponent);
+        SetText("hint", (Options.Profile?.Name ?? "You") + " against " + start.Opponent);
         return true;
+    }
+
+    /// Joins as `profile`, with the scene's team.
+    private void Join(LocalProfile profile)
+    {
+        m_link?.Send(new NetMessage
+        {
+            Type = "join",
+            ProfileId = profile.Id,
+            Token = profile.Token,
+            Team = [.. m_onlineTeam.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)],
+            VsAi = m_vsAi || (Environment.GetEnvironmentVariable("BATTLESIM_ONLINE_AI") == "1"),
+        });
+    }
+
+    /// The record the server told (at start, and with the match counted at over), kept.
+    private void KeepRecord(NetProfile? told)
+    {
+        if ((told != null) && (Options.Profile is LocalProfile kept) && (kept.Id == told.Id))
+        {
+            Options.Profile = LocalProfiles.Update(Saves, kept, told);
+        }
     }
 
     /// Your turn has begun on your side (the moves before it shown): the server's clock starts.

@@ -8,25 +8,28 @@ using System.Threading.Tasks;
 
 namespace BattleSim.Server;
 
-/// Accepts players and pairs them: a player's first message must be a join with a team of three
-/// roster cards. One asking for the AI plays it at once (its team three roster cards at random);
+/// Accepts players and pairs them: a player registers a profile if it has none, then joins as
+/// one, with a team of three roster cards. A profile plays one match at a time. One asking for the AI plays it at once (its team three roster cards at random);
 /// the others wait for the next to join. Each match runs on its own.
 public sealed class BattleServer : IAsyncDisposable
 {
     public const int TeamSize = 3;
-    public const int MaxName = 20;
 
     private readonly TcpListener m_listener;
     private readonly CancellationTokenSource m_stop = new CancellationTokenSource();
     private readonly Lock m_lock = new Lock();
     private readonly List<Task> m_running = [];
     private readonly Action<string> m_log;
+    private readonly ProfileStore m_profiles;
+    private readonly Dictionary<string, Seat> m_playing = new Dictionary<string, Seat>(StringComparer.Ordinal);
     private Seat? m_waiting;
     private Task? m_accepting;
 
     /// Listens on every address at `port` (0: any free one; Port says which).
-    public BattleServer(int port, float turnSeconds = Battle.TurnSeconds, float showLimit = 30.0f, Action<string>? log = null)
+    public BattleServer(int port, float turnSeconds = Battle.TurnSeconds, float showLimit = 30.0f, Action<string>? log = null,
+        ProfileStore? profiles = null)
     {
+        m_profiles = profiles ?? ProfileStore.Open(null);
         TurnSeconds = turnSeconds;
         ShowLimit = showLimit;
         m_log = log ?? (_ => { });
@@ -39,6 +42,8 @@ public sealed class BattleServer : IAsyncDisposable
     /// How long a player's game may take to say ready (to show the commands before its turn)
     /// before the player's TurnSeconds start anyway.
     public float ShowLimit { get; }
+
+    public ProfileStore Profiles => m_profiles;
 
     public int Port => ((IPEndPoint)m_listener.LocalEndpoint).Port;
 
@@ -102,6 +107,21 @@ public sealed class BattleServer : IAsyncDisposable
                     join = await connection.Inbox.ReadAsync(wait.Token);
                 }
 
+                if (join.Type == "register")
+                {
+                    string name = ProfileStore.CleanName(join.Name);
+                    if (name.Length == 0)
+                    {
+                        await connection.SendAsync(new NetMessage { Type = "error", Text = "a profile needs a name" });
+                        continue;
+                    }
+
+                    NetProfile made = m_profiles.Register(name);
+                    m_log($"new profile {made.Name} ({made.Id}) from {from}");
+                    await connection.SendAsync(new NetMessage { Type = "profile", Profile = made });
+                    continue;
+                }
+
                 string? wrong = SeatFor(join, connection, out seat, out vsAi);
                 if (wrong != null)
                 {
@@ -119,7 +139,7 @@ public sealed class BattleServer : IAsyncDisposable
         Seat? opponent;
         if (vsAi)
         {
-            await PlayAsync(seat, new Seat("AI", RandomTeam(), null)); // the player is side 0
+            await PlayAsync(seat, new Seat("AI", RandomTeam(), null, null)); // the player is side 0
             return;
         }
         else
@@ -127,6 +147,11 @@ public sealed class BattleServer : IAsyncDisposable
             lock (m_lock)
             {
                 opponent = ((m_waiting != null) && m_waiting.Connection!.IsOpen) ? m_waiting : null;
+                if ((opponent == null) && (m_waiting != null))
+                {
+                    Release(m_waiting); // it left while it waited
+                }
+
                 m_waiting = (opponent == null) ? seat : null;
             }
 
@@ -141,7 +166,7 @@ public sealed class BattleServer : IAsyncDisposable
     }
 
     /// The seat a join makes and whether it asks for the AI, or why it makes none.
-    private static string? SeatFor(NetMessage join, Connection connection, out Seat? seat, out bool vsAi)
+    private string? SeatFor(NetMessage join, Connection connection, out Seat? seat, out bool vsAi)
     {
         seat = null;
         vsAi = join.VsAi;
@@ -167,14 +192,35 @@ public sealed class BattleServer : IAsyncDisposable
             team.Add(card);
         }
 
-        string player = new string((join.Name ?? "").Where(c => !char.IsControl(c)).ToArray()).Trim();
-        if (player.Length > MaxName)
+        NetProfile? profile = m_profiles.SignIn(join.ProfileId, join.Token);
+        if (profile == null)
         {
-            player = player[..MaxName];
+            return "no such profile";
         }
 
-        seat = new Seat(player.Length > 0 ? player : "Player", team, connection);
+        Seat made = new Seat(profile.Name, team, connection, profile);
+        lock (m_lock)
+        {
+            // A profile whose last connection is gone (left while it waited) is free again.
+            if (m_playing.TryGetValue(profile.Id, out Seat? holder) && (holder.Connection?.IsOpen == true))
+            {
+                return "that profile is already playing";
+            }
+
+            m_playing[profile.Id] = made;
+        }
+
+        seat = made;
         return null;
+    }
+
+    /// Frees a seat's profile for its next match (unless a newer seat holds it).
+    private void Release(Seat seat)
+    {
+        if ((seat.Profile != null) && m_playing.TryGetValue(seat.Profile.Id, out Seat? holder) && ReferenceEquals(holder, seat))
+        {
+            _ = m_playing.Remove(seat.Profile.Id);
+        }
     }
 
     private static List<Card> RandomTeam() =>
@@ -182,7 +228,8 @@ public sealed class BattleServer : IAsyncDisposable
 
     private async Task PlayAsync(Seat first, Seat second)
     {
-        Match match = new Match(first, second, (ulong)Random.Shared.NextInt64(), TurnSeconds, ShowLimit, m_log);
+        Match match = new Match(first, second, (ulong)Random.Shared.NextInt64(), TurnSeconds, ShowLimit, m_log,
+            (seat, won) => m_profiles.Record(seat.Profile!.Id, won));
         try
         {
             _ = await match.RunAsync(m_stop.Token);
@@ -192,6 +239,8 @@ public sealed class BattleServer : IAsyncDisposable
             lock (m_lock)
             {
                 MatchesPlayed++;
+                Release(first);
+                Release(second);
             }
 
             foreach (Seat seat in new[] { first, second })

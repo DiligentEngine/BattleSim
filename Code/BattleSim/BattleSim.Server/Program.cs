@@ -4,9 +4,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using BattleSim.Server;
 
-// BattleSim's battle server: `BattleSim.Server [--port 7420] [--turn-seconds 20]`, until Ctrl+C.
+// BattleSim's battle server: `BattleSim.Server [--port 7420] [--turn-seconds 20] [--profiles profiles.json]`,
+// until Ctrl+C. The profiles file is made on the first profile registered.
 int port = 7420;
 float turnSeconds = Battle.TurnSeconds;
+string profiles = "profiles.json";
 for (int i = 0; i < args.Length; i++)
 {
     string next = (i + 1 < args.Length) ? args[i + 1] : "";
@@ -20,8 +22,12 @@ for (int i = 0; i < args.Length; i++)
             turnSeconds = s;
             i++;
             break;
+        case "--profiles" when next.Length > 0:
+            profiles = next;
+            i++;
+            break;
         default:
-            Console.Error.WriteLine("usage: BattleSim.Server [--port 7420] [--turn-seconds 20]");
+            Console.Error.WriteLine("usage: BattleSim.Server [--port 7420] [--turn-seconds 20] [--profiles profiles.json]");
             return 2;
     }
 }
@@ -34,8 +40,10 @@ Console.CancelKeyPress += (_, e) =>
 };
 
 await using BattleServer server = new BattleServer(port, turnSeconds,
-    log: line => Console.WriteLine(DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + "  " + line));
+    log: line => Console.WriteLine(DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + "  " + line),
+    profiles: ProfileStore.Open(profiles));
 server.Start();
+Console.WriteLine($"{server.Profiles.Count} profiles in {System.IO.Path.GetFullPath(profiles)}");
 try
 {
     await Task.Delay(Timeout.Infinite, stop.Token);

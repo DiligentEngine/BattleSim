@@ -24,6 +24,15 @@ button.menu-btn.go:hover { background-color: #A8701A; }
 button.menu-btn:active { opacity: 0.75; }
 button.menu-btn:focus-visible { border: 3px solid #FFFFFF; }
 
+/* The profile screen: the kept profiles in a column, and the name field beside Play. */
+.profiles-name { font-size: 64px; }
+.profile-list { flex-direction: column; align-items: center; gap: 12px; margin-top: 10px; }
+button.menu-btn.profile-btn { width: 420px; height: 56px; font-size: 24px; }
+.name-panel { flex-direction: row; align-items: center; gap: 18px; margin-top: 10px; }
+textfield.name-field { width: 360px; height: 60px; font-size: 26px; color: #F4F1E8; background-color: #141B2E;
+                       border: 3px solid #8FA2C8; border-radius: 10px; padding: 0px 14px; }
+textfield.name-field:focus-visible { border: 3px solid #FFD866; }
+
 .result { flex-grow: 1; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
           background-color: rgba(0, 0, 0, 0.5); }
 .result-title { font-size: 96px; text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9); }

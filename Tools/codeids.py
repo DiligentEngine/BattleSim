@@ -23,6 +23,7 @@ IDS = {
         "TitleDoc": ("GuiDocumentAsset", "Title"),
         "WinDoc": ("GuiDocumentAsset", "Win"),
         "LoseDoc": ("GuiDocumentAsset", "Lose"),
+        "ProfilesDoc": ("GuiDocumentAsset", "Profiles"),
         "BattleScene": ("SceneDocument", "Battle"),
         "TitleScene": ("SceneDocument", "Title"),
         "TestScene": ("SceneDocument", "Test"),

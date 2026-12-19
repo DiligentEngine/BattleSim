@@ -13,4 +13,14 @@ public sealed class GameOptions
     public string TestTarget { get; set; } = "Golem";
 
     public bool TestPicked { get; set; }
+
+    /// The battle server online play uses ("host", "host:port" or "ws://..."): the game's choice
+    /// as Online opens (BATTLESIM_SERVER, else OnlineLink.DefaultServer); empty, the scene's own.
+    public string Server { get; set; } = "";
+
+    /// The profile to play online as, once chosen (or made: register's answer, kept).
+    public LocalProfile? Profile { get; set; }
+
+    /// The name for a new profile, when Online is to make one before it joins.
+    public string? NewName { get; set; }
 }

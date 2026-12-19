@@ -29,6 +29,13 @@ public sealed class OnlineLink : IDisposable
 
     public string Address { get; }
 
+    /// The battle server when nothing names one.
+    public const string DefaultServer = "localhost:7420";
+
+    /// The server to use: BATTLESIM_SERVER when set, else `configured`.
+    public static string ResolveServer(string configured) =>
+        Environment.GetEnvironmentVariable("BATTLESIM_SERVER") is { Length: > 0 } set ? set : configured;
+
     /// Made and not failed (sends before the upgrade completes wait for it).
     public bool IsOpen => (m_socket != null) && m_socket.IsOpen;
 

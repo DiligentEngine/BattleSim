@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using Diligent.Behavior;
 using Diligent.Engine.GUI;
 using Diligent.Engine.Run;
@@ -9,7 +11,9 @@ using Action = System.Action;
 /// battle and stopped when it ended; this adds the screens around it.
 ///
 /// - Title: the Title scene (the stage, the fighters idling) under the title screen: Fight! loads
-///   the Battle scene, Test the Test scene, Quit leaves.
+///   the Battle scene, Test the Test scene, Online the profile screen, Quit leaves.
+/// - Profiles: who to play online as (a profile kept for the server, or a new one by name), then
+///   the Online scene.
 /// - Battle: the Battle scene, whose BattleManager runs the battle and its HUD; "BattleOver"
 ///   (1 won, 0 lost) ends it.
 /// - Test: the Test scene, a practice battle over any unit and target (BattleManager's test mode).
@@ -27,6 +31,12 @@ public sealed class BattleSimGame : RunBehavior
 
     private const string LoseDoc = "{fb37c835-0b36-4b08-98b6-45edc8a96fa0}";
 
+    /// The profile screen, between Online and the Online scene.
+    private const string ProfilesDoc = "{ff5751a0-b293-4960-b1cb-60641a0ae5de}";
+
+    /// The most kept profiles the profile screen lists (its profile-N buttons).
+    private const int ProfileSlots = 5;
+
     private static readonly Guid BattleScene = new Guid("6905da78-9e1f-4443-bb64-c3b2b2cdacc5");
 
     private static readonly Guid TitleScene = new Guid("2a283ad0-7eec-4f6a-bc4c-7b5d0cd1e1c4");
@@ -41,11 +51,12 @@ public sealed class BattleSimGame : RunBehavior
         Battle,
         Result,
         Test,
+        Profiles,
     }
 
     private Phase m_phase = Phase.Title;
 
-    /// 0 the title, 1 the battle, 2 a result, 3 the test scene, for a playtest.
+    /// 0 the title, 1 the battle, 2 a result, 3 the test scene, 4 the profile screen, for a playtest.
     [BehaviorProperty]
     private int m_phaseNumber;
 
@@ -115,7 +126,7 @@ public sealed class BattleSimGame : RunBehavior
         Screen? screen = Screens?.PushDocument(TitleDoc);
         Wire(screen, "fight-btn", StartBattle);
         Wire(screen, "test-btn", StartTest);
-        Wire(screen, "online-btn", StartOnline);
+        Wire(screen, "online-btn", ShowProfiles);
         Wire(screen, "quit-btn", Quit);
     }
 
@@ -126,6 +137,92 @@ public sealed class BattleSimGame : RunBehavior
         _ = Run?.LoadScene(TestScene); // its BattleManager (test on) pushes the HUD as it starts
     }
 
+    /// Who to play online as: a kept profile for the server, or a new one by name.
+    private void ShowProfiles()
+    {
+        SetPhase(Phase.Profiles);
+        Options.Server = OnlineLink.ResolveServer(OnlineLink.DefaultServer);
+        List<LocalProfile> kept = LocalProfiles.For(FindService<RunSaves>(), Options.Server);
+        Screens?.Clear();
+        Screen? screen = Screens?.PushDocument(ProfilesDoc);
+        if (screen == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < ProfileSlots; i++)
+        {
+            if (screen.FindElement("profile-" + i.ToString(CultureInfo.InvariantCulture)) is Button button)
+            {
+                bool has = i < kept.Count;
+                button.Displayed = has;
+                if (has)
+                {
+                    LocalProfile profile = kept[i];
+                    button.Text = $"{profile.Name}   {profile.Wins}-{profile.Losses}";
+                    _ = button.AddEventListener(EventType.MouseClick, _ => PlayAs(profile));
+                }
+            }
+        }
+
+        bool none = kept.Count == 0;
+        Show(screen, "profile-list", !none);
+        Show(screen, "name-panel", none);
+        Show(screen, "new-btn", !none);
+        SetLabel(screen, "profiles-lead", none ? "Pick a name to play online" : "Play as");
+        SetLabel(screen, "profiles-help", "Server: " + Options.Server);
+        if ((screen.FindElement("name-field") is TextField field)
+            && (Environment.GetEnvironmentVariable("BATTLESIM_NAME") is { Length: > 0 } suggested))
+        {
+            field.Text = NetProfile.CleanName(suggested); // a playtest's, or a second game's
+        }
+
+        Wire(screen, "back-btn", ShowTitle);
+        Wire(screen, "new-btn", () =>
+        {
+            Show(screen, "name-panel", true);
+            Show(screen, "new-btn", false);
+            SetLabel(screen, "profiles-lead", "A new profile's name");
+        });
+        Wire(screen, "create-btn", () =>
+        {
+            string name = NetProfile.CleanName((screen.FindElement("name-field") as TextField)?.Text);
+            if (name.Length == 0)
+            {
+                SetLabel(screen, "profiles-help", "Type a name first");
+                return;
+            }
+
+            Options.Profile = null;
+            Options.NewName = name;
+            StartOnline();
+        });
+    }
+
+    private void PlayAs(LocalProfile profile)
+    {
+        Options.Profile = profile;
+        Options.NewName = null;
+        StartOnline();
+    }
+
+    private static void Show(Screen screen, string id, bool shown)
+    {
+        if (screen.FindElement(id) is UIWidget widget)
+        {
+            widget.Displayed = shown;
+        }
+    }
+
+    private static void SetLabel(Screen screen, string id, string text)
+    {
+        if (screen.FindElement(id) is Label label)
+        {
+            label.Text = text;
+        }
+    }
+
+    /// The Online scene, as Options says (a profile chosen or a name to make one).
     private void StartOnline()
     {
         m_wasOnline = true;

@@ -33,8 +33,31 @@ public sealed class TestClient : IAsyncDisposable
     public Task SendAsync(NetMessage message) =>
         m_socket.SendAsync(message.ToBytes(), WebSocketMessageType.Binary, true, Timeout(10));
 
-    public Task JoinAsync(string name, bool vsAi, params string[] team) =>
-        SendAsync(new NetMessage { Type = "join", Name = name, VsAi = vsAi, Team = [.. team] });
+    /// The profile this client plays as, once registered (its token included).
+    public NetProfile? Profile { get; set; }
+
+    /// Registers a profile named `name`: the server's answer, which this client then plays as.
+    public async Task<NetProfile> RegisterAsync(string name)
+    {
+        await SendAsync(new NetMessage { Type = "register", Name = name });
+        NetProfile made = (await ExpectAsync("profile")).Profile!;
+        Profile = made;
+        return made;
+    }
+
+    /// Joins as this client's profile, registering one named `name` first when it has none.
+    public async Task JoinAsync(string name, bool vsAi, params string[] team)
+    {
+        if (Profile == null)
+        {
+            _ = await RegisterAsync(name);
+        }
+
+        await SendAsync(new NetMessage
+        {
+            Type = "join", ProfileId = Profile!.Id, Token = Profile.Token, VsAi = vsAi, Team = [.. team],
+        });
+    }
 
     /// The next message, or null when the server closes the socket.
     public async Task<NetMessage?> ReceiveAsync(double seconds = 10)
