@@ -58,17 +58,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: game
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: DiligentEngine/DiligentEngine
           ref: ${{ inputs.engine_ref || vars.ENGINE_REF || 'master' }}
           path: engine
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
 
@@ -83,7 +83,7 @@ jobs:
           echo "hash=$(git ls-files -z $NATIVE_INPUTS | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-32)" >> "$GITHUB_OUTPUT"
           echo "engine=$(git rev-parse --short=10 HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: natives
         with:
           path: engine/Dependencies/*-Net/dist/Release-Linux64
@@ -119,7 +119,7 @@ jobs:
           echo "RELEASE=$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::8}" >> "$GITHUB_ENV"
           du -sh "$site"; ls -la "$site"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: battlesim-web
           path: ${{ env.SITE }}
