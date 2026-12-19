@@ -99,6 +99,39 @@ ICONS = {
     "StatusAttackDown": badge("#8E2418", "#6E1A10") + p("M30 92 L82 24 L94 34 L42 102 Z", "#E6E3EE") + p("M26 84 L48 106", "none", 8)
             + p("M92 116 L110 94 L100 94 L100 74 L84 74 L84 94 L74 94 Z", "#FF6B5E", 4),
 }
+
+# The Elementals: their three skills drawn alike in each element's colours, with its glyph (a
+# flame, a drop, a crystal, a swirl): the bolt (a trail and a glyph-marked orb), the charged shot
+# (the glyph large, sparks about it) and the surge (a burst, the glyph at its heart).
+def glyph(el, fill, cx=64, cy=64, s=1.0):
+    t = '<g transform="translate(%g %g) scale(%g) translate(-64 -64)">' % (cx, cy, s)
+    if el == "Fire":
+        g = p("M64 18 Q94 46 92 74 Q90 106 64 110 Q38 106 36 76 Q36 54 52 40 Q54 58 62 62 Q58 38 64 18 Z", fill, 6)
+    elif el == "Water":
+        g = p("M64 16 Q96 58 96 80 Q96 110 64 110 Q32 110 32 80 Q32 58 64 16 Z", fill, 6) + ln("M50 82 Q50 96 62 100", "#FFFFFF", 6)
+    elif el == "Earth":
+        g = p("M64 14 L92 40 L86 104 L42 104 L36 40 Z", fill, 6) + ln("M64 14 L64 104 M36 40 L64 56 L92 40", INK, 4)
+    else:
+        g = inked("M64 64 m-8 0 a8 8 0 1 1 16 0 a20 20 0 1 1 -40 0 a32 32 0 1 1 64 0", fill, 8)
+    return t + g + "</g>"
+
+ELEMENTS = {  # bg, bg2, glyph fill, trail
+    "Fire": ("#FF6A3A", "#C9402A", "#FFD45A", "#FFF08A"),
+    "Water": ("#5EC8F2", "#3A8FD0", "#E6FBFF", "#BFF1FF"),
+    "Earth": ("#B08355", "#7E5A3A", "#7FE3C4", "#E2C9A6"),
+    "Air": ("#8FB4DE", "#6A8FC0", "#FFFFFF", "#E6F4FF"),
+}
+ELEMENT_SKILLS = {"Fire": ("FlameBolt", "Scorch", "Inferno"), "Water": ("WaterBolt", "Drench", "Torrent"),
+                  "Earth": ("StoneBolt", "Crush", "Quake"), "Air": ("Gust", "Squall", "Cyclone")}
+BURST = "M64 10 L74 42 L106 28 L90 58 L118 68 L88 78 L100 110 L70 92 L58 120 L50 90 L18 100 L36 72 L10 56 L42 50 L30 20 L54 40 Z"
+for el, (bg, bg2, fill, trail) in ELEMENTS.items():
+    bolt, imbue, surge = ELEMENT_SKILLS[el]
+    ICONS[bolt] = badge(bg, bg2) + inked("M20 108 Q36 70 66 56", trail, 7) + glyph(el, fill, 82, 44, 0.5)
+    ICONS[imbue] = (badge(bg2, bg2) + glyph(el, fill, 64, 66, 0.82)
+                    + p("M104 18 L108 28 L118 32 L108 36 L104 46 L100 36 L90 32 L100 28 Z", "#FFFFFF", 3)
+                    + p("M24 84 L27 91 L34 94 L27 97 L24 104 L21 97 L14 94 L21 91 Z", "#FFFFFF", 3))
+    ICONS[surge] = badge(bg, bg2) + p(BURST, trail, 5) + glyph(el, fill, 64, 66, 0.42)
+
 names = list(ICONS)
 cols = 6
 html = ['<html><body style="margin:0;background:transparent"><div style="display:grid;grid-template-columns:repeat(%d,%dpx)">' % (cols, S)]

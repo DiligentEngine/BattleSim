@@ -45,7 +45,7 @@ public sealed partial class BattleManager
             battle.HideSkills();
             battle.SetText("hint", actor.Name + " is thinking...");
             m_wait = battle.m_aiWait;
-            m_command = BattleAi.Choose(battle.m_battle!, battle.m_aiRng, actor.IsPlayer ? -1 : battle.m_aiSkill);
+            m_command = BattleAi.Choose(battle.m_battle!, battle.m_aiRng, (actor.IsPlayer && !battle.m_test) ? -1 : battle.m_aiSkill);
             if (m_command.Target != m_command.Actor)
             {
                 battle.m_fighters[m_command.Target].SetTargetable(true);

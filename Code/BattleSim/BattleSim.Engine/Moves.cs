@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 
 /// How an attack reaches its target.
@@ -146,6 +147,26 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_fennel;
     private static Moveset? s_ripple;
     private static Moveset? s_ember;
+    private static readonly Dictionary<string, Moveset> s_elementals = [];
+
+    private static readonly Guid ElementalIdle = new Guid("5728b9d2-6082-4bb9-abcb-7f044cad27df");
+    private static readonly Guid ElementalTakeHit = new Guid("99a9715e-112f-45f1-b77c-8305bd900961");
+    private static readonly Guid ElementalDie = new Guid("9f8a93f9-d12c-49e2-9708-756ea44a783a");
+    private static readonly Guid ElementalCelebrate = new Guid("4b3947af-b35f-46b9-9a93-df4643011e33");
+    private static readonly Guid ElementalWalk = new Guid("66e9e2ce-0e23-4b3a-8331-9908671aed3c");
+    private static readonly Guid ElementalBolt = new Guid("aa1114e1-9a35-4cc8-a7df-3252df2e7405");
+    private static readonly Guid ElementalImbue = new Guid("4a698e13-7fc5-4513-bbc5-55b48a3b2af5");
+    private static readonly Guid ElementalSurge = new Guid("b567d201-97c5-4867-a6e9-ec5b81f2fd41");
+    private static readonly Guid FxEmberSpark = new Guid("018783d8-f2fe-461b-bc2b-225237f8e51e");
+    private static readonly Guid FxSparkHit = new Guid("aa2a3589-1b0e-4ba8-acdd-c4db708eed17");
+    private static readonly Guid FxBigFireball = new Guid("994e2278-8e8e-489c-ab80-75608471abe0");
+    private static readonly Guid FxFireBurst = new Guid("5fc8f163-16b2-4480-ac85-245be2d1cf42");
+    private static readonly Guid FxStoneBolt = new Guid("af65a74e-c090-4413-902e-9dade30973ec");
+    private static readonly Guid FxRockfall = new Guid("7ea787f0-7250-4aa3-a6a4-e756f6b4e63d");
+    private static readonly Guid FxWindBolt = new Guid("57ff8945-3f12-4a85-82ac-8e3acbf75ecb");
+    private static readonly Guid FxWindHit = new Guid("95312e97-b339-47f5-b916-de7f82ac0dbb");
+    private static readonly Guid FxSquall = new Guid("653f3425-15d5-44ed-a56a-abec4493bb84");
+    private static readonly Guid FxCyclone = new Guid("85890cca-2d0f-4d15-9abe-5266ee0e2a53");
 
     /// The moveset of a card's model (its variant for the Slime: "Green" the enemy's), or none.
     public static Moveset? For(string card, string variant)
@@ -227,14 +248,56 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                 return Ready(EmberIdle) ? (s_ember ??= new Moveset(EmberIdle, EmberTakeHit, EmberDie,
                     EmberCelebrate, EmberWalk,
                     [
-                        new Move(EmberFlick, MoveKind.Projectile, FxEmberBolt, FxFireHit),
-                        new Move(EmberFireSpit, MoveKind.Projectile, FxFireball, FxFireHit),
+                        new Move(EmberFlick, MoveKind.Projectile, FxEmberSpark, FxSparkHit),
+                        new Move(EmberFireSpit, MoveKind.Projectile, FxBigFireball, FxFireBurst),
                         new Move(EmberFlare, MoveKind.Slam, FxFlare, Shake: 0.4f),
                     ], 0.42f, 0.22f)) : null;
+
+            case "Fire Elemental":
+                return Elemental(card,
+                    new Move(ElementalBolt, MoveKind.Projectile, FxEmberBolt, FxFireHit),
+                    new Move(ElementalImbue, MoveKind.Projectile, FxBigFireball, FxFireBurst),
+                    new Move(ElementalSurge, MoveKind.Slam, FxFlare, Shake: 0.4f));
+
+            case "Water Elemental":
+                return Elemental(card,
+                    new Move(ElementalBolt, MoveKind.Projectile, FxWaterBall, FxWaterSplash),
+                    new Move(ElementalImbue, MoveKind.Slam, FxSoak, Shake: 0.0f),
+                    new Move(ElementalSurge, MoveKind.Slam, FxTidalWave, Shake: 0.4f));
+
+            case "Earth Elemental":
+                return Elemental(card,
+                    new Move(ElementalBolt, MoveKind.Projectile, FxStoneBolt, FxRockHit),
+                    new Move(ElementalImbue, MoveKind.Slam, FxRockfall, Shake: 0.3f),
+                    new Move(ElementalSurge, MoveKind.Slam, FxSlam, Shake: 0.6f));
+
+            case "Air Elemental":
+                return Elemental(card,
+                    new Move(ElementalBolt, MoveKind.Projectile, FxWindBolt, FxWindHit),
+                    new Move(ElementalImbue, MoveKind.Slam, FxSquall, Shake: 0.0f),
+                    new Move(ElementalSurge, MoveKind.Slam, FxCyclone, Shake: 0.3f));
 
             default:
                 return null;
         }
+    }
+
+    /// The Elementals: one model's clips for all four, each element with its own effects.
+    private static Moveset? Elemental(string card, Move bolt, Move imbue, Move surge)
+    {
+        if (!Ready(ElementalIdle))
+        {
+            return null;
+        }
+
+        if (!s_elementals.TryGetValue(card, out Moveset? moves))
+        {
+            moves = new Moveset(ElementalIdle, ElementalTakeHit, ElementalDie, ElementalCelebrate, ElementalWalk,
+                [bolt, imbue, surge], 0.55f, 0.24f);
+            s_elementals[card] = moves;
+        }
+
+        return moves;
     }
 
     private static bool Ready(Guid id) => id != Guid.Empty;

@@ -17,15 +17,35 @@ public sealed partial class BattleManager
     [BehaviorProperty]
     private bool m_test;
 
+    /// The first visit's picks, for a playtest (empty: Pip on the Golem); the panel's picks are
+    /// kept from then on. In the test scene the forced skill (`aiSkill`) is your unit's on Auto.
+    [BehaviorProperty]
+    private string m_mine = "";
+
+    [BehaviorProperty]
+    private string m_target = "";
+
+    /// Auto from the start, for a playtest.
+    [BehaviorProperty]
+    private bool m_autoStart;
+
     private static string s_mine = "Pip";
     private static string s_target = "Golem";
+    private static bool s_picked;
     private bool m_restart;
 
-    private const int PickSlots = 12;
+    private const int PickSlots = 16;
 
     /// Your unit and its target, the others turned off: false until every fighter has started.
     private bool GatherTest(Scene scene)
     {
+        if (!s_picked)
+        {
+            s_mine = (m_mine.Length > 0) ? m_mine : s_mine;
+            s_target = (m_target.Length > 0) ? m_target : s_target;
+            s_auto |= m_autoStart;
+        }
+
         List<Fighter> all = Fighter.In(scene).ToList();
         if (all.Count < 2 * Card.Roster.Length)
         {
@@ -106,6 +126,7 @@ public sealed partial class BattleManager
 
     private void Pick(bool mine, string name)
     {
+        s_picked = true;
         if (mine)
         {
             s_mine = name;

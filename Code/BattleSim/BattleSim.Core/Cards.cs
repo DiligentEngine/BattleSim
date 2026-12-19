@@ -217,7 +217,44 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
             33, Cooldown: 4),
     ]);
 
-    public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple, Ember];
+    /// The Elementals: one creature in four elements, each a card of its own on the same three
+    /// skills (a bolt, a charged shot that leaves the element's mark, a surge over every enemy),
+    /// its stats leaning its element's way: fire hits hardest, water steadiest, earth sturdiest,
+    /// air fastest. Fire burns, water soaks (defense down), earth crushes (attack down), air
+    /// slows.
+    public static readonly Card FireElemental = Elemental("Fire", 165, 54, 30, 50,
+        ("Flame Bolt", "Hurls a bolt of flame at the enemy."),
+        ("Scorch", "Scorches the enemy: it burns for two turns.", 1.5f, Effects.Burned),
+        ("Inferno", "Engulfs every enemy in flame."), 1.3f, 34);
+
+    public static readonly Card WaterElemental = Elemental("Water", 180, 50, 34, 48,
+        ("Water Bolt", "Hurls a bolt of water at the enemy."),
+        ("Drench", "Drenches the enemy: its defense down for two turns.", 1.7f, Effects.Soaked),
+        ("Torrent", "Pours a torrent over every enemy."), 1.4f, 37);
+
+    public static readonly Card EarthElemental = Elemental("Earth", 200, 48, 42, 40,
+        ("Stone Bolt", "Hurls a chunk of stone at the enemy."),
+        ("Crush", "Crushes the enemy under stone: its attack down for two turns.", 1.8f, Effects.Weakened),
+        ("Quake", "Shakes the ground under every enemy."), 1.4f, 40);
+
+    public static readonly Card AirElemental = Elemental("Air", 160, 50, 28, 58,
+        ("Gust", "Hurls a blast of wind at the enemy."),
+        ("Squall", "Buffets the enemy with a squall: its speed down for two turns.", 1.4f, Effects.Slowed),
+        ("Cyclone", "Whirls a cyclone through every enemy."), 1.2f, 43);
+
+    private static Card Elemental(string element, int hp, int attack, int defense, int speed,
+        (string Name, string Text) bolt, (string Name, string Text, float Modifier, StatusEffect Mark) imbue,
+        (string Name, string Text) surge, float surgeModifier, int firstId) =>
+        new Card(element + " Elemental", hp, attack, defense, speed,
+        [
+            new Skill(bolt.Name, bolt.Text, SkillTarget.SingleEnemy, 1.7f, firstId),
+            new Skill(imbue.Name, imbue.Text, SkillTarget.SingleEnemy,
+                [SkillAction.Hit(imbue.Modifier), SkillAction.Apply(imbue.Mark, ActionTarget.Aimed)], firstId + 1, Cooldown: 3),
+            new Skill(surge.Name, surge.Text, SkillTarget.AllEnemies, surgeModifier, firstId + 2, cooldown: 4),
+        ]);
+
+    public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple, Ember,
+        FireElemental, WaterElemental, EarthElemental, AirElemental];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -229,6 +266,10 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Fennel" => Fennel,
         "Ripple" => Ripple,
         "Ember" => Ember,
+        "Fire Elemental" => FireElemental,
+        "Water Elemental" => WaterElemental,
+        "Earth Elemental" => EarthElemental,
+        "Air Elemental" => AirElemental,
         _ => Slime,
     };
 }

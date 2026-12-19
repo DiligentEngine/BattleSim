@@ -620,6 +620,141 @@ def flare(t):
                [gravity(0.4), drag(0.4), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=40, space=WORLD),
     ]
 
+# Ember's two shots, told apart: Flick a small, quick spark (a white-hot point, a glittering trail
+# of sparks streaking behind) that pops in sparks; Fire Spit a big fireball (a hot core in a wide
+# flame halo, flame licks and dark smoke rolling off behind) that bursts in a ring of flame.
+SMOKE = (0.3, 0.24, 0.28, 0.55)
+
+def ember_spark(t):
+    return [
+        system(t, "Core", 20, [position(kind=1, radius=0.005), lifetime(0.05, 0.06), velocity((0, 0, 0), (0, 0, 0)),
+                               size((0.11, 0.11), (0.12, 0.12)), color((1.0, 0.97, 0.85, 1.0))], [], texture=DOT, rate=90.0),
+        system(t, "Glow", 20, [position(kind=1, radius=0.01), lifetime(0.06, 0.08), velocity((0, 0, 0), (0, 0, 0)),
+                               size((0.26, 0.26), (0.3, 0.3)), color(FIRE_HOT)], [alpha_over_life((0, 0.8), (1, 0.8))], texture=DOT, rate=80.0),
+        system(t, "Glitter", 120, [position(kind=1, radius=0.02), lifetime(0.25, 0.5), velocity((0, 0.2, 0), (0.9, 0.9, 0.9)),
+                                   size((0.03, 0.03), (0.05, 0.05)), color(FIRE_HOT, (1.0, 0.95, 0.7, 1.0))],
+               [gravity(0.8), drag(1.0), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, space=WORLD, rate=220.0),
+    ]
+
+def spark_hit(t):
+    return [
+        system(t, "Pop", 2, [position(), lifetime(0.15, 0.15), velocity((0, 0, 0), (0, 0, 0)), size((0.45, 0.45), (0.45, 0.45)), color((1.0, 0.95, 0.75, 1.0))],
+               [size_over_life((0, 0.4), (1, 1.1)), alpha_over_life((0, 1), (1, 0))], texture=DOT, burst=1, space=WORLD),
+        system(t, "Sparks", 50, [position(kind=1, radius=0.05), lifetime(0.25, 0.5), velocity((0, 1.0, 0), (2.4, 1.6, 2.4), outward=2.2, kind=1, radius=0.05),
+                                 size((0.025, 0.025), (0.04, 0.04)), color(FIRE_HOT, (1.0, 0.95, 0.7, 1.0))],
+               [gravity(1.4), drag(1.5), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, burst=40, space=WORLD),
+    ]
+
+def fireball(t):
+    return [
+        system(t, "Core", 30, [position(kind=1, radius=0.02), lifetime(0.06, 0.08), velocity((0, 0, 0), (0, 0, 0)),
+                               size((0.24, 0.24), (0.27, 0.27)), color(FIRE_HOT)], [], texture=DOT, rate=90.0),
+        system(t, "Halo", 40, [position(kind=1, radius=0.05), lifetime(0.08, 0.12), velocity((0, 0, 0), (0.3, 0.3, 0.3)),
+                               size((0.5, 0.5), (0.6, 0.6)), color(FIRE)], [alpha_over_life((0, 0.75), (1, 0.4))], texture=DOT, rate=110.0),
+        system(t, "Licks", 120, [position(kind=1, radius=0.12), lifetime(0.2, 0.35), velocity((0, 0.8, 0), (0.6, 0.4, 0.6)),
+                                 size((0.14, 0.14), (0.24, 0.24)), color(FIRE, FIRE_DEEP)],
+               [size_over_life((0, 1), (1, 0.2)), alpha_over_life((0, 1), (1, 0))], texture=DOT, space=WORLD, rate=180.0),
+        system(t, "Smoke", 80, [position(kind=1, radius=0.08), lifetime(0.5, 0.8), velocity((0, 0.6, 0), (0.25, 0.2, 0.25)),
+                                size((0.18, 0.18), (0.28, 0.28)), color(SMOKE)],
+               [size_over_life((0, 0.6), (1, 1.8)), alpha_over_life((0, 0), (0.2, 0.8), (1, 0))], texture=DOT, space=WORLD, rate=70.0, blend=ALPHA),
+    ]
+
+def fire_burst(t):
+    return fire_hit(t) + [
+        system(t, "Ring", 2, [position(), lifetime(0.5, 0.5), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(FIRE)],
+               [size_over_life((0, 0.3), (1, 1.6)), alpha_over_life((0, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Wreath", 60, [position(kind=1, radius=0.35), lifetime(0.5, 0.8), velocity((0, 1.6, 0), (0.3, 0.5, 0.3)),
+                                 size((0.14, 0.14), (0.24, 0.24)), color(FIRE, FIRE_DEEP)],
+               [size_over_life((0, 1), (1, 0.2)), alpha_over_life((0, 0), (0.15, 1), (1, 0))], texture=DOT, burst=45, space=WORLD),
+        system(t, "Smoke", 14, [position(kind=1, radius=0.2), lifetime(0.8, 1.2), velocity((0, 0.9, 0), (0.4, 0.3, 0.4)),
+                                size((0.3, 0.3), (0.45, 0.45)), color(SMOKE)],
+               [size_over_life((0, 0.6), (1, 1.6)), alpha_over_life((0, 0), (0.25, 0.7), (1, 0))], texture=DOT, burst=10, space=WORLD, blend=ALPHA),
+    ]
+
+# The Elementals' own: Earth's stone bolt (a tumbling chunk shedding grit) and Crush (rocks
+# dropping onto the target in a cloud of dust); Air's gust (a pale whirl trailing streaks), where
+# it lands (a puff ring and streaks thrown out), Squall (wisps whirling about the target) and
+# Cyclone (a rising funnel of rings and streaks on each enemy). Fire's and Water's are Ember's
+# and Ripple's.
+EARTH = (0.62, 0.48, 0.34, 1.0); EARTH_DARK = (0.4, 0.3, 0.22, 1.0); GRIT = (0.78, 0.68, 0.55, 0.8)
+WIND = (0.86, 0.95, 1.0, 0.85); WIND_BLUE = (0.62, 0.8, 0.96, 0.8)
+
+def stone_bolt(t):
+    return [
+        system(t, "Rock", 20, [position(kind=1, radius=0.005), lifetime(0.06, 0.08), velocity((0, 0, 0), (0, 0, 0)),
+                               size((0.2, 0.2), (0.22, 0.22)), color(EARTH_DARK)], [], texture=DOT, rate=80.0, blend=ALPHA),
+        system(t, "Face", 20, [position(kind=1, radius=0.01), lifetime(0.06, 0.08), velocity((0, 0, 0), (0, 0, 0)),
+                               size((0.14, 0.14), (0.15, 0.15)), color(EARTH)], [], texture=DOT, rate=80.0, blend=ALPHA),
+        system(t, "Grit", 90, [position(kind=1, radius=0.06), lifetime(0.3, 0.5), velocity((0, 0.0, 0), (0.4, 0.4, 0.4)),
+                               size((0.03, 0.03), (0.06, 0.06)), color(EARTH, GRIT)],
+               [gravity(2.0), alpha_over_life((0, 1), (1, 0))], texture=DOT, space=WORLD, rate=120.0, blend=ALPHA),
+        system(t, "Dust", 40, [position(kind=1, radius=0.05), lifetime(0.4, 0.6), velocity((0, 0.2, 0), (0.15, 0.15, 0.15)),
+                               size((0.12, 0.12), (0.2, 0.2)), color(GRIT)],
+               [size_over_life((0, 0.6), (1, 1.6)), alpha_over_life((0, 0.6), (1, 0))], texture=DOT, space=WORLD, rate=50.0, blend=ALPHA),
+    ]
+
+def rockfall(t):
+    return [
+        system(t, "Rocks", 24, [position(kind=1, radius=0.3), lifetime(0.7, 0.9), velocity((0, 3.4, 0), (0.6, 0.5, 0.6)),
+                                size((0.12, 0.12), (0.22, 0.22)), color(EARTH, EARTH_DARK)],
+               [gravity(4.0), alpha_over_life((0, 0), (0.1, 1), (0.85, 1), (1, 0))], texture=DOT, burst=14, space=WORLD, blend=ALPHA),
+        system(t, "Dust", 20, [position(kind=1, radius=0.3), lifetime(0.7, 1.0), velocity((0, 0.3, 0), (0.6, 0.2, 0.6), outward=1.0, kind=1, radius=0.3),
+                               size((0.35, 0.35), (0.55, 0.55)), color(GRIT)],
+               [drag(2.0), size_over_life((0, 0.5), (1, 1.5)), alpha_over_life((0, 0), (0.3, 0.8), (1, 0))], texture=DOT, burst=14, space=WORLD, blend=ALPHA),
+        system(t, "Chips", 30, [position(kind=1, radius=0.12), lifetime(0.4, 0.7), velocity((0, 1.8, 0), (1.4, 0.6, 1.4), outward=1.4, kind=1, radius=0.12),
+                                size((0.05, 0.05), (0.09, 0.09)), color(EARTH, EARTH_DARK)],
+               [gravity(3.0), alpha_over_life((0, 0), (0.3, 1), (1, 0))], texture=DOT, burst=20, space=WORLD, blend=ALPHA),
+    ]
+
+def wind_bolt(t):
+    return [
+        system(t, "Core", 20, [position(kind=1, radius=0.01), lifetime(0.06, 0.08), velocity((0, 0, 0), (0, 0, 0)),
+                               size((0.2, 0.2), (0.22, 0.22)), color(WIND)], [alpha_over_life((0, 0.8), (1, 0.8))], texture=DOT, rate=80.0),
+        system(t, "Whirl", 30, [position(kind=1, radius=0.01), lifetime(0.1, 0.14), velocity((0, 0, 0), (0, 0, 0)),
+                                size((0.38, 0.38), (0.42, 0.42)), color(WIND_BLUE)], [size_over_life((0, 0.6), (1, 1.2)), alpha_over_life((0, 0.7), (1, 0))], texture=RING, rate=60.0),
+        system(t, "Streaks", 120, [position(kind=1, radius=0.1), lifetime(0.2, 0.35), velocity((0, 0, 0), (1.2, 1.2, 1.2)),
+                                   size((0.03, 0.03), (0.05, 0.05)), color(WIND, WIND_BLUE)],
+               [drag(2.0), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, space=WORLD, rate=200.0),
+    ]
+
+def wind_hit(t):
+    return [
+        system(t, "Puff", 2, [position(), lifetime(0.45, 0.45), velocity((0, 0, 0), (0, 0, 0)), size((1.0, 1.0), (1.0, 1.0)), color(WIND)],
+               [size_over_life((0, 0.3), (1, 1.6)), alpha_over_life((0, 1), (1, 0))], texture=RING, burst=1, space=WORLD),
+        system(t, "Clouds", 14, [position(kind=1, radius=0.15), lifetime(0.5, 0.8), velocity((0, 0.3, 0), (0.6, 0.3, 0.6), outward=1.5, kind=1, radius=0.15),
+                                 size((0.25, 0.25), (0.4, 0.4)), color(WIND)],
+               [drag(2.5), size_over_life((0, 0.6), (1, 1.4)), alpha_over_life((0, 0.9), (1, 0))], texture=DOT, burst=10, space=WORLD, blend=ALPHA),
+        system(t, "Streaks", 50, [position(kind=1, radius=0.05), lifetime(0.25, 0.45), velocity((0, 0.3, 0), (2.6, 1.2, 2.6), outward=2.6, kind=1, radius=0.05),
+                                  size((0.03, 0.03), (0.05, 0.05)), color(WIND, WIND_BLUE)],
+               [drag(2.0), alpha_over_life((0, 1), (1, 0))], texture=DOT, render=STRETCHED, burst=40, space=WORLD),
+    ]
+
+def squall(t):
+    return [
+        system(t, "Rings", 8, [position(kind=1, radius=0.05), lifetime(0.7, 0.9), velocity((0, 0.9, 0), (0.1, 0.3, 0.1)),
+                               size((0.7, 0.7), (0.9, 0.9)), color(WIND_BLUE)],
+               [size_over_life((0, 0.5), (1, 1.3)), alpha_over_life((0, 0), (0.3, 0.8), (1, 0))], texture=RING, burst=5, space=WORLD),
+        system(t, "Wisps", 80, [position(kind=1, radius=0.4), lifetime(0.6, 1.0), velocity((0, 0.8, 0), (1.6, 0.4, 1.6)),
+                                size((0.04, 0.04), (0.07, 0.07)), color(WIND, WIND_BLUE)],
+               [drag(1.2), attractor(2.5, (0, 0.6, 0), 0.0), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, render=STRETCHED, burst=60, space=LOCAL),
+        system(t, "Clouds", 10, [position(kind=1, radius=0.3), lifetime(0.8, 1.1), velocity((0, 0.4, 0), (0.3, 0.2, 0.3)),
+                                 size((0.3, 0.3), (0.45, 0.45)), color(WIND)],
+               [size_over_life((0, 0.6), (1, 1.4)), alpha_over_life((0, 0), (0.3, 0.7), (1, 0))], texture=DOT, burst=8, space=WORLD, blend=ALPHA),
+    ]
+
+def cyclone(t):
+    return [
+        system(t, "Funnel", 16, [position(kind=1, radius=0.02), lifetime(0.6, 0.8), velocity((0, 2.2, 0), (0.05, 0.2, 0.05)),
+                                 size((0.5, 0.5), (0.6, 0.6)), color(WIND_BLUE)],
+               [size_over_life((0, 0.6), (1, 2.0)), alpha_over_life((0, 0), (0.2, 0.9), (1, 0))], texture=RING, burst=12, space=WORLD),
+        system(t, "Swirl", 120, [position(kind=1, radius=0.5), lifetime(0.6, 1.0), velocity((0, 2.0, 0), (2.2, 0.6, 2.2)),
+                                 size((0.04, 0.04), (0.07, 0.07)), color(WIND, WIND_BLUE)],
+               [drag(1.0), attractor(3.0, (0, 1.0, 0), 0.0), alpha_over_life((0, 0), (0.2, 1), (1, 0))], texture=DOT, render=STRETCHED, burst=90, space=LOCAL),
+        system(t, "Dust", 14, [position(kind=1, radius=0.4), lifetime(0.6, 0.9), velocity((0, 0.3, 0), (0.6, 0.2, 0.6), outward=1.4, kind=1, radius=0.4),
+                               size((0.3, 0.3), (0.5, 0.5)), color(WIND)],
+               [drag(2.0), size_over_life((0, 0.5), (1, 1.5)), alpha_over_life((0, 0), (0.25, 0.7), (1, 0))], texture=DOT, burst=10, space=WORLD, blend=ALPHA),
+    ]
+
 def burn_tick(t):
     return [
         system(t, "Flames", 30, [position(kind=1, radius=0.22), lifetime(0.4, 0.7), velocity((0, 1.4, 0), (0.25, 0.4, 0.25)),
@@ -708,6 +843,16 @@ def main():
     prefab("FxFireHit", effect("EmberFireHit", fire_hit), lifetime_class, 1.2)
     prefab("FxFlare", effect("EmberFlare", flare), lifetime_class, 1.6)
     prefab("FxBurnTick", effect("EmberBurnTick", burn_tick), lifetime_class, 1.4)
+    prefab("FxEmberSpark", effect("EmberSpark", ember_spark), lifetime_class, 3.0)
+    prefab("FxSparkHit", effect("EmberSparkHit", spark_hit), lifetime_class, 1.0)
+    prefab("FxBigFireball", effect("EmberBigFireball", fireball), lifetime_class, 3.0)
+    prefab("FxFireBurst", effect("EmberFireBurst", fire_burst), lifetime_class, 1.6)
+    prefab("FxStoneBolt", effect("ElementalStoneBolt", stone_bolt), lifetime_class, 3.0)
+    prefab("FxRockfall", effect("ElementalRockfall", rockfall), lifetime_class, 1.6)
+    prefab("FxWindBolt", effect("ElementalWindBolt", wind_bolt), lifetime_class, 3.0)
+    prefab("FxWindHit", effect("ElementalWindHit", wind_hit), lifetime_class, 1.2)
+    prefab("FxSquall", effect("ElementalSquall", squall), lifetime_class, 1.6)
+    prefab("FxCyclone", effect("ElementalCyclone", cyclone), lifetime_class, 1.6)
     prefab("FxWaterBall", effect("RippleWaterBall", goo_blob(WATER, WATER_DARK)), lifetime_class, 3.0)
     prefab("FxWaterSplash", effect("RippleWaterSplash", goo_splat(WATER, WATER_DARK)), lifetime_class, 1.2)
     prefab("FxSoak", effect("RippleSoak", soak), lifetime_class, 1.8)

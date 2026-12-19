@@ -31,6 +31,10 @@
           <Button id="mine-9" class="pick" text=""/>
           <Button id="mine-10" class="pick" text=""/>
           <Button id="mine-11" class="pick" text=""/>
+          <Button id="mine-12" class="pick" text=""/>
+          <Button id="mine-13" class="pick" text=""/>
+          <Button id="mine-14" class="pick" text=""/>
+          <Button id="mine-15" class="pick" text=""/>
       </Panel>
       <Label class="test-head" text="Target"/>
       <Panel class="test-list">
@@ -46,6 +50,10 @@
           <Button id="target-9" class="pick" text=""/>
           <Button id="target-10" class="pick" text=""/>
           <Button id="target-11" class="pick" text=""/>
+          <Button id="target-12" class="pick" text=""/>
+          <Button id="target-13" class="pick" text=""/>
+          <Button id="target-14" class="pick" text=""/>
+          <Button id="target-15" class="pick" text=""/>
       </Panel>
     </Panel>
     <Panel class="hud-options">

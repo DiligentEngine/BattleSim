@@ -59,11 +59,15 @@ TEST_UNITS = [
     ("Fennel", "Fennel", "medium", 0.66, ("", "")),
     ("Ripple", "Ripple", "medium", 0.66, ("", "")),
     ("Ember", "Ember", "medium", 0.66, ("", "")),
+    ("Fire Elemental", "Elemental", "medium", 0.66, ("Fire", "Fire")),
+    ("Water Elemental", "Elemental", "medium", 0.66, ("Water", "Water")),
+    ("Earth Elemental", "Elemental", "medium", 0.66, ("Earth", "Earth")),
+    ("Air Elemental", "Elemental", "medium", 0.66, ("Air", "Air")),
 ]
 TEST_AT = ((-2.4, 0.0, 0.6), (2.4, 0.0, 0.6))
 
 # Where each fighter's plate hangs: just over its head (or its ears, gills or wings), in metres.
-PLATE_HEIGHT = {"Pip": 1.55, "Fennel": 1.6, "Bramble": 1.25, "Golem": 2.9, "Bat": 1.95, "Slime": 1.3, "Ripple": 1.5, "Ember": 1.45}
+PLATE_HEIGHT = {"Pip": 1.55, "Fennel": 1.6, "Bramble": 1.25, "Golem": 2.9, "Bat": 1.95, "Slime": 1.3, "Ripple": 1.5, "Ember": 1.45, "Elemental": 2.05}
 
 # The animated models: their scale on the stage, their sockets, and the placeholder each stands in
 # for until it is imported (by variant).
@@ -76,6 +80,8 @@ ANIMATED = {
     "Fennel": {"scale": 1.5, "socket": "cast", "placeholder": {"": "Julius"}},
     "Ripple": {"scale": 1.5, "socket": "cast", "placeholder": {"": "SlimeBlue"}},
     "Ember": {"scale": 1.5, "socket": "cast", "placeholder": {"": "SlimeGreen"}},
+    "Elemental": {"scale": 1.6, "socket": "cast",
+                  "placeholder": {"Fire": "SlimeGreen", "Water": "SlimeBlue", "Earth": "SlimeGreen", "Air": "SlimeBlue"}},
 }
 FACING = {0: 62.0, 1: -62.0}  # the player's face +X (toward the enemy), turned a little to the camera
 # The rows zigzag (the middle fighter wider out), so a front fighter's plate does not hide the one
@@ -306,13 +312,25 @@ def main():
                 for card, mdl, size, ring, variants in TEST_UNITS:
                     entry = (card, mdl, 0, TEST_AT[team], size, ring, variants[team])
                     fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle,
-                            name=("Ally" if team == 0 else "Enemy") + card)
+                            name=("Ally" if team == 0 else "Enemy") + card.replace(" ", ""))
         else:
             for team, row in ((0, PLAYER), (1, ENEMY)):
                 for entry in row:
                     fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle)
         if name == "Test":
-            d.level_script(cls["BattleManager"], test=True)
+            # Playtest settings, from the environment: BATTLESIM_TEST_UNIT and BATTLESIM_TEST_TARGET
+            # (the first picks, by card name), BATTLESIM_AI_SKILL (the skill your unit uses on
+            # Auto) and BATTLESIM_TEST_AUTO (Auto from the start).
+            playtest = {}
+            if os.environ.get("BATTLESIM_TEST_UNIT"):
+                playtest["mine"] = os.environ["BATTLESIM_TEST_UNIT"]
+            if os.environ.get("BATTLESIM_TEST_TARGET"):
+                playtest["target"] = os.environ["BATTLESIM_TEST_TARGET"]
+            if os.environ.get("BATTLESIM_AI_SKILL"):
+                playtest["aiSkill"] = int(os.environ["BATTLESIM_AI_SKILL"])
+            if os.environ.get("BATTLESIM_TEST_AUTO"):
+                playtest["autoStart"] = True
+            d.level_script(cls["BattleManager"], test=True, **playtest)
         elif battle:
             # Playtest settings, from the environment: BATTLESIM_AI_SKILL (the skill every enemy
             # uses) and BATTLESIM_ARENA (the arena, by name). Unset, the battle picks.

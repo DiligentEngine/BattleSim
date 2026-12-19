@@ -7,8 +7,9 @@ using Diligent.Scenes;
 /// ClipRelay), sets the model's look for its variant when it starts, in the title as in the
 /// battle. The Slime is made with both faces: "Green" is the angry one (its body and tip in green,
 /// the Toon material's colours overridden on these meshes alone, its brows and frown shown and its
-/// smile hidden); any other variant is the friendly one (the smile, no brows or frown). A model
-/// without these parts is left as it is.
+/// smile hidden); any other variant is the friendly one (the smile, no brows or frown). A part
+/// named for a variant (<Model>_V<Variant>_..., the Elemental's crowns, hands and chunks for each
+/// element) is shown only in that variant. A model without these parts is left as it is.
 public sealed class ModelVariant : EntityBehavior
 {
     /// "Green" the angry Slime; else as made.
@@ -24,17 +25,22 @@ public sealed class ModelVariant : EntityBehavior
         Scene? scene = Scene;
         if (scene != null)
         {
-            Apply(scene, Entity, m_variant == "Green");
+            Apply(scene, Entity, m_variant == "Green", m_variant);
         }
     }
 
-    private static void Apply(Scene scene, EntityHandle root, bool angry)
+    private static void Apply(Scene scene, EntityHandle root, bool angry, string variant)
     {
         MeshComponentManager? meshes = scene.GetSystem<MeshComponentManager>();
         for (EntityHandle child = scene.GetFirstChild(root); child.IsAssigned;
             child = scene.GetNextSibling(child))
         {
             string name = scene.GetEntityName(child);
+            int mark = name.IndexOf("_V", System.StringComparison.Ordinal);
+            if ((mark > 0) && (name.IndexOf('_', mark + 2) is int end and > 0))
+            {
+                scene.SetActive(child, string.CompareOrdinal(name, mark + 2, variant, 0, System.Math.Max(end - mark - 2, variant.Length)) == 0);
+            }
             if (angry && ((name == "Slime_Body") || (name == "Slime_Tip")) && (meshes != null)
                 && meshes.Has(child))
             {
@@ -52,7 +58,7 @@ public sealed class ModelVariant : EntityBehavior
                 scene.SetActive(child, !angry);
             }
 
-            Apply(scene, child, angry);
+            Apply(scene, child, angry, variant);
         }
     }
 }

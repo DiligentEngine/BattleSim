@@ -33,6 +33,18 @@ public static class Icons
     public const string IconFlick = "{958bd779-7199-48d4-b1ed-ff506a998e6d}";
     public const string IconFireSpit = "{56ca7ba2-004c-4334-bd43-cef573ed72ab}";
     public const string IconFlare = "{8dc02d06-0a4f-483a-b76e-d53050e2ad56}";
+    public const string IconFlameBolt = "{3a1472f1-b8d4-4d06-8069-a0b8feb05dc2}";
+    public const string IconScorch = "{24e90f8d-1d38-4a6a-a605-461537aa126a}";
+    public const string IconInferno = "{58a40008-e984-47d4-a717-cbbca046e980}";
+    public const string IconWaterBolt = "{82b2d0b8-03c0-41d3-9805-6225d380e75a}";
+    public const string IconDrench = "{4f3f867b-dc0c-4fdd-8d06-261f34e62f22}";
+    public const string IconTorrent = "{ea74b8a2-b91f-4a7b-979d-1a289a2d22da}";
+    public const string IconStoneBolt = "{5dede0d3-295a-4e6e-9689-097b4d770134}";
+    public const string IconCrush = "{498e80fc-637a-4108-903c-645a9e98d4d7}";
+    public const string IconQuake = "{eb0eb14b-ab1a-4c63-b242-711013224649}";
+    public const string IconGust = "{96125da3-c339-4435-a242-69c4b3e5c9b5}";
+    public const string IconSquall = "{fa9bcedc-3ede-458a-8dee-5fa96d102f74}";
+    public const string IconCyclone = "{16ac56dc-e3e0-4098-8f17-eb5c667de331}";
     public const string IconStatusBurn = "{ea41a952-caa6-463d-a078-6c95abbd1ddf}";
     public const string IconBack = "{a0bdfa4c-1498-4219-b742-72e539d6988b}";
     public const string IconStatusAttackDown = "{a2479f7e-10fb-47af-972b-c2458f57fae1}";
@@ -63,6 +75,18 @@ public static class Icons
         "Flick" => IconFlick,
         "Fire Spit" => IconFireSpit,
         "Flare" => IconFlare,
+        "Flame Bolt" => IconFlameBolt,
+        "Scorch" => IconScorch,
+        "Inferno" => IconInferno,
+        "Water Bolt" => IconWaterBolt,
+        "Drench" => IconDrench,
+        "Torrent" => IconTorrent,
+        "Stone Bolt" => IconStoneBolt,
+        "Crush" => IconCrush,
+        "Quake" => IconQuake,
+        "Gust" => IconGust,
+        "Squall" => IconSquall,
+        "Cyclone" => IconCyclone,
         _ => "",
     };
 

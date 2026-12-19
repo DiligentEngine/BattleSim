@@ -209,6 +209,36 @@ MODELS = {
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },
     },
+    # The Elemental: one model in four elements (ModelVariant shows the variant's parts).
+    "Elemental": {
+        "toon": {
+            "Elemental_Eye": ((0.014, 0.01, 0.018), (0.014, 0.01, 0.018)),
+            "Elemental_FireCore": ((1.0, 0.144, 0.042), (0.584, 0.051, 0.023)),
+            "Elemental_WaterCore": ((0.112, 0.578, 0.888), (0.042, 0.275, 0.631)),
+            "Elemental_WaterFoam": ((0.521, 0.88, 1.0), (0.212, 0.624, 0.871)),
+            "Elemental_WaterDrop": ((0.212, 0.672, 1.0), (0.068, 0.381, 0.745)),
+            "Elemental_EarthCore": ((0.434, 0.227, 0.091), (0.209, 0.102, 0.042)),
+            "Elemental_EarthMoss": ((0.198, 0.521, 0.068), (0.076, 0.254, 0.027)),
+            "Elemental_EarthCrystal": ((0.212, 0.768, 0.552), (0.058, 0.392, 0.262)),
+            "Elemental_EarthRock": ((0.323, 0.254, 0.195), (0.15, 0.112, 0.084)),
+            "Elemental_AirCore": ((0.791, 0.905, 1.0), (0.397, 0.571, 0.807)),
+            "Elemental_AirPuff": ((1.0, 1.0, 1.0), (0.624, 0.768, 0.913)),
+            "Elemental_AirWisp": ((0.672, 0.855, 1.0), (0.342, 0.546, 0.791)),
+        },
+        "textured": [],
+        "unlit": {"Elemental_Glint": (1.0, 1.0, 1.0, 1.0), "Elemental_Blush": (1.0, 0.254, 0.254, 1.0), "Elemental_Mouth": (0.014, 0.01, 0.018, 1.0), "Elemental_FireFlame": (1.0, 0.352, 0.032, 1.0), "Elemental_FireGlow": (1.0, 0.871, 0.254, 1.0), "Elemental_FireChunk": (1.0, 0.434, 0.051, 1.0), "Elemental_WaterGlow": (0.791, 0.965, 1.0, 1.0), "Elemental_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "TakeHit": (False, [("recovered", 18)]),
+            "Bolt": (False, [("windup", 7), ("projectile", 12), ("recovered", 22)]),
+            "Imbue": (False, [("windup", 10), ("projectile", 14), ("recovered", 26)]),
+            "Surge": (False, [("windup", 10), ("hit", 18), ("recovered", 30)]),
+            "Die": (False, [("hit_ground", 20), ("settled", 36)]),
+            "Celebrate": (True, [("jump", 4), ("land", 16)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 12)]),
+            "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
+        },
+    },
     # Rock Throw's projectile: the Golem's right fist on its own (exported beside the Golem).
     "GolemFist": {
         "dir": "Golem",
