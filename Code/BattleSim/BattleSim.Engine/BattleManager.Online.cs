@@ -237,6 +237,7 @@ public sealed partial class BattleManager
     /// Joins as `profile`; the draft then makes the teams.
     private void Join(LocalProfile profile)
     {
+        LocalProfiles.Use(Saves, profile); // its own save slots from here on
         m_link?.Send(new NetMessage
         {
             Type = "join",

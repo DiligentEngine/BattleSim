@@ -100,13 +100,27 @@ public static class LocalProfiles
         return now;
     }
 
-    /// Forgets a profile the server no longer has.
+    /// Points the save slots at `profile`'s own (players/<key>/), or back at the slots outside any
+    /// player (null: local play); the global store, with these profiles, is shared either way.
+    public static void Use(RunSaves? saves, LocalProfile? profile)
+    {
+        if ((saves != null) && !saves.SetPlayer(profile?.Key ?? ""))
+        {
+            Diligent.Core.Logging.GlobalLogger.Log(Diligent.Core.Logging.LogLevel.Warning,
+                $"BattleSim: no slots of its own for profile {profile?.Name} (SetPlayer refused its key)");
+        }
+    }
+
+    /// Forgets a profile the server no longer has, and deletes its slots.
     public static void Forget(RunSaves? saves, LocalProfile kept)
     {
         if (saves == null)
         {
             return;
         }
+
+        Use(saves, null); // a player's slots cannot be deleted while they are the ones in use
+        _ = saves.DeletePlayer(kept.Key);
 
         SaveStore store = saves.GlobalStore();
         foreach (string field in (string[])["server", "id", "token", "name", "wins", "losses", "used"])

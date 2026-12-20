@@ -121,6 +121,7 @@ public sealed class BattleSimGame : RunBehavior
 
     private void ShowTitle()
     {
+        LocalProfiles.Use(FindService<RunSaves>(), null); // local play saves outside any profile
         SetPhase(Phase.Title);
         Screens?.Clear();
         Screen? screen = Screens?.PushDocument(TitleDoc);
