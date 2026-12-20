@@ -63,8 +63,9 @@ button.option.on { background-color: rgba(138, 90, 18, 0.95); border: 3px solid 
               background-color: rgba(14, 18, 32, 0.8); border-radius: 8px; }
 .test-head { font-size: 16px; color: #FFD866; }
 .test-list { flex-direction: row; flex-wrap: wrap; gap: 4px; }
-button.pick { width: 113px; height: 26px; font-size: 13px; color: #F4F1E8; justify-content: center; padding: 0px;
-              background-color: rgba(30, 40, 64, 0.92); border: 2px solid #5B6688; border-radius: 6px; }
+button.pick { width: 56px; height: 56px; padding: 2px; justify-content: center; border-radius: 12px;
+    background-color: rgba(20, 24, 36, 0.6); border: 2px solid rgba(0, 0, 0, 0); }
+button.pick > icon { width: 50px; height: 50px; }
 button.pick:hover { background-color: rgba(52, 66, 100, 0.95); }
 button.pick.on { background-color: rgba(138, 90, 18, 0.95); border: 2px solid #FFD866; }
 /* The skills: square icon tiles at the bottom right, the tooltip over them. */
@@ -139,18 +140,21 @@ button.pick.on { background-color: rgba(138, 90, 18, 0.95); border: 2px solid #F
 .draft-side { flex-direction: column; align-items: center; gap: 6px; width: 170px; }
 .draft-side-name { font-size: 18px; color: #8FD3FF; }
 .draft-side-name.theirs { color: #FF8C7A; }
-.draft-roster { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; width: 640px; }
-button.draft-unit { width: 152px; height: 40px; font-size: 16px; color: #F4F1E8; justify-content: center; padding: 0px;
-  background-color: rgba(30, 38, 58, 0.95); border: 2px solid #3D4C70; border-radius: 6px; pointer-events: auto; }
+.draft-roster { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; width: 714px; }
+button.draft-unit { width: 84px; height: 106px; font-size: 13px; color: #F4F1E8; flex-direction: column; align-items: center;
+    justify-content: flex-start; gap: 2px; padding: 3px; border-radius: 12px; background-color: rgba(20, 24, 36, 0.6);
+    border: 2px solid rgba(0, 0, 0, 0); pointer-events: auto; }
+button.draft-unit > icon { width: 76px; height: 76px; }
 button.draft-unit:hover { background-color: rgba(52, 66, 100, 0.95); }
 button.draft-unit.taken { opacity: 0.35; }
 button.draft-unit.mine { background-color: rgba(28, 72, 110, 0.95); border: 2px solid #8FD3FF; opacity: 1.0; }
 button.draft-unit.theirs { background-color: rgba(110, 36, 30, 0.95); border: 2px solid #FF8C7A; opacity: 1.0; }
-button.draft-pick { width: 160px; height: 40px; font-size: 16px; color: #F4F1E8; justify-content: center; padding: 0px;
+button.draft-pick { width: 160px; height: 52px; font-size: 16px; color: #F4F1E8; justify-content: flex-start; gap: 8px; padding: 3px 6px;
   background-color: rgba(30, 38, 58, 0.6); border: 2px dashed #3D4C70; border-radius: 6px; pointer-events: auto; }
 button.draft-pick.filled { background-color: rgba(28, 72, 110, 0.95); border: 2px solid #8FD3FF; }
 button.draft-pick.theirs.filled { background-color: rgba(110, 36, 30, 0.95); border: 2px solid #FF8C7A; }
 button.draft-pick.can-ban { border: 3px solid #FFD866; }
 button.draft-pick.can-ban:hover { background-color: rgba(150, 60, 40, 0.95); }
+button.draft-pick > icon { width: 44px; height: 44px; }
 button.draft-pick.banned { opacity: 0.4; background-color: rgba(20, 20, 24, 0.95); border: 2px solid #777777; }
 .draft-help { font-size: 18px; color: #E6E9F2; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9); }

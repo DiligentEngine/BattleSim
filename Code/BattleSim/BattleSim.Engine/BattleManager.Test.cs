@@ -92,7 +92,8 @@ public sealed partial class BattleManager
                 if (has)
                 {
                     string name = Card.Roster[i].Name;
-                    b.Text = name;
+                    b.Text = ""; // its portrait alone: the grid is small
+                    b.Icon = Icons.ForUnit(name);
                     _ = b.AddEventListener(EventType.MouseClick, _ => Pick(mine, name));
                 }
             }

@@ -26,3 +26,6 @@ TestResults/
 
 # The battle server's profiles when it runs from here (--profiles, profiles.json by default).
 /profiles.json
+
+# portraits.py: the raw renders it composes from
+Tools/portrait_textures/raw/

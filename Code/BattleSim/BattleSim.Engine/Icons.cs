@@ -1,7 +1,47 @@
-/// The skill and status icons (Tools/icons.py, group UI/Icons), as the GUI's Image and Button take a
+/// The skill and status icons (Tools/icons.py, group UI/Icons) and the unit portraits, as the GUI's Image and Button take a
 /// texture: "{id}". codeids.py writes the ids; a skill's icon is named for the skill.
 public static class Icons
 {
+    // The unit portraits (Tools/portraits.py, group UI/Portraits): a card's face, for a roster.
+    public const string PortraitPip = "{c5d83642-a39d-4da6-a019-bed3f66d807c}";
+    public const string PortraitSlime = "{6a62dc24-ea55-4fe1-a366-ed592de035cf}";
+    public const string PortraitGolem = "{4f2da994-d9b5-4b49-abf6-b7563544056d}";
+    public const string PortraitBat = "{8c033db1-9942-4313-aef9-a8ae7679a502}";
+    public const string PortraitBramble = "{7bfcbb59-9ee8-41ea-9e4d-337e28c83340}";
+    public const string PortraitFennel = "{a25d2521-7540-4afe-ba5c-0d4f85666936}";
+    public const string PortraitRipple = "{2cacc7e4-6354-4d4b-8f56-68d4e6ace60c}";
+    public const string PortraitEmber = "{66fc6281-bffc-471a-9989-392cd7d2396a}";
+    public const string PortraitFireElemental = "{74cf456a-0ff4-47d2-863f-e0baffab1fe5}";
+    public const string PortraitWaterElemental = "{363a09b6-a8ba-413b-92a4-3b7656c41563}";
+    public const string PortraitEarthElemental = "{59f050a1-ae76-457e-bda7-8a9bae873c2d}";
+    public const string PortraitAirElemental = "{08cff191-f842-4da8-bb1d-190e73b7d5f6}";
+    public const string PortraitGlimmer = "{e588d435-20c0-4643-9e85-cf65abec60c2}";
+    public const string PortraitWisp = "{25b0e7f0-8e0a-4e61-b534-99316243df35}";
+    public const string PortraitThistle = "{371f0ec2-b4e4-49b0-b38a-e7e4c269ca88}";
+    public const string PortraitPuffcap = "{58ece1fc-b54e-4570-85db-8c36539ce498}";
+
+    /// A card's portrait (its name without spaces), or empty for one without.
+    public static string ForUnit(string card) => card.Replace(" ", "", System.StringComparison.Ordinal) switch
+    {
+        "Pip" => PortraitPip,
+        "Slime" => PortraitSlime,
+        "Golem" => PortraitGolem,
+        "Bat" => PortraitBat,
+        "Bramble" => PortraitBramble,
+        "Fennel" => PortraitFennel,
+        "Ripple" => PortraitRipple,
+        "Ember" => PortraitEmber,
+        "FireElemental" => PortraitFireElemental,
+        "WaterElemental" => PortraitWaterElemental,
+        "EarthElemental" => PortraitEarthElemental,
+        "AirElemental" => PortraitAirElemental,
+        "Glimmer" => PortraitGlimmer,
+        "Wisp" => PortraitWisp,
+        "Thistle" => PortraitThistle,
+        "Puffcap" => PortraitPuffcap,
+        _ => "",
+    };
+
     public const string IconSlash = "{a5103626-b5aa-4162-8f1a-80b571bd5559}";
     public const string IconBite = "{4b8a1f72-10d5-414b-bc98-642d0cabc8bd}";
     public const string IconDragonBeam = "{478dfa1d-99ae-40e7-9540-dc20fe811ba6}";

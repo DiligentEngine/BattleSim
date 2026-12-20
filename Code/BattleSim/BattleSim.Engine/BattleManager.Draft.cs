@@ -44,6 +44,7 @@ public sealed partial class BattleManager
             if (Hud(DraftId("draft-unit-", i)) is Button b)
             {
                 b.Text = (i < Card.Roster.Length) ? Card.Roster[i].Name : "";
+                b.Icon = (i < Card.Roster.Length) ? Icons.ForUnit(Card.Roster[i].Name) : "";
                 b.Displayed = i < Card.Roster.Length;
                 _ = b.AddEventListener(EventType.MouseClick, _ => DraftClick(DraftKind.Pick, Card.Roster[index].Name));
             }
@@ -191,6 +192,7 @@ public sealed partial class BattleManager
 
             bool has = i < picks.Count;
             b.Text = has ? picks[i] : "";
+            b.Icon = has ? Icons.ForUnit(picks[i]) : "";
             Mark(b, "filled", has);
             Mark(b, "banned", has && (picks[i] == banned));
             Mark(b, "can-ban", has && canBan && !m_draftActed);

@@ -89,6 +89,11 @@ IDS = {
             "FxEmberBolt", "FxFireball", "FxFireHit", "FxFlare", "FxBurnTick", "FxWaterBall", "FxWaterSplash", "FxSoak", "FxTidalWave", "FxHeal", "FxPollen", "FxLeafBurst", "FxScreech", "FxDrain", "FxSlam", "FxRockHit", "FxGolemFist", "FxHarden", "FxGuardAura", "FxCrumble", "FxClaw", "FxBite", "FxBeamImpact", "FxGooBlobBlue", "FxGooBlobGreen", "FxGooSplatBlue", "FxGooSplatGreen")]),
 }
 
+# The unit portraits (portraits.py), one a card: Portrait<card name without spaces>, in Icons.cs.
+IDS["Icons.cs"].update({"Portrait" + n: ("TextureAsset", "Portrait" + n) for n in (
+    "Pip", "Slime", "Golem", "Bat", "Bramble", "Fennel", "Ripple", "Ember", "FireElemental", "WaterElemental",
+    "EarthElemental", "AirElemental", "Glimmer", "Wisp", "Thistle", "Puffcap")})
+
 # An entry is (type, name) where the name is the project's alone, or (type, name, group) where it
 # is not. A name that matches more than one asset is NEVER guessed at: it is reported and left
 # alone, because the wrong guid of the right type is the fault this script exists to prevent and
