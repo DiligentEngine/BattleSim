@@ -26,7 +26,7 @@ yet is its placeholder.
 - Title: the stage and the models alone (no Fighter, no plates), and the bat (the original's
   fifth card, which it never fielded) over the arena; the title screen covers it.
 
-Run after art.py, models.py, look.py, behaviors.py, importui.py, effects.py and markers.py. A re-run writes over the same
+Run after art.py, models.py, look.py, importui.py, effects.py and markers.py. A re-run writes over the same
 scenes, keeping their ids.
 """
 import math, os, re, sys
@@ -244,7 +244,7 @@ def effect_assets():
     return {a["name"]: a["guid"] for a in assets() if a["type"].endswith("ParticleEffectAsset")}
 
 
-def model(d, body, prefabs, animated, effects, cls, team, name, variant):
+def model(d, body, prefabs, animated, effects, team, name, variant):
     """The fighter's model under `body`: the animated one with its relay and sockets, or the
     placeholder."""
     if name not in animated:
@@ -256,7 +256,7 @@ def model(d, body, prefabs, animated, effects, cls, team, name, variant):
     s = spec["scale"]
     live = d.instance(prefab, rot=yaw(FACING[team]), scale=(s, s, s), parent=body, root=root,
                       ops=[add_op(root, "behavior", behaviors=behaviors_value(
-                          (cls["ClipRelay"], {}), (cls["ModelVariant"], {"variant": variant})))])
+                          ("ClipRelay", {}), ("ModelVariant", {"variant": variant})))])
     if spec["socket"] == "beam":
         sock = d.entity("BeamSocket", parent=live)
         d.add(sock, "bone_attachment", bone="beam")
@@ -269,15 +269,15 @@ def model(d, body, prefabs, animated, effects, cls, team, name, variant):
         d.add(sock, "bone_attachment", bone="fx_cast")
 
 
-def fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle, name=None):
+def fighter(d, stage, prefabs, animated, effects, plate, team, entry, battle, name=None):
     card, name_of_model, slot, pos, size, ring, variant = entry
     name = name or ("Ally" if team == 0 else "Enemy") + str(slot + 1)
     root = d.entity(name, pos)
     body = d.entity("Model", (0.0, 0.0, 0.0), parent=root)
-    model(d, body, prefabs, animated, effects, cls, team, name_of_model, variant)
+    model(d, body, prefabs, animated, effects, team, name_of_model, variant)
     if not battle:
         return
-    d.script(root, (cls["Fighter"], {"card": card, "team": team, "slot": slot, "size": size,
+    d.script(root, ("Fighter", {"card": card, "team": team, "slot": slot, "size": size,
                                      "variant": variant}))
     p = d.entity("Plate", (0.0, 0.0, 0.0), parent=root)
     # The plate: a compact bar the same size at any distance, hung by its foot just over the head.
@@ -306,7 +306,6 @@ def main():
     by = {}
     for a in listed:
         by.setdefault(a["type"], {})[a["name"]] = a["guid"]
-    cls = by["BehaviorClassAsset"]
     plate = by["GuiDocumentAsset"]["FighterPlate"]
     animated = animated_models()
     effects = effect_assets()
@@ -329,7 +328,7 @@ def main():
             for team in (0, 1):
                 for card, mdl, size, ring, variants in TEST_UNITS:
                     entry = (card, mdl, 0, TEST_AT[team], size, ring, variants[team])
-                    fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle,
+                    fighter(d, stage, prefabs, animated, effects, plate, team, entry, battle,
                             name=("Ally" if team == 0 else "Enemy") + card.replace(" ", ""))
         elif name == "Online":
             # Every card of the roster at each of the three places a side, all off until the
@@ -338,12 +337,12 @@ def main():
                 for _, _, slot, pos, _, _, _ in row:
                     for card, mdl, size, ring, variants in TEST_UNITS:
                         entry = (card, mdl, slot, pos, size, ring, variants[team])
-                        fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle,
+                        fighter(d, stage, prefabs, animated, effects, plate, team, entry, battle,
                                 name=("Ally" if team == 0 else "Enemy") + str(slot + 1) + card.replace(" ", ""))
         else:
             for team, row in ((0, PLAYER), (1, ENEMY)):
                 for entry in row:
-                    fighter(d, stage, prefabs, animated, effects, cls, plate, team, entry, battle)
+                    fighter(d, stage, prefabs, animated, effects, plate, team, entry, battle)
         if name == "Test":
             # Playtest settings, from the environment: BATTLESIM_TEST_UNIT and BATTLESIM_TEST_TARGET
             # (the first picks, by card name), BATTLESIM_AI_SKILL (the skill your unit uses on
@@ -357,7 +356,7 @@ def main():
                 playtest["aiSkill"] = int(os.environ["BATTLESIM_AI_SKILL"])
             if os.environ.get("BATTLESIM_TEST_AUTO"):
                 playtest["autoStart"] = True
-            d.level_script(cls["BattleManager"], test=True, **playtest)
+            d.level_script("BattleManager", test=True, **playtest)
         elif battle:
             # Playtest settings, from the environment: BATTLESIM_AI_SKILL (the skill every enemy
             # uses), BATTLESIM_ARENA (the arena, by name) and BATTLESIM_TURN_SECONDS (the player's
@@ -375,7 +374,7 @@ def main():
                 playtest["online"] = True
                 if os.environ.get("BATTLESIM_ONLINE_AI"):
                     playtest["vsAi"] = True  # a playtest's: against the server's AI
-            d.level_script(cls["BattleManager"], **playtest)
+            d.level_script("BattleManager", **playtest)
         else:
             bat = d.entity("Bat", (0.0, 1.0, -1.4))
             d.instance(prefabs["Bat"], rot=yaw(0.0), parent=bat)

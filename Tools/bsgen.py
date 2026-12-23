@@ -95,7 +95,7 @@ def add_op(src, wire, **values):
 
 
 def behaviors_value(*behaviors):
-    """A behavior component's `behaviors` items: (class guid, {property: value}) pairs."""
+    """A behavior component's `behaviors` items: (class name, {property: value}) pairs."""
     return ['<object><string name="class">%s</string><bool name="enabled">true</bool>'
             '<f32 name="updateInterval">0</f32>'
             '<array name="overrides" count="%d">%s</array></object>' % (g, len(o), "".join(override(k, v) for k, v in o.items()))
@@ -187,10 +187,10 @@ class Doc:
         self.components.append(record(owner, wire, **values))
 
     def script(self, owner, *behaviors):
-        """behaviors: (class guid, {property: value}) pairs.
+        """behaviors: (class name, {property: value}) pairs.
 
-        A behaviour names a CLASS ASSET here, which behaviors.py makes one of per class the game's
-        code registers; the Beef's named a script asset, one per file.
+        A behaviour names its class by type ("Fighter", or the full "BattleSim.Fighter"), a class
+        the game's code registers; the Beef's named a script asset, one per file.
         """
         items = ['<object><string name="class">%s</string><bool name="enabled">true</bool>'
                  '<f32 name="updateInterval">0</f32>'
@@ -198,8 +198,8 @@ class Doc:
                  for g, o in behaviors]
         self.components.append(record(owner, "behavior", behaviors=items))
 
-    def level_script(self, guid, **overrides):
-        self.settings.append(settings("sceneBehavior", **{"class": guid},
+    def level_script(self, cls, **overrides):
+        self.settings.append(settings("sceneBehavior", **{"class": cls},
                                       overrides=[override(k, v) for k, v in overrides.items()]))
 
     def instance(self, prefab, pos=(0, 0, 0), rot=(0, 0, 0, 1), scale=(1, 1, 1), parent=None, ops=(),

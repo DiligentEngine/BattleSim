@@ -5,7 +5,7 @@ by its type and name and its id looked up (a project built again mints new ids).
 - the scene it opens in (Title) and the game's own object (the BattleSimGame run behaviour);
 - the GUI's font: Roboto (fonts.py), for every screen and plate;
 - a 1280 by 720 render target, letterboxed, the window opening at that size.
-The GUI sheet is importui.py's line. Run this after scenes.py, behaviors.py and fonts.py.
+The GUI sheet is importui.py's line. Run this after scenes.py and fonts.py.
 (HeroWars' settings.py.)
 """
 import os, sys
@@ -30,7 +30,7 @@ def main():
 
     settings = {
         "defaultSceneId": one("SceneDocument", "Title"),
-        "runBehaviorId": one("BehaviorClassAsset", "BattleSimGame"),
+        "runBehaviorClass": "BattleSimGame",
         "defaultUiFontId": one("FontAsset", "Roboto-Regular"),
         "renderWidth": RENDER_WIDTH,
         "renderHeight": RENDER_HEIGHT,

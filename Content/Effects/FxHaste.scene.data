@@ -31,11 +31,11 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">17472135722874785959</u64>
-					<u32 name="version">1</u32>
+					<u32 name="version">2</u32>
 				</array>
 				<array name="behaviors" count="1">
 					<object>
-						<string name="class">dd92dc42-508a-4702-b382-50b47ce1fe1f</string>
+						<string name="class">FxLifetime</string>
 						<bool name="enabled">true</bool>
 						<f32 name="updateInterval">0</f32>
 						<array name="overrides" count="1">
@@ -55,7 +55,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">63a17d29-f004-4293-81e9-a3a8b3826a02</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -65,6 +65,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">true</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 	</array>

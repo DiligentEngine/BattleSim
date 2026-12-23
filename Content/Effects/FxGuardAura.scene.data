@@ -31,7 +31,7 @@
 			<object name="data">
 				<array name="dataVersions" count="1">
 					<u64 name="type">16394791849041494097</u64>
-					<u32 name="version">2</u32>
+					<u32 name="version">3</u32>
 				</array>
 				<string name="effect">a0ebf49b-f26a-4d22-b8e3-95b28090ea2e</string>
 				<string name="mesh">00000000-0000-0000-0000-000000000000</string>
@@ -41,6 +41,7 @@
 				<f32 name="lightRange">4</f32>
 				<bool name="visible">true</bool>
 				<bool name="autoPlay">true</bool>
+				<f32 name="sizeScale">1</f32>
 			</object>
 		</object>
 	</array>

@@ -15,7 +15,7 @@ that carry them), written through the editor's MCP (after Snowline's Tools/parti
 No lights: every glow is a particle. The textures are drawn here, into fx_textures/, and imported.
 The prefabs carry FxLifetime, which removes them once their effect has played out.
 
-Run after behaviors.py (FxLifetime's class asset) and markers.py (the ring the bite's shockwave uses). Safe to run again: it writes over what it made.
+Run after markers.py (the ring the bite's shockwave uses). Safe to run again: it writes over what it made.
 """
 import copy, math, os, struct, sys, zlib
 import xml.etree.ElementTree as ET
@@ -1052,10 +1052,7 @@ def prefab(name, effect_guid, lifetime_class, seconds, raised=0.0, then=None):
 
 def main():
     soft_dot(); write_claw(); write_bite(); write_snooze()
-    lifetime_class = {a["name"]: a["guid"] for a in assets()
-                      if a["type"].endswith("BehaviorClassAsset")}.get("FxLifetime")
-    if lifetime_class is None:
-        raise SystemExit("no FxLifetime class asset: build the code and run behaviors.py first")
+    lifetime_class = "FxLifetime"
     effect("BeamCharge", charge); effect("BeamFire", fire)
     prefab("FxBeamImpact", effect("BeamImpact", impact), lifetime_class, 1.8)
     prefab("FxClaw", effect("ClawSlash", claw), lifetime_class, 1.0)

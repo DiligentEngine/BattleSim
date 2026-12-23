@@ -10,7 +10,7 @@
 		<object>
 			<array name="dataVersions" count="1">
 				<u64 name="type">11689897791643031583</u64>
-				<u32 name="version">2</u32>
+				<u32 name="version">9</u32>
 			</array>
 			<string name="fileName"/>
 			<string name="name">RippleSoak</string>
@@ -23,6 +23,11 @@
 					<u8 name="simSpace">0</u8>
 					<u8 name="blend">0</u8>
 					<u8 name="render">0</u8>
+					<object name="offset">
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+					</object>
 					<string name="textureRef">00000000-0000-0000-0000-000000000000</string>
 					<string name="meshRef">00000000-0000-0000-0000-000000000000</string>
 					<f32 name="meshScale">1</f32>
@@ -30,6 +35,7 @@
 					<bool name="sort">false</bool>
 					<bool name="soft">false</bool>
 					<f32 name="softDistance">0.6</f32>
+					<f32 name="depthBias">0</f32>
 					<f32 name="stretch">0.1</f32>
 					<bool name="enabled">false</bool>
 					<i32 name="maxPoints">16</i32>
@@ -45,12 +51,14 @@
 						<f32 name="z">1</f32>
 						<f32 name="w">1</f32>
 					</object>
+					<u8 name="textureMode">0</u8>
 					<bool name="enabled">false</bool>
 					<i32 name="columns">1</i32>
 					<i32 name="rows">1</i32>
 					<f32 name="fps">0</f32>
 					<bool name="overLifetime">true</bool>
 					<i32 name="startFrame">0</i32>
+					<bool name="randomStart">false</bool>
 					<f32 name="prewarm">0</f32>
 					<f32 name="lodStart">0</f32>
 					<f32 name="lodCull">0</f32>
@@ -64,6 +72,7 @@
 						<bool name="isEmitting">true</bool>
 						<f32 name="duration">0</f32>
 						<bool name="looping">false</bool>
+						<f32 name="startDelay">0</f32>
 					</object>
 					<array name="initializers" count="5">
 						<object>
@@ -202,6 +211,11 @@
 					<u8 name="simSpace">0</u8>
 					<u8 name="blend">0</u8>
 					<u8 name="render">0</u8>
+					<object name="offset">
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+					</object>
 					<string name="textureRef">00000000-0000-0000-0000-000000000000</string>
 					<string name="meshRef">00000000-0000-0000-0000-000000000000</string>
 					<f32 name="meshScale">1</f32>
@@ -209,6 +223,7 @@
 					<bool name="sort">false</bool>
 					<bool name="soft">false</bool>
 					<f32 name="softDistance">0.6</f32>
+					<f32 name="depthBias">0</f32>
 					<f32 name="stretch">0.1</f32>
 					<bool name="enabled">false</bool>
 					<i32 name="maxPoints">16</i32>
@@ -224,12 +239,14 @@
 						<f32 name="z">1</f32>
 						<f32 name="w">1</f32>
 					</object>
+					<u8 name="textureMode">0</u8>
 					<bool name="enabled">false</bool>
 					<i32 name="columns">1</i32>
 					<i32 name="rows">1</i32>
 					<f32 name="fps">0</f32>
 					<bool name="overLifetime">true</bool>
 					<i32 name="startFrame">0</i32>
+					<bool name="randomStart">false</bool>
 					<f32 name="prewarm">0</f32>
 					<f32 name="lodStart">0</f32>
 					<f32 name="lodCull">0</f32>
@@ -243,6 +260,7 @@
 						<bool name="isEmitting">true</bool>
 						<f32 name="duration">0</f32>
 						<bool name="looping">false</bool>
+						<f32 name="startDelay">0</f32>
 					</object>
 					<array name="initializers" count="5">
 						<object>
@@ -321,7 +339,7 @@
 									<f32 name="x">0.92</f32>
 									<f32 name="y">0.98</f32>
 									<f32 name="z">1</f32>
-									<f32 name="w">0.85</f32>
+									<f32 name="w">1</f32>
 								</object>
 							</object>
 						</object>
@@ -381,6 +399,11 @@
 					<u8 name="simSpace">0</u8>
 					<u8 name="blend">1</u8>
 					<u8 name="render">0</u8>
+					<object name="offset">
+						<f32 name="x">0</f32>
+						<f32 name="y">0</f32>
+						<f32 name="z">0</f32>
+					</object>
 					<string name="textureRef">00000000-0000-0000-0000-000000000000</string>
 					<string name="meshRef">00000000-0000-0000-0000-000000000000</string>
 					<f32 name="meshScale">1</f32>
@@ -388,6 +411,7 @@
 					<bool name="sort">false</bool>
 					<bool name="soft">false</bool>
 					<f32 name="softDistance">0.6</f32>
+					<f32 name="depthBias">0</f32>
 					<f32 name="stretch">0.1</f32>
 					<bool name="enabled">false</bool>
 					<i32 name="maxPoints">16</i32>
@@ -403,12 +427,14 @@
 						<f32 name="z">1</f32>
 						<f32 name="w">1</f32>
 					</object>
+					<u8 name="textureMode">0</u8>
 					<bool name="enabled">false</bool>
 					<i32 name="columns">1</i32>
 					<i32 name="rows">1</i32>
 					<f32 name="fps">0</f32>
 					<bool name="overLifetime">true</bool>
 					<i32 name="startFrame">0</i32>
+					<bool name="randomStart">false</bool>
 					<f32 name="prewarm">0</f32>
 					<f32 name="lodStart">0</f32>
 					<f32 name="lodCull">0</f32>
@@ -422,6 +448,7 @@
 						<bool name="isEmitting">true</bool>
 						<f32 name="duration">0</f32>
 						<bool name="looping">false</bool>
+						<f32 name="startDelay">0</f32>
 					</object>
 					<array name="initializers" count="5">
 						<object>

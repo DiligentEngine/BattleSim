@@ -1,16 +1,15 @@
 <root>
 	<array name="dataVersions" count="1">
 		<u64 name="type">1950599372568842144</u64>
-		<u32 name="version">18</u32>
+		<u32 name="version">19</u32>
 	</array>
 	<object>
 		<string name="name">BattleSim</string>
 		<string name="engineVersion">0.1.0</string>
 		<string name="defaultSceneId">2a283ad0-7eec-4f6a-bc4c-7b5d0cd1e1c4</string>
 		<string name="defaultScene">Scenes/Title</string>
-		<string name="runBehavior">Behaviors/BattleSimGame</string>
 		<string name="defaultInputMapId">dab889da-4277-487c-b5be-a95dbf00cd96</string>
-		<string name="runBehaviorId">643db2cc-b945-4977-85ff-ae5a1ab0dc76</string>
+		<string name="runBehaviorClass">BattleSimGame</string>
 		<string name="defaultUiFontId">348a326f-86bc-45ae-8eb3-4a0eaa6fccd0</string>
 		<array name="uiFontIds" count="0"/>
 		<u32 name="renderWidth">1280</u32>
