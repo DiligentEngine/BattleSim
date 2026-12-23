@@ -93,7 +93,13 @@ jobs:
         if: steps.natives.outputs.cache-hit != 'true'
         working-directory: engine
         run: |
-          sudo apt-get update && sudo apt-get install -y ninja-build
+          sudo apt-get update
+          # SDL3's video and input backends, which it needs the headers of to build (the engine's
+          # natives.yml installs the same).
+          sudo apt-get install -y ninja-build libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+            libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev \
+            libegl1-mesa-dev libgl1-mesa-dev libgles2-mesa-dev libdbus-1-dev libudev-dev \
+            libdrm-dev libgbm-dev libasound2-dev libpulse-dev libpipewire-0.3-dev libdecor-0-dev
           bash Dependencies/build-shared.sh
           cd Dependencies/joltc-Net
           bash build-native.sh make RELEASE
