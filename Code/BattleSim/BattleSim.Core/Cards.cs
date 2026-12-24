@@ -257,6 +257,42 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
             33, Cooldown: 4),
     ]);
 
+    /// Salamite, the little salamander with a fiery tail (a quick striker, frail): Nip its basic
+    /// attack, Flame Spit sets one enemy burning, Tail Flare sweeps its flame over every enemy.
+    public static readonly Card Salamite = new Card("Salamite", 145, 54, 27, 58,
+    [
+        new Skill("Nip", "Darts in and nips the enemy.", SkillTarget.SingleEnemy, 1.6f, 7),
+        new Skill("Flame Spit", "Spits a flame at the enemy: it burns for two turns.", SkillTarget.SingleEnemy,
+            [SkillAction.Hit(1.5f), SkillAction.Apply(Effects.Burned, ActionTarget.Aimed)], 32, Cooldown: 3),
+        new Skill("Tail Flare", "Rears up and sweeps its tail's flame over every enemy.", SkillTarget.AllEnemies, 1.2f, 33,
+            cooldown: 4),
+    ]);
+
+    /// Axolittle, the little axolotl dragon (a light support): Tail Slap its basic attack, Bubble Shot
+    /// slows one enemy, Healing Mist mends every ally a little and keeps mending them.
+    public static readonly Card Axolittle = new Card("Axolittle", 168, 49, 31, 53,
+    [
+        new Skill("Tail Slap", "Slaps the enemy with its finned tail.", SkillTarget.SingleEnemy, 1.6f, 28),
+        new Skill("Bubble Shot", "Blows a bubble at the enemy: its speed down for two turns.", SkillTarget.SingleEnemy,
+            [SkillAction.Hit(1.6f), SkillAction.Apply(Effects.Slowed, ActionTarget.Aimed)], 29, Cooldown: 3),
+        new Skill("Healing Mist", "Breathes a mist over its friends: heals every ally a little, and keeps healing them for two turns.",
+            SkillTarget.Self,
+            [new SkillAction(ActionKind.Heal, ActionTarget.AllAllies, 0.11f, ActionScale.TargetMaxHp),
+             SkillAction.Apply(Effects.Mending, ActionTarget.AllAllies)], 50, Cooldown: 4),
+    ]);
+
+    /// Serpibloom, the gentle serpent with a budding bloom (a controller): Vine Snap its basic
+    /// attack, Entangle weakens one enemy, Pollen Burst hits every enemy and may weaken each.
+    public static readonly Card Serpibloom = new Card("Serpibloom", 168, 51, 31, 52,
+    [
+        new Skill("Vine Snap", "Strikes the enemy like a whip.", SkillTarget.SingleEnemy, 1.7f, 25),
+        new Skill("Entangle", "Tangles the enemy in vines: its attack down for two turns.", SkillTarget.SingleEnemy,
+            [SkillAction.Hit(1.5f), SkillAction.Apply(Effects.Weakened, ActionTarget.Aimed)], 26, Cooldown: 3),
+        new Skill("Pollen Burst", "Its bud bursts with pollen over every enemy: each may be weakened.", SkillTarget.AllEnemies,
+            [SkillAction.Hit(1.15f), new SkillAction(ActionKind.ApplyEffect, ActionTarget.AllEnemies, 0.0f, ActionScale.Flat, 0.5f, Effects.Weakened)],
+            27, Cooldown: 4),
+    ]);
+
     /// Glimmer, the star fawn (support): Star Kick its basic attack, Blessing raises every ally's
     /// attack, Starfall rains stars on every enemy and hastens the rest of its team.
     public static readonly Card Glimmer = new Card("Glimmer", 170, 47, 33, 54,
@@ -339,7 +375,7 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         ]);
 
     public static readonly Card[] Roster = [Pip, Slime, Golem, Bat, Bramble, Fennel, Ripple, Ember,
-        FireElemental, WaterElemental, EarthElemental, AirElemental, Glimmer, Wisp, Thistle, Puffcap];
+        FireElemental, WaterElemental, EarthElemental, AirElemental, Glimmer, Wisp, Thistle, Puffcap, Salamite, Axolittle, Serpibloom];
 
     /// A card by its name (a Fighter's `card` property); Slime for a name it does not know.
     public static Card Named(string name) => name switch
@@ -359,6 +395,9 @@ public sealed record Card(string Name, int Hp, int Attack, int Defense, int Spee
         "Wisp" => Wisp,
         "Thistle" => Thistle,
         "Puffcap" => Puffcap,
+        "Salamite" => Salamite,
+        "Axolittle" => Axolittle,
+        "Serpibloom" => Serpibloom,
         _ => Slime,
     };
 }

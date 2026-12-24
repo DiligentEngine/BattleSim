@@ -217,6 +217,78 @@ MODELS = {
             "MoveForwardRoot": (True, [("foot_left", 0), ("foot_right", 12)]),
         },
     },
+    # Salamite (blender/salamite/salamite.py): one skinned mesh, its fins and flame unlit.
+    "Salamite": {
+        "toon": {
+            "Salamite_Skin": ((0.07, 0.061, 0.159), (0.036, 0.03, 0.084)),
+            "Salamite_Belly": ((0.88, 0.738, 0.521), (0.61, 0.468, 0.279)),
+            "Salamite_Eye": ((0.009, 0.007, 0.023), (0.009, 0.007, 0.023)),
+            "Salamite_Iris": ((0.15, 0.114, 0.423), (0.082, 0.061, 0.254)),
+        },
+        "textured": [],
+        "unlit": {"Salamite_Ink": (0.165, 0.145, 0.259, 1.0), "Salamite_Fin": (0.961, 0.537, 0.227, 1.0), "Salamite_FinHi": (0.984, 0.694, 0.267, 1.0), "Salamite_Glint": (1.0, 1.0, 1.0, 1.0), "Salamite_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "Arrive": (False, [("land", 14), ("arrived", 24)]),
+            "TakeHit": (False, [("recovered", 15)]),
+            "Nip": (False, [("windup", 6), ("hit", 11), ("recovered", 22)]),
+            "FlameSpit": (False, [("windup", 8), ("projectile", 13), ("recovered", 24)]),
+            "TailFlare": (False, [("windup", 10), ("hit", 18), ("recovered", 34)]),
+            "Die": (False, [("hit_ground", 19), ("settled", 28)]),
+            "Celebrate": (True, [("jump", 1), ("land", 20)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 10)]),
+        },
+    },
+    # Axolittle (blender/axolittle/axolittle.py): one skinned mesh, its skin, gills and fins flat toon colours.
+    "Axolittle": {
+        "toon": {
+            "Axolittle_Skin": ((0.896, 0.738, 0.807), (0.672, 0.503, 0.672)),
+            "Axolittle_Belly": ((0.982, 0.905, 0.913), (0.776, 0.631, 0.716)),
+            "Axolittle_Gill": ((0.791, 0.188, 0.456), (0.539, 0.08, 0.347)),
+            "Axolittle_GillTip": ((0.539, 0.08, 0.347), (0.332, 0.045, 0.231)),
+            "Axolittle_Fin": ((0.407, 0.216, 0.716), (0.231, 0.117, 0.527)),
+            "Axolittle_FinTip": ((0.195, 0.107, 0.578), (0.107, 0.058, 0.371)),
+            "Axolittle_Eye": ((0.018, 0.01, 0.04), (0.018, 0.01, 0.04)),
+        },
+        "textured": [],
+        "unlit": {"Axolittle_Glint": (1.0, 1.0, 1.0, 1.0), "Axolittle_Ink": (0.604, 0.408, 0.565, 1.0), "Axolittle_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "Arrive": (False, [("land", 14), ("arrived", 24)]),
+            "TakeHit": (False, [("recovered", 15)]),
+            "TailSlap": (False, [("windup", 6), ("hit", 11), ("recovered", 22)]),
+            "BubbleShot": (False, [("windup", 8), ("projectile", 13), ("recovered", 24)]),
+            "HealingMist": (False, [("windup", 10), ("shell", 18), ("recovered", 34)]),
+            "Die": (False, [("hit_ground", 19), ("settled", 28)]),
+            "Celebrate": (True, [("jump", 1), ("land", 20)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 10)]),
+        },
+    },
+    # Serpibloom (blender/serpibloom/serpibloom.py): one skinned mesh, a serpent, no legs.
+    "Serpibloom": {
+        "toon": {
+            "Serpibloom_Skin": ((0.292, 0.597, 0.138), (0.122, 0.366, 0.084)),
+            "Serpibloom_Belly": ((0.896, 0.807, 0.578), (0.624, 0.527, 0.323)),
+            "Serpibloom_Leaf": ((0.078, 0.323, 0.072), (0.041, 0.195, 0.045)),
+            "Serpibloom_LeafHi": ((0.644, 0.761, 0.262), (0.397, 0.527, 0.144)),
+            "Serpibloom_Petal": ((0.913, 0.279, 0.445), (0.687, 0.144, 0.296)),
+            "Serpibloom_PetalDeep": ((0.745, 0.098, 0.262), (0.479, 0.058, 0.175)),
+            "Serpibloom_Eye": ((0.009, 0.019, 0.01), (0.009, 0.019, 0.01)),
+        },
+        "textured": [],
+        "unlit": {"Serpibloom_Glint": (1.0, 1.0, 1.0, 1.0), "Serpibloom_Ink": (0.184, 0.353, 0.204, 1.0), "Serpibloom_Outline": (0.014, 0.01, 0.018, 1.0)},
+        "clips": {
+            "Idle": (True, []),
+            "Arrive": (False, [("land", 14), ("arrived", 24)]),
+            "TakeHit": (False, [("recovered", 15)]),
+            "VineSnap": (False, [("windup", 6), ("hit", 11), ("recovered", 22)]),
+            "Entangle": (False, [("windup", 8), ("hit", 13), ("recovered", 24)]),
+            "PollenBurst": (False, [("windup", 10), ("hit", 18), ("recovered", 34)]),
+            "Die": (False, [("hit_ground", 19), ("settled", 28)]),
+            "Celebrate": (True, [("jump", 1), ("land", 20)]),
+            "MoveForward": (True, [("foot_left", 0), ("foot_right", 10)]),
+        },
+    },
     # The Elemental: one model in four elements (ModelVariant shows the variant's parts).
     "Elemental": {
         "toon": {

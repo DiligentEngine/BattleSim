@@ -18,6 +18,9 @@ public static class Icons
     public const string PortraitGlimmer = "{e588d435-20c0-4643-9e85-cf65abec60c2}";
     public const string PortraitWisp = "{25b0e7f0-8e0a-4e61-b534-99316243df35}";
     public const string PortraitThistle = "{371f0ec2-b4e4-49b0-b38a-e7e4c269ca88}";
+    public const string PortraitAxolittle = "{34b27932-05ef-4273-a037-c9a48616208b}";
+    public const string PortraitSerpibloom = "{a7a370a5-ee03-45fa-9438-fde8500a9b5e}";
+    public const string PortraitSalamite = "{5764e960-99a0-4ab8-9671-0fb128a0d7eb}";
     public const string PortraitPuffcap = "{58ece1fc-b54e-4570-85db-8c36539ce498}";
 
     /// A card's portrait (its name without spaces), or empty for one without.
@@ -38,6 +41,9 @@ public static class Icons
         "Glimmer" => PortraitGlimmer,
         "Wisp" => PortraitWisp,
         "Thistle" => PortraitThistle,
+        "Salamite" => PortraitSalamite,
+        "Axolittle" => PortraitAxolittle,
+        "Serpibloom" => PortraitSerpibloom,
         "Puffcap" => PortraitPuffcap,
         _ => "",
     };
@@ -155,6 +161,16 @@ public static class Icons
         "Gust" => IconGust,
         "Squall" => IconSquall,
         "Cyclone" => IconCyclone,
+        // The salamander, axolotl and serpent lines' first forms, on the nearest icons until they have their own.
+        "Nip" => IconBite,
+        "Flame Spit" => IconFireSpit,
+        "Tail Flare" => IconFlare,
+        "Tail Slap" => IconSplash,
+        "Bubble Shot" => IconSoak,
+        "Healing Mist" => IconMend,
+        "Vine Snap" => IconBite,
+        "Entangle" => IconLeafSwipe,
+        "Pollen Burst" => IconPollenPuff,
         _ => "",
     };
 

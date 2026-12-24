@@ -2,7 +2,7 @@
 	<u32 name="magic">3586350318</u32>
 	<u32 name="version">3</u32>
 	<string name="name">Test</string>
-	<array name="entities" count="274">
+	<array name="entities" count="322">
 		<string name="id">b57c8c83-06a9-531f-a7b6-f219eeca1d01</string>
 		<string name="name">CameraRig</string>
 		<u8 name="active">1</u8>
@@ -2884,11 +2884,11 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">02ea2d13-94a2-55cb-a52e-6793a2585b7c</string>
-		<string name="name">EnemyPip</string>
+		<string name="name">AllySalamite</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
-			<f32 name="x">2.4</f32>
+			<f32 name="x">-2.4</f32>
 			<f32 name="y">0</f32>
 			<f32 name="z">0.6</f32>
 		</object>
@@ -2923,7 +2923,7 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">28e88930-9ba2-51aa-a919-e04c4eacccdf</string>
+		<string name="id">6ecfa370-619f-50bb-8ad8-b3cde6b414fb</string>
 		<string name="name">Plate</string>
 		<u8 name="active">1</u8>
 		<string name="parent">02ea2d13-94a2-55cb-a52e-6793a2585b7c</string>
@@ -2943,8 +2943,48 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">1f81fb6b-342a-5218-b03e-1b200dd9617b</string>
+		<string name="id">6350f169-3c43-5532-9c13-02f736a5b6f4</string>
 		<string name="name">Ring</string>
+		<u8 name="active">1</u8>
+		<string name="parent">02ea2d13-94a2-55cb-a52e-6793a2585b7c</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">28e88930-9ba2-51aa-a919-e04c4eacccdf</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">6350f169-3c43-5532-9c13-02f736a5b6f4</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">1f81fb6b-342a-5218-b03e-1b200dd9617b</string>
+		<string name="name">Marker</string>
 		<u8 name="active">1</u8>
 		<string name="parent">02ea2d13-94a2-55cb-a52e-6793a2585b7c</string>
 		<object name="position">
@@ -2983,48 +3023,8 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">c900bb3c-80d8-52a3-a4c3-94a2e8ba8533</string>
-		<string name="name">Marker</string>
-		<u8 name="active">1</u8>
-		<string name="parent">02ea2d13-94a2-55cb-a52e-6793a2585b7c</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">1</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1</f32>
-			<f32 name="y">1</f32>
-			<f32 name="z">1</f32>
-		</object>
-		<string name="id">52d6a572-b26a-5cf9-b8a4-2036a80a4164</string>
-		<string name="name">Decal</string>
-		<u8 name="active">1</u8>
-		<string name="parent">c900bb3c-80d8-52a3-a4c3-94a2e8ba8533</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0.70710677</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">0.70710677</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1</f32>
-			<f32 name="y">1</f32>
-			<f32 name="z">1</f32>
-		</object>
 		<string name="id">3b073488-47b4-5c45-8539-ec0cb9451f25</string>
-		<string name="name">BeamSocket</string>
+		<string name="name">CastSocket</string>
 		<u8 name="active">1</u8>
 		<string name="parent">ae7e9cd0-2eeb-56cd-b913-c14dcd9395a3</string>
 		<object name="position">
@@ -3043,52 +3043,12 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">6ecfa370-619f-50bb-8ad8-b3cde6b414fb</string>
-		<string name="name">BeamCharge</string>
-		<u8 name="active">1</u8>
-		<string name="parent">3b073488-47b4-5c45-8539-ec0cb9451f25</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0.09</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">1</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1</f32>
-			<f32 name="y">1</f32>
-			<f32 name="z">1</f32>
-		</object>
-		<string name="id">6350f169-3c43-5532-9c13-02f736a5b6f4</string>
-		<string name="name">BeamFire</string>
-		<u8 name="active">1</u8>
-		<string name="parent">3b073488-47b4-5c45-8539-ec0cb9451f25</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0.03</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">1</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1</f32>
-			<f32 name="y">1</f32>
-			<f32 name="z">1</f32>
-		</object>
-		<string name="id">83bc0c15-87b5-5292-bf2d-b7e7e371c430</string>
-		<string name="name">EnemySlime</string>
+		<string name="id">c900bb3c-80d8-52a3-a4c3-94a2e8ba8533</string>
+		<string name="name">AllyAxolittle</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
-			<f32 name="x">2.4</f32>
+			<f32 name="x">-2.4</f32>
 			<f32 name="y">0</f32>
 			<f32 name="z">0.6</f32>
 		</object>
@@ -3103,10 +3063,50 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">95915da9-0dbb-5d13-8228-840c5665fe50</string>
+		<string name="id">52d6a572-b26a-5cf9-b8a4-2036a80a4164</string>
 		<string name="name">Model</string>
 		<u8 name="active">1</u8>
-		<string name="parent">83bc0c15-87b5-5292-bf2d-b7e7e371c430</string>
+		<string name="parent">c900bb3c-80d8-52a3-a4c3-94a2e8ba8533</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">1bb62e14-d5e1-5ec6-9e35-871dff3fefe2</string>
+		<string name="name">Plate</string>
+		<u8 name="active">1</u8>
+		<string name="parent">c900bb3c-80d8-52a3-a4c3-94a2e8ba8533</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">903aa1a1-bc62-5b45-9760-35a760ef9663</string>
+		<string name="name">Ring</string>
+		<u8 name="active">1</u8>
+		<string name="parent">c900bb3c-80d8-52a3-a4c3-94a2e8ba8533</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3124,19 +3124,19 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">f473ac88-a1c9-5fdd-9b15-61cded0bb495</string>
-		<string name="name">Plate</string>
+		<string name="name">Decal</string>
 		<u8 name="active">1</u8>
-		<string name="parent">83bc0c15-87b5-5292-bf2d-b7e7e371c430</string>
+		<string name="parent">903aa1a1-bc62-5b45-9760-35a760ef9663</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
 			<f32 name="z">0</f32>
 		</object>
 		<object name="rotation">
-			<f32 name="x">0</f32>
+			<f32 name="x">0.70710677</f32>
 			<f32 name="y">0</f32>
 			<f32 name="z">0</f32>
-			<f32 name="w">1</f32>
+			<f32 name="w">0.70710677</f32>
 		</object>
 		<object name="scale">
 			<f32 name="x">1</f32>
@@ -3144,9 +3144,9 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">8b38fe45-1e89-5d0e-95e6-2466700decd9</string>
-		<string name="name">Ring</string>
+		<string name="name">Marker</string>
 		<u8 name="active">1</u8>
-		<string name="parent">83bc0c15-87b5-5292-bf2d-b7e7e371c430</string>
+		<string name="parent">c900bb3c-80d8-52a3-a4c3-94a2e8ba8533</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3183,50 +3183,10 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">dea6ae39-ed24-5f0d-9345-e73620453496</string>
-		<string name="name">Marker</string>
-		<u8 name="active">1</u8>
-		<string name="parent">83bc0c15-87b5-5292-bf2d-b7e7e371c430</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">1</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1</f32>
-			<f32 name="y">1</f32>
-			<f32 name="z">1</f32>
-		</object>
-		<string name="id">d507c78c-da39-53dd-847b-b70d39844655</string>
-		<string name="name">Decal</string>
-		<u8 name="active">1</u8>
-		<string name="parent">dea6ae39-ed24-5f0d-9345-e73620453496</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0.70710677</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">0.70710677</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1</f32>
-			<f32 name="y">1</f32>
-			<f32 name="z">1</f32>
-		</object>
-		<string name="id">903aa1a1-bc62-5b45-9760-35a760ef9663</string>
+		<string name="id">95915da9-0dbb-5d13-8228-840c5665fe50</string>
 		<string name="name">CastSocket</string>
 		<u8 name="active">1</u8>
-		<string name="parent">0baa399b-a361-53c3-9629-2a105edaadbd</string>
+		<string name="parent">d795256e-21c7-5594-936b-092e80b3806d</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3243,12 +3203,12 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">ff7d065d-c971-5d0f-b3be-63aca054b329</string>
-		<string name="name">EnemyGolem</string>
+		<string name="id">dea6ae39-ed24-5f0d-9345-e73620453496</string>
+		<string name="name">AllySerpibloom</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
-			<f32 name="x">2.4</f32>
+			<f32 name="x">-2.4</f32>
 			<f32 name="y">0</f32>
 			<f32 name="z">0.6</f32>
 		</object>
@@ -3263,10 +3223,50 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">2c08904d-3a60-5573-9f31-800a022112f7</string>
+		<string name="id">d507c78c-da39-53dd-847b-b70d39844655</string>
 		<string name="name">Model</string>
 		<u8 name="active">1</u8>
-		<string name="parent">ff7d065d-c971-5d0f-b3be-63aca054b329</string>
+		<string name="parent">dea6ae39-ed24-5f0d-9345-e73620453496</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">5fe7bc20-2e38-565f-a166-8cd2e411cecd</string>
+		<string name="name">Plate</string>
+		<u8 name="active">1</u8>
+		<string name="parent">dea6ae39-ed24-5f0d-9345-e73620453496</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">a49ddca3-d467-565d-ab81-78dace023c08</string>
+		<string name="name">Ring</string>
+		<u8 name="active">1</u8>
+		<string name="parent">dea6ae39-ed24-5f0d-9345-e73620453496</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3284,19 +3284,19 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">5a8d9925-73b7-52be-8e2b-02e3de5781ae</string>
-		<string name="name">Plate</string>
+		<string name="name">Decal</string>
 		<u8 name="active">1</u8>
-		<string name="parent">ff7d065d-c971-5d0f-b3be-63aca054b329</string>
+		<string name="parent">a49ddca3-d467-565d-ab81-78dace023c08</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
 			<f32 name="z">0</f32>
 		</object>
 		<object name="rotation">
-			<f32 name="x">0</f32>
+			<f32 name="x">0.70710677</f32>
 			<f32 name="y">0</f32>
 			<f32 name="z">0</f32>
-			<f32 name="w">1</f32>
+			<f32 name="w">0.70710677</f32>
 		</object>
 		<object name="scale">
 			<f32 name="x">1</f32>
@@ -3304,9 +3304,9 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">f4e98434-a3cc-57ae-b178-3f5eb6f61904</string>
-		<string name="name">Ring</string>
+		<string name="name">Marker</string>
 		<u8 name="active">1</u8>
-		<string name="parent">ff7d065d-c971-5d0f-b3be-63aca054b329</string>
+		<string name="parent">dea6ae39-ed24-5f0d-9345-e73620453496</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3343,50 +3343,10 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">d75083dc-d1d3-5df1-a5f3-94dcdc411d8c</string>
-		<string name="name">Marker</string>
-		<u8 name="active">1</u8>
-		<string name="parent">ff7d065d-c971-5d0f-b3be-63aca054b329</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">1</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1</f32>
-			<f32 name="y">1</f32>
-			<f32 name="z">1</f32>
-		</object>
-		<string name="id">adca4e36-144e-5e88-aae9-39b21bfbf420</string>
-		<string name="name">Decal</string>
-		<u8 name="active">1</u8>
-		<string name="parent">d75083dc-d1d3-5df1-a5f3-94dcdc411d8c</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0.70710677</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">0.70710677</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1</f32>
-			<f32 name="y">1</f32>
-			<f32 name="z">1</f32>
-		</object>
-		<string name="id">a49ddca3-d467-565d-ab81-78dace023c08</string>
+		<string name="id">2c08904d-3a60-5573-9f31-800a022112f7</string>
 		<string name="name">CastSocket</string>
 		<u8 name="active">1</u8>
-		<string name="parent">58ac391f-9780-5f93-bad0-63b284eef16b</string>
+		<string name="parent">2e1daaef-20a0-532c-a36a-44aa6cc757a1</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3403,8 +3363,8 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">c901a0c9-d8b9-5742-9148-14cbf6c33547</string>
-		<string name="name">EnemyBat</string>
+		<string name="id">d75083dc-d1d3-5df1-a5f3-94dcdc411d8c</string>
+		<string name="name">EnemyPip</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -3423,10 +3383,10 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">5383a188-8118-58e2-9cc2-867f24c7a4ef</string>
+		<string name="id">adca4e36-144e-5e88-aae9-39b21bfbf420</string>
 		<string name="name">Model</string>
 		<u8 name="active">1</u8>
-		<string name="parent">c901a0c9-d8b9-5742-9148-14cbf6c33547</string>
+		<string name="parent">d75083dc-d1d3-5df1-a5f3-94dcdc411d8c</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3446,7 +3406,7 @@
 		<string name="id">4072dc5f-67ed-5294-81cd-824364b85695</string>
 		<string name="name">Plate</string>
 		<u8 name="active">1</u8>
-		<string name="parent">c901a0c9-d8b9-5742-9148-14cbf6c33547</string>
+		<string name="parent">d75083dc-d1d3-5df1-a5f3-94dcdc411d8c</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3466,7 +3426,7 @@
 		<string name="id">657e8185-0fc1-55f1-873a-5efc62728cca</string>
 		<string name="name">Ring</string>
 		<u8 name="active">1</u8>
-		<string name="parent">c901a0c9-d8b9-5742-9148-14cbf6c33547</string>
+		<string name="parent">d75083dc-d1d3-5df1-a5f3-94dcdc411d8c</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3506,7 +3466,7 @@
 		<string name="id">213ca6b7-59d5-548e-8076-94e182261cf0</string>
 		<string name="name">Marker</string>
 		<u8 name="active">1</u8>
-		<string name="parent">c901a0c9-d8b9-5742-9148-14cbf6c33547</string>
+		<string name="parent">d75083dc-d1d3-5df1-a5f3-94dcdc411d8c</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3543,10 +3503,10 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
-		<string name="id">f159b6fc-721c-5782-a42d-cff419434418</string>
-		<string name="name">CastSocket</string>
+		<string name="id">5383a188-8118-58e2-9cc2-867f24c7a4ef</string>
+		<string name="name">BeamSocket</string>
 		<u8 name="active">1</u8>
-		<string name="parent">432acd27-ce35-5867-aab3-69d492e84240</string>
+		<string name="parent">6a390dc3-8e55-531b-9ad2-0c22b9410e0d</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -3563,8 +3523,48 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
+		<string name="id">8a1d05dc-43cc-59bc-beb3-89c5526fc72e</string>
+		<string name="name">BeamCharge</string>
+		<u8 name="active">1</u8>
+		<string name="parent">5383a188-8118-58e2-9cc2-867f24c7a4ef</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0.09</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">f159b6fc-721c-5782-a42d-cff419434418</string>
+		<string name="name">BeamFire</string>
+		<u8 name="active">1</u8>
+		<string name="parent">5383a188-8118-58e2-9cc2-867f24c7a4ef</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0.03</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
 		<string name="id">090bda7e-a0ee-578a-82e4-f20ee5c0f569</string>
-		<string name="name">EnemyBramble</string>
+		<string name="name">EnemySlime</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -3724,7 +3724,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">2d166bef-a427-5c63-aa26-814887c53f59</string>
-		<string name="name">EnemyFennel</string>
+		<string name="name">EnemyGolem</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -3884,7 +3884,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">def8ff79-0848-5777-ba1c-9a4a935d3313</string>
-		<string name="name">EnemyRipple</string>
+		<string name="name">EnemyBat</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -4044,7 +4044,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">802f6d92-016f-5d8d-877f-a0f98292d63c</string>
-		<string name="name">EnemyEmber</string>
+		<string name="name">EnemyBramble</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -4204,7 +4204,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">99a8ded5-8b19-50ba-8d29-90164f4a0acd</string>
-		<string name="name">EnemyFireElemental</string>
+		<string name="name">EnemyFennel</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -4364,7 +4364,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">6a8bc63f-0470-50d4-ab34-1d25bc28c271</string>
-		<string name="name">EnemyWaterElemental</string>
+		<string name="name">EnemyRipple</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -4524,7 +4524,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">271492a9-ddd4-599b-8e84-6e4275015e06</string>
-		<string name="name">EnemyEarthElemental</string>
+		<string name="name">EnemyEmber</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -4684,7 +4684,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">2a6db61b-6702-5bf6-9d3f-9d63a398b37a</string>
-		<string name="name">EnemyAirElemental</string>
+		<string name="name">EnemyFireElemental</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -4844,7 +4844,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">9905816d-b040-518d-a8e7-45f027d1d8f9</string>
-		<string name="name">EnemyGlimmer</string>
+		<string name="name">EnemyWaterElemental</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -5004,7 +5004,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">286dc2f3-8b77-5a2d-ae65-ce34d4ad2815</string>
-		<string name="name">EnemyWisp</string>
+		<string name="name">EnemyEarthElemental</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -5164,7 +5164,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">53a8b11f-6d97-5539-a45a-5c03d7471c27</string>
-		<string name="name">EnemyThistle</string>
+		<string name="name">EnemyAirElemental</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -5324,7 +5324,7 @@
 			<f32 name="z">1</f32>
 		</object>
 		<string name="id">e260528d-7a78-594d-9cce-2462af4b755a</string>
-		<string name="name">EnemyPuffcap</string>
+		<string name="name">EnemyGlimmer</string>
 		<u8 name="active">1</u8>
 		<string name="parent">00000000-0000-0000-0000-000000000000</string>
 		<object name="position">
@@ -5483,8 +5483,968 @@
 			<f32 name="y">1</f32>
 			<f32 name="z">1</f32>
 		</object>
+		<string name="id">22554ccc-f365-51f0-bdec-8c60d82ff4cb</string>
+		<string name="name">EnemyWisp</string>
+		<u8 name="active">1</u8>
+		<string name="parent">00000000-0000-0000-0000-000000000000</string>
+		<object name="position">
+			<f32 name="x">2.4</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0.6</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">a91346f8-bef9-5c0c-bdf6-09d94bb908ad</string>
+		<string name="name">Model</string>
+		<u8 name="active">1</u8>
+		<string name="parent">22554ccc-f365-51f0-bdec-8c60d82ff4cb</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">d3906d9c-7118-56d8-8c2d-271f30a55a78</string>
+		<string name="name">Plate</string>
+		<u8 name="active">1</u8>
+		<string name="parent">22554ccc-f365-51f0-bdec-8c60d82ff4cb</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">ced33b55-cd9b-556d-8e88-a180eae66296</string>
+		<string name="name">Ring</string>
+		<u8 name="active">1</u8>
+		<string name="parent">22554ccc-f365-51f0-bdec-8c60d82ff4cb</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">204c7cd3-9fda-5e35-b3ad-70b6cee56706</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">ced33b55-cd9b-556d-8e88-a180eae66296</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">f2c19676-8091-5073-ac59-13dd8bbd475e</string>
+		<string name="name">Marker</string>
+		<u8 name="active">1</u8>
+		<string name="parent">22554ccc-f365-51f0-bdec-8c60d82ff4cb</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">cdd6bb67-b14d-5d91-8f47-091501176bfe</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">f2c19676-8091-5073-ac59-13dd8bbd475e</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">5eb3b523-d863-5efb-b471-63d65f84a9a5</string>
+		<string name="name">CastSocket</string>
+		<u8 name="active">1</u8>
+		<string name="parent">a28f374d-724f-5779-88c3-df708cd03454</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">6e5a9fae-457f-50b4-9fc6-fc1909a4e7bd</string>
+		<string name="name">EnemyThistle</string>
+		<u8 name="active">1</u8>
+		<string name="parent">00000000-0000-0000-0000-000000000000</string>
+		<object name="position">
+			<f32 name="x">2.4</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0.6</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">d08af4d5-74bc-5916-a1d2-a09eb581cbb4</string>
+		<string name="name">Model</string>
+		<u8 name="active">1</u8>
+		<string name="parent">6e5a9fae-457f-50b4-9fc6-fc1909a4e7bd</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">21532a68-7328-51c2-b378-89121313c446</string>
+		<string name="name">Plate</string>
+		<u8 name="active">1</u8>
+		<string name="parent">6e5a9fae-457f-50b4-9fc6-fc1909a4e7bd</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">9e16c7f8-a601-5399-8a1a-6b31a54f6dc2</string>
+		<string name="name">Ring</string>
+		<u8 name="active">1</u8>
+		<string name="parent">6e5a9fae-457f-50b4-9fc6-fc1909a4e7bd</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">caa54647-9158-58fd-9b83-83b99d319b9a</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">9e16c7f8-a601-5399-8a1a-6b31a54f6dc2</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">8795fef2-8e74-51eb-9291-dd46285d8cef</string>
+		<string name="name">Marker</string>
+		<u8 name="active">1</u8>
+		<string name="parent">6e5a9fae-457f-50b4-9fc6-fc1909a4e7bd</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">4eca1d1a-fc34-5d51-bc50-ab8745432b20</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">8795fef2-8e74-51eb-9291-dd46285d8cef</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">77fe14b3-4865-5405-8def-0a6971dafed0</string>
+		<string name="name">CastSocket</string>
+		<u8 name="active">1</u8>
+		<string name="parent">91ab6119-7723-56a8-a745-d57cc72063b5</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">211bad66-0f56-56c3-9a93-c1c0748521a9</string>
+		<string name="name">EnemyPuffcap</string>
+		<u8 name="active">1</u8>
+		<string name="parent">00000000-0000-0000-0000-000000000000</string>
+		<object name="position">
+			<f32 name="x">2.4</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0.6</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">682a08cd-ba1d-5810-a706-14ad04258adf</string>
+		<string name="name">Model</string>
+		<u8 name="active">1</u8>
+		<string name="parent">211bad66-0f56-56c3-9a93-c1c0748521a9</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">826ec1b2-5a87-5b1d-826c-8abd34ab4372</string>
+		<string name="name">Plate</string>
+		<u8 name="active">1</u8>
+		<string name="parent">211bad66-0f56-56c3-9a93-c1c0748521a9</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">0b9f9b21-8cd4-5e33-88e9-af25cc30b966</string>
+		<string name="name">Ring</string>
+		<u8 name="active">1</u8>
+		<string name="parent">211bad66-0f56-56c3-9a93-c1c0748521a9</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">eb8f0b53-96b0-5e0d-a729-501422c9128c</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">0b9f9b21-8cd4-5e33-88e9-af25cc30b966</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">97f9f264-1238-580f-9f09-d74d01cf1cde</string>
+		<string name="name">Marker</string>
+		<u8 name="active">1</u8>
+		<string name="parent">211bad66-0f56-56c3-9a93-c1c0748521a9</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">9947c8b8-7564-50c2-9b76-e0b8bfe90cbc</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">97f9f264-1238-580f-9f09-d74d01cf1cde</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">e7ced1ab-62df-5293-9f48-c028b45a6740</string>
+		<string name="name">CastSocket</string>
+		<u8 name="active">1</u8>
+		<string name="parent">6eb692c3-073c-5023-9152-8213ebd63e2a</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">db132c1a-a82d-5cc7-8cd8-ba196adfe733</string>
+		<string name="name">EnemySalamite</string>
+		<u8 name="active">1</u8>
+		<string name="parent">00000000-0000-0000-0000-000000000000</string>
+		<object name="position">
+			<f32 name="x">2.4</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0.6</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">ba9e7d07-cbf0-5163-82de-0aae6b94c799</string>
+		<string name="name">Model</string>
+		<u8 name="active">1</u8>
+		<string name="parent">db132c1a-a82d-5cc7-8cd8-ba196adfe733</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">51d889ae-498e-5a88-9f63-37d7a9cceb23</string>
+		<string name="name">Plate</string>
+		<u8 name="active">1</u8>
+		<string name="parent">db132c1a-a82d-5cc7-8cd8-ba196adfe733</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">0410d469-441f-59d4-ad19-5e4070da6b5e</string>
+		<string name="name">Ring</string>
+		<u8 name="active">1</u8>
+		<string name="parent">db132c1a-a82d-5cc7-8cd8-ba196adfe733</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">d30fab3c-2f87-5b03-8235-b8516ab4ddd4</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">0410d469-441f-59d4-ad19-5e4070da6b5e</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">09dc315d-40c9-5a08-bb1e-d6e904394ca7</string>
+		<string name="name">Marker</string>
+		<u8 name="active">1</u8>
+		<string name="parent">db132c1a-a82d-5cc7-8cd8-ba196adfe733</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">f70a657f-d83f-5b20-8dd3-dd58ac3e614a</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">09dc315d-40c9-5a08-bb1e-d6e904394ca7</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">a8426d02-77d3-58e9-82aa-94bce6786b51</string>
+		<string name="name">CastSocket</string>
+		<u8 name="active">1</u8>
+		<string name="parent">8eddde86-0d91-53e4-9248-73097929a3c7</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">fa815668-73a3-5ff6-8454-6fe8f4cf1c3e</string>
+		<string name="name">EnemyAxolittle</string>
+		<u8 name="active">1</u8>
+		<string name="parent">00000000-0000-0000-0000-000000000000</string>
+		<object name="position">
+			<f32 name="x">2.4</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0.6</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">c7f47276-1d22-5ebf-a5ff-a98725770544</string>
+		<string name="name">Model</string>
+		<u8 name="active">1</u8>
+		<string name="parent">fa815668-73a3-5ff6-8454-6fe8f4cf1c3e</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">f1d19ab3-3260-592c-bc1c-60575222db78</string>
+		<string name="name">Plate</string>
+		<u8 name="active">1</u8>
+		<string name="parent">fa815668-73a3-5ff6-8454-6fe8f4cf1c3e</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">bf8c920b-6265-5b67-aecb-021a2e134171</string>
+		<string name="name">Ring</string>
+		<u8 name="active">1</u8>
+		<string name="parent">fa815668-73a3-5ff6-8454-6fe8f4cf1c3e</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">c8feee04-9f53-567c-bc46-3dcbfe7257e8</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">bf8c920b-6265-5b67-aecb-021a2e134171</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">7ce83c46-9619-5269-908a-df28769d83da</string>
+		<string name="name">Marker</string>
+		<u8 name="active">1</u8>
+		<string name="parent">fa815668-73a3-5ff6-8454-6fe8f4cf1c3e</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">8438f3f4-9f85-58b6-8f58-a242a302b759</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">7ce83c46-9619-5269-908a-df28769d83da</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">d8629cc4-f1f4-569d-8f0a-1b6313a1ac34</string>
+		<string name="name">CastSocket</string>
+		<u8 name="active">1</u8>
+		<string name="parent">c64fe359-a455-59fb-96e8-9b98a2d9177d</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">11a6da33-ca58-5af2-8e08-38ac0ebbfdd1</string>
+		<string name="name">EnemySerpibloom</string>
+		<u8 name="active">1</u8>
+		<string name="parent">00000000-0000-0000-0000-000000000000</string>
+		<object name="position">
+			<f32 name="x">2.4</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0.6</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">5cfb0727-0d5f-5ea5-ad57-5a8f4d109d05</string>
+		<string name="name">Model</string>
+		<u8 name="active">1</u8>
+		<string name="parent">11a6da33-ca58-5af2-8e08-38ac0ebbfdd1</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">234b2bdd-10ac-50e7-b022-5f81f5f32ab6</string>
+		<string name="name">Plate</string>
+		<u8 name="active">1</u8>
+		<string name="parent">11a6da33-ca58-5af2-8e08-38ac0ebbfdd1</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">8f9e7bb1-d8f9-5c9b-8c28-40677e99325d</string>
+		<string name="name">Ring</string>
+		<u8 name="active">1</u8>
+		<string name="parent">11a6da33-ca58-5af2-8e08-38ac0ebbfdd1</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">c17efd8f-9f2f-5343-945e-4a28799cbfcb</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">8f9e7bb1-d8f9-5c9b-8c28-40677e99325d</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">844715d6-31cf-5f69-aae8-13d6b78528f1</string>
+		<string name="name">Marker</string>
+		<u8 name="active">1</u8>
+		<string name="parent">11a6da33-ca58-5af2-8e08-38ac0ebbfdd1</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">a56f81ff-7e37-5e01-a989-70c900e8eb63</string>
+		<string name="name">Decal</string>
+		<u8 name="active">1</u8>
+		<string name="parent">844715d6-31cf-5f69-aae8-13d6b78528f1</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0.70710677</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
+		<string name="id">5db2a67b-8f13-57bb-b12d-974bcf8484e9</string>
+		<string name="name">CastSocket</string>
+		<u8 name="active">1</u8>
+		<string name="parent">91ff43bc-c272-5a76-a022-61e770269654</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">1</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1</f32>
+			<f32 name="y">1</f32>
+			<f32 name="z">1</f32>
+		</object>
 	</array>
-	<array name="components" count="172">
+	<array name="components" count="202">
 		<object>
 			<string name="owner">4abd47df-6078-539e-aee1-cddb318f83b2</string>
 			<string name="type">behavior</string>
@@ -6206,6 +7166,138 @@
 							<object>
 								<u64 name="nameHash">13069813977888539999</u64>
 								<u8 name="kind">4</u8>
+								<string name="text">Salamite</string>
+							</object>
+							<object>
+								<u64 name="nameHash">18024489754618217260</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">0</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">7671624786727809489</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">0</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">5614464919154503228</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">small</string>
+							</object>
+							<object>
+								<u64 name="nameHash">3281776824220312678</u64>
+								<u8 name="kind">4</u8>
+								<string name="text"/>
+							</object>
+						</array>
+					</object>
+				</array>
+			</object>
+		</object>
+		<object>
+			<string name="owner">c900bb3c-80d8-52a3-a4c3-94a2e8ba8533</string>
+			<string name="type">behavior</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">17472135722874785959</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<array name="behaviors" count="1">
+					<object>
+						<string name="class">Fighter</string>
+						<bool name="enabled">true</bool>
+						<f32 name="updateInterval">0</f32>
+						<array name="overrides" count="5">
+							<object>
+								<u64 name="nameHash">13069813977888539999</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">Axolittle</string>
+							</object>
+							<object>
+								<u64 name="nameHash">18024489754618217260</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">0</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">7671624786727809489</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">0</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">5614464919154503228</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">small</string>
+							</object>
+							<object>
+								<u64 name="nameHash">3281776824220312678</u64>
+								<u8 name="kind">4</u8>
+								<string name="text"/>
+							</object>
+						</array>
+					</object>
+				</array>
+			</object>
+		</object>
+		<object>
+			<string name="owner">dea6ae39-ed24-5f0d-9345-e73620453496</string>
+			<string name="type">behavior</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">17472135722874785959</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<array name="behaviors" count="1">
+					<object>
+						<string name="class">Fighter</string>
+						<bool name="enabled">true</bool>
+						<f32 name="updateInterval">0</f32>
+						<array name="overrides" count="5">
+							<object>
+								<u64 name="nameHash">13069813977888539999</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">Serpibloom</string>
+							</object>
+							<object>
+								<u64 name="nameHash">18024489754618217260</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">0</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">7671624786727809489</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">0</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">5614464919154503228</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">small</string>
+							</object>
+							<object>
+								<u64 name="nameHash">3281776824220312678</u64>
+								<u8 name="kind">4</u8>
+								<string name="text"/>
+							</object>
+						</array>
+					</object>
+				</array>
+			</object>
+		</object>
+		<object>
+			<string name="owner">d75083dc-d1d3-5df1-a5f3-94dcdc411d8c</string>
+			<string name="type">behavior</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">17472135722874785959</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<array name="behaviors" count="1">
+					<object>
+						<string name="class">Fighter</string>
+						<bool name="enabled">true</bool>
+						<f32 name="updateInterval">0</f32>
+						<array name="overrides" count="5">
+							<object>
+								<u64 name="nameHash">13069813977888539999</u64>
+								<u8 name="kind">4</u8>
 								<string name="text">Pip</string>
 							</object>
 							<object>
@@ -6234,7 +7326,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">83bc0c15-87b5-5292-bf2d-b7e7e371c430</string>
+			<string name="owner">090bda7e-a0ee-578a-82e4-f20ee5c0f569</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6278,7 +7370,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">ff7d065d-c971-5d0f-b3be-63aca054b329</string>
+			<string name="owner">2d166bef-a427-5c63-aa26-814887c53f59</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6322,7 +7414,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">c901a0c9-d8b9-5742-9148-14cbf6c33547</string>
+			<string name="owner">def8ff79-0848-5777-ba1c-9a4a935d3313</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6366,7 +7458,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">090bda7e-a0ee-578a-82e4-f20ee5c0f569</string>
+			<string name="owner">802f6d92-016f-5d8d-877f-a0f98292d63c</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6410,7 +7502,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">2d166bef-a427-5c63-aa26-814887c53f59</string>
+			<string name="owner">99a8ded5-8b19-50ba-8d29-90164f4a0acd</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6454,7 +7546,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">def8ff79-0848-5777-ba1c-9a4a935d3313</string>
+			<string name="owner">6a8bc63f-0470-50d4-ab34-1d25bc28c271</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6498,7 +7590,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">802f6d92-016f-5d8d-877f-a0f98292d63c</string>
+			<string name="owner">271492a9-ddd4-599b-8e84-6e4275015e06</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6542,7 +7634,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">99a8ded5-8b19-50ba-8d29-90164f4a0acd</string>
+			<string name="owner">2a6db61b-6702-5bf6-9d3f-9d63a398b37a</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6586,7 +7678,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">6a8bc63f-0470-50d4-ab34-1d25bc28c271</string>
+			<string name="owner">9905816d-b040-518d-a8e7-45f027d1d8f9</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6630,7 +7722,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">271492a9-ddd4-599b-8e84-6e4275015e06</string>
+			<string name="owner">286dc2f3-8b77-5a2d-ae65-ce34d4ad2815</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6674,7 +7766,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">2a6db61b-6702-5bf6-9d3f-9d63a398b37a</string>
+			<string name="owner">53a8b11f-6d97-5539-a45a-5c03d7471c27</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6718,7 +7810,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">9905816d-b040-518d-a8e7-45f027d1d8f9</string>
+			<string name="owner">e260528d-7a78-594d-9cce-2462af4b755a</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6762,7 +7854,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">286dc2f3-8b77-5a2d-ae65-ce34d4ad2815</string>
+			<string name="owner">22554ccc-f365-51f0-bdec-8c60d82ff4cb</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6806,7 +7898,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">53a8b11f-6d97-5539-a45a-5c03d7471c27</string>
+			<string name="owner">6e5a9fae-457f-50b4-9fc6-fc1909a4e7bd</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6850,7 +7942,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">e260528d-7a78-594d-9cce-2462af4b755a</string>
+			<string name="owner">211bad66-0f56-56c3-9a93-c1c0748521a9</string>
 			<string name="type">behavior</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -6882,6 +7974,138 @@
 								<u64 name="nameHash">5614464919154503228</u64>
 								<u8 name="kind">4</u8>
 								<string name="text">medium</string>
+							</object>
+							<object>
+								<u64 name="nameHash">3281776824220312678</u64>
+								<u8 name="kind">4</u8>
+								<string name="text"/>
+							</object>
+						</array>
+					</object>
+				</array>
+			</object>
+		</object>
+		<object>
+			<string name="owner">db132c1a-a82d-5cc7-8cd8-ba196adfe733</string>
+			<string name="type">behavior</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">17472135722874785959</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<array name="behaviors" count="1">
+					<object>
+						<string name="class">Fighter</string>
+						<bool name="enabled">true</bool>
+						<f32 name="updateInterval">0</f32>
+						<array name="overrides" count="5">
+							<object>
+								<u64 name="nameHash">13069813977888539999</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">Salamite</string>
+							</object>
+							<object>
+								<u64 name="nameHash">18024489754618217260</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">1</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">7671624786727809489</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">0</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">5614464919154503228</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">small</string>
+							</object>
+							<object>
+								<u64 name="nameHash">3281776824220312678</u64>
+								<u8 name="kind">4</u8>
+								<string name="text"/>
+							</object>
+						</array>
+					</object>
+				</array>
+			</object>
+		</object>
+		<object>
+			<string name="owner">fa815668-73a3-5ff6-8454-6fe8f4cf1c3e</string>
+			<string name="type">behavior</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">17472135722874785959</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<array name="behaviors" count="1">
+					<object>
+						<string name="class">Fighter</string>
+						<bool name="enabled">true</bool>
+						<f32 name="updateInterval">0</f32>
+						<array name="overrides" count="5">
+							<object>
+								<u64 name="nameHash">13069813977888539999</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">Axolittle</string>
+							</object>
+							<object>
+								<u64 name="nameHash">18024489754618217260</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">1</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">7671624786727809489</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">0</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">5614464919154503228</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">small</string>
+							</object>
+							<object>
+								<u64 name="nameHash">3281776824220312678</u64>
+								<u8 name="kind">4</u8>
+								<string name="text"/>
+							</object>
+						</array>
+					</object>
+				</array>
+			</object>
+		</object>
+		<object>
+			<string name="owner">11a6da33-ca58-5af2-8e08-38ac0ebbfdd1</string>
+			<string name="type">behavior</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">17472135722874785959</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<array name="behaviors" count="1">
+					<object>
+						<string name="class">Fighter</string>
+						<bool name="enabled">true</bool>
+						<f32 name="updateInterval">0</f32>
+						<array name="overrides" count="5">
+							<object>
+								<u64 name="nameHash">13069813977888539999</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">Serpibloom</string>
+							</object>
+							<object>
+								<u64 name="nameHash">18024489754618217260</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">1</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">7671624786727809489</u64>
+								<u8 name="kind">2</u8>
+								<i64 name="int">0</i64>
+							</object>
+							<object>
+								<u64 name="nameHash">5614464919154503228</u64>
+								<u8 name="kind">4</u8>
+								<string name="text">small</string>
 							</object>
 							<object>
 								<u64 name="nameHash">3281776824220312678</u64>
@@ -7694,7 +8918,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">5b16a8f1-1b8e-5e6e-8e11-eac41c535a2e</string>
+			<string name="owner">28e88930-9ba2-51aa-a919-e04c4eacccdf</string>
 			<string name="type">decal</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -7703,8 +8927,8 @@
 				</array>
 				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
 				<object name="size">
-					<f32 name="x">1.426</f32>
-					<f32 name="y">1.426</f32>
+					<f32 name="x">1.518</f32>
+					<f32 name="y">1.518</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -7719,7 +8943,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">52d6a572-b26a-5cf9-b8a4-2036a80a4164</string>
+			<string name="owner">5b16a8f1-1b8e-5e6e-8e11-eac41c535a2e</string>
 			<string name="type">decal</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -7728,8 +8952,8 @@
 				</array>
 				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
 				<object name="size">
-					<f32 name="x">1.55</f32>
-					<f32 name="y">1.55</f32>
+					<f32 name="x">1.65</f32>
+					<f32 name="y">1.65</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -7737,6 +8961,31 @@
 					<f32 name="g">0.8</f32>
 					<f32 name="b">0.3</f32>
 					<f32 name="a">0.95</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">f473ac88-a1c9-5fdd-9b15-61cded0bb495</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
+				<object name="size">
+					<f32 name="x">1.518</f32>
+					<f32 name="y">1.518</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.25</f32>
+					<f32 name="b">0.18</f32>
+					<f32 name="a">0.8</f32>
 				</object>
 				<f32 name="fadeStart">0</f32>
 				<f32 name="fadeEnd">1.3</f32>
@@ -7751,6 +9000,31 @@
 					<u64 name="type">16284537370911956750</u64>
 					<u32 name="version">1</u32>
 				</array>
+				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
+				<object name="size">
+					<f32 name="x">1.65</f32>
+					<f32 name="y">1.65</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.8</f32>
+					<f32 name="b">0.3</f32>
+					<f32 name="a">0.95</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">5a8d9925-73b7-52be-8e2b-02e3de5781ae</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
 				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
 				<object name="size">
 					<f32 name="x">1.426</f32>
@@ -7769,7 +9043,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">d507c78c-da39-53dd-847b-b70d39844655</string>
+			<string name="owner">5cf8460b-ef8d-5b01-89cd-11af734324d1</string>
 			<string name="type">decal</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -7780,56 +9054,6 @@
 				<object name="size">
 					<f32 name="x">1.55</f32>
 					<f32 name="y">1.55</f32>
-					<f32 name="z">0.3</f32>
-				</object>
-				<object name="color">
-					<f32 name="r">1</f32>
-					<f32 name="g">0.8</f32>
-					<f32 name="b">0.3</f32>
-					<f32 name="a">0.95</f32>
-				</object>
-				<f32 name="fadeStart">0</f32>
-				<f32 name="fadeEnd">1.3</f32>
-				<bool name="visible">true</bool>
-			</object>
-		</object>
-		<object>
-			<string name="owner">5cf8460b-ef8d-5b01-89cd-11af734324d1</string>
-			<string name="type">decal</string>
-			<object name="data">
-				<array name="dataVersions" count="1">
-					<u64 name="type">16284537370911956750</u64>
-					<u32 name="version">1</u32>
-				</array>
-				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
-				<object name="size">
-					<f32 name="x">2.07</f32>
-					<f32 name="y">2.07</f32>
-					<f32 name="z">0.3</f32>
-				</object>
-				<object name="color">
-					<f32 name="r">1</f32>
-					<f32 name="g">0.25</f32>
-					<f32 name="b">0.18</f32>
-					<f32 name="a">0.8</f32>
-				</object>
-				<f32 name="fadeStart">0</f32>
-				<f32 name="fadeEnd">1.3</f32>
-				<bool name="visible">true</bool>
-			</object>
-		</object>
-		<object>
-			<string name="owner">adca4e36-144e-5e88-aae9-39b21bfbf420</string>
-			<string name="type">decal</string>
-			<object name="data">
-				<array name="dataVersions" count="1">
-					<u64 name="type">16284537370911956750</u64>
-					<u32 name="version">1</u32>
-				</array>
-				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
-				<object name="size">
-					<f32 name="x">2.25</f32>
-					<f32 name="y">2.25</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -7903,8 +9127,8 @@
 				</array>
 				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
 				<object name="size">
-					<f32 name="x">1.84</f32>
-					<f32 name="y">1.84</f32>
+					<f32 name="x">1.426</f32>
+					<f32 name="y">1.426</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -7928,8 +9152,8 @@
 				</array>
 				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
 				<object name="size">
-					<f32 name="x">2</f32>
-					<f32 name="y">2</f32>
+					<f32 name="x">1.55</f32>
+					<f32 name="y">1.55</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -7953,8 +9177,8 @@
 				</array>
 				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
 				<object name="size">
-					<f32 name="x">1.518</f32>
-					<f32 name="y">1.518</f32>
+					<f32 name="x">2.07</f32>
+					<f32 name="y">2.07</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -7978,8 +9202,8 @@
 				</array>
 				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
 				<object name="size">
-					<f32 name="x">1.65</f32>
-					<f32 name="y">1.65</f32>
+					<f32 name="x">2.25</f32>
+					<f32 name="y">2.25</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -8003,8 +9227,8 @@
 				</array>
 				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
 				<object name="size">
-					<f32 name="x">1.518</f32>
-					<f32 name="y">1.518</f32>
+					<f32 name="x">1.426</f32>
+					<f32 name="y">1.426</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -8028,8 +9252,8 @@
 				</array>
 				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
 				<object name="size">
-					<f32 name="x">1.65</f32>
-					<f32 name="y">1.65</f32>
+					<f32 name="x">1.55</f32>
+					<f32 name="y">1.55</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -8053,8 +9277,8 @@
 				</array>
 				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
 				<object name="size">
-					<f32 name="x">1.518</f32>
-					<f32 name="y">1.518</f32>
+					<f32 name="x">1.84</f32>
+					<f32 name="y">1.84</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -8078,8 +9302,8 @@
 				</array>
 				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
 				<object name="size">
-					<f32 name="x">1.65</f32>
-					<f32 name="y">1.65</f32>
+					<f32 name="x">2</f32>
+					<f32 name="y">2</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -8480,6 +9704,306 @@
 				<object name="size">
 					<f32 name="x">1.65</f32>
 					<f32 name="y">1.65</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.8</f32>
+					<f32 name="b">0.3</f32>
+					<f32 name="a">0.95</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">204c7cd3-9fda-5e35-b3ad-70b6cee56706</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
+				<object name="size">
+					<f32 name="x">1.518</f32>
+					<f32 name="y">1.518</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.25</f32>
+					<f32 name="b">0.18</f32>
+					<f32 name="a">0.8</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">cdd6bb67-b14d-5d91-8f47-091501176bfe</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
+				<object name="size">
+					<f32 name="x">1.65</f32>
+					<f32 name="y">1.65</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.8</f32>
+					<f32 name="b">0.3</f32>
+					<f32 name="a">0.95</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">caa54647-9158-58fd-9b83-83b99d319b9a</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
+				<object name="size">
+					<f32 name="x">1.518</f32>
+					<f32 name="y">1.518</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.25</f32>
+					<f32 name="b">0.18</f32>
+					<f32 name="a">0.8</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">4eca1d1a-fc34-5d51-bc50-ab8745432b20</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
+				<object name="size">
+					<f32 name="x">1.65</f32>
+					<f32 name="y">1.65</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.8</f32>
+					<f32 name="b">0.3</f32>
+					<f32 name="a">0.95</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">eb8f0b53-96b0-5e0d-a729-501422c9128c</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
+				<object name="size">
+					<f32 name="x">1.518</f32>
+					<f32 name="y">1.518</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.25</f32>
+					<f32 name="b">0.18</f32>
+					<f32 name="a">0.8</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">9947c8b8-7564-50c2-9b76-e0b8bfe90cbc</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
+				<object name="size">
+					<f32 name="x">1.65</f32>
+					<f32 name="y">1.65</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.8</f32>
+					<f32 name="b">0.3</f32>
+					<f32 name="a">0.95</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">d30fab3c-2f87-5b03-8235-b8516ab4ddd4</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
+				<object name="size">
+					<f32 name="x">1.518</f32>
+					<f32 name="y">1.518</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.25</f32>
+					<f32 name="b">0.18</f32>
+					<f32 name="a">0.8</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">f70a657f-d83f-5b20-8dd3-dd58ac3e614a</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
+				<object name="size">
+					<f32 name="x">1.65</f32>
+					<f32 name="y">1.65</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.8</f32>
+					<f32 name="b">0.3</f32>
+					<f32 name="a">0.95</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">c8feee04-9f53-567c-bc46-3dcbfe7257e8</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
+				<object name="size">
+					<f32 name="x">1.518</f32>
+					<f32 name="y">1.518</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.25</f32>
+					<f32 name="b">0.18</f32>
+					<f32 name="a">0.8</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">8438f3f4-9f85-58b6-8f58-a242a302b759</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
+				<object name="size">
+					<f32 name="x">1.65</f32>
+					<f32 name="y">1.65</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.8</f32>
+					<f32 name="b">0.3</f32>
+					<f32 name="a">0.95</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">c17efd8f-9f2f-5343-945e-4a28799cbfcb</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">067a1aa8-85f5-4653-9eb7-ebc30a90ac6e</string>
+				<object name="size">
+					<f32 name="x">1.426</f32>
+					<f32 name="y">1.426</f32>
+					<f32 name="z">0.3</f32>
+				</object>
+				<object name="color">
+					<f32 name="r">1</f32>
+					<f32 name="g">0.25</f32>
+					<f32 name="b">0.18</f32>
+					<f32 name="a">0.8</f32>
+				</object>
+				<f32 name="fadeStart">0</f32>
+				<f32 name="fadeEnd">1.3</f32>
+				<bool name="visible">true</bool>
+			</object>
+		</object>
+		<object>
+			<string name="owner">a56f81ff-7e37-5e01-a989-70c900e8eb63</string>
+			<string name="type">decal</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">16284537370911956750</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="texture">1bd5722a-d4e4-4d85-8865-373a5cd1a43e</string>
+				<object name="size">
+					<f32 name="x">1.55</f32>
+					<f32 name="y">1.55</f32>
 					<f32 name="z">0.3</f32>
 				</object>
 				<object name="color">
@@ -9156,7 +10680,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">28e88930-9ba2-51aa-a919-e04c4eacccdf</string>
+			<string name="owner">6ecfa370-619f-50bb-8ad8-b3cde6b414fb</string>
 			<string name="type">gui.Billboard</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -9167,7 +10691,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.55</f32>
+					<f32 name="y">1.4</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9184,7 +10708,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">f473ac88-a1c9-5fdd-9b15-61cded0bb495</string>
+			<string name="owner">1bb62e14-d5e1-5ec6-9e35-871dff3fefe2</string>
 			<string name="type">gui.Billboard</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -9195,7 +10719,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.3</f32>
+					<f32 name="y">1.4</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9212,7 +10736,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">5a8d9925-73b7-52be-8e2b-02e3de5781ae</string>
+			<string name="owner">5fe7bc20-2e38-565f-a166-8cd2e411cecd</string>
 			<string name="type">gui.Billboard</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -9223,7 +10747,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">2.9</f32>
+					<f32 name="y">1.35</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9251,7 +10775,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.95</f32>
+					<f32 name="y">1.55</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9279,7 +10803,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.25</f32>
+					<f32 name="y">1.3</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9307,7 +10831,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.6</f32>
+					<f32 name="y">2.9</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9335,7 +10859,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.5</f32>
+					<f32 name="y">1.95</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9363,7 +10887,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.45</f32>
+					<f32 name="y">1.25</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9391,7 +10915,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">2.05</f32>
+					<f32 name="y">1.6</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9419,7 +10943,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">2.05</f32>
+					<f32 name="y">1.5</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9447,7 +10971,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">2.05</f32>
+					<f32 name="y">1.45</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9503,7 +11027,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.75</f32>
+					<f32 name="y">2.05</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9531,7 +11055,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.65</f32>
+					<f32 name="y">2.05</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9559,7 +11083,7 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
-					<f32 name="y">1.55</f32>
+					<f32 name="y">2.05</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9587,7 +11111,175 @@
 				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
 				<object name="offset">
 					<f32 name="x">0</f32>
+					<f32 name="y">1.75</f32>
+					<f32 name="z">0</f32>
+				</object>
+				<u8 name="orientation">1</u8>
+				<u8 name="scaleMode">0</u8>
+				<f32 name="referenceDistance">10</f32>
+				<f32 name="minScale">0.3</f32>
+				<f32 name="maxScale">2</f32>
+				<bool name="visible">true</bool>
+				<u8 name="scalerMode">1</u8>
+				<object name="referenceResolution">
+					<f32 name="x">1280</f32>
+					<f32 name="y">720</f32>
+				</object>
+			</object>
+		</object>
+		<object>
+			<string name="owner">d3906d9c-7118-56d8-8c2d-271f30a55a78</string>
+			<string name="type">gui.Billboard</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3567874187606549049</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<string name="document">7d35994e-059f-4907-af26-1ae6d5c70f5c</string>
+				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
+				<object name="offset">
+					<f32 name="x">0</f32>
+					<f32 name="y">1.65</f32>
+					<f32 name="z">0</f32>
+				</object>
+				<u8 name="orientation">1</u8>
+				<u8 name="scaleMode">0</u8>
+				<f32 name="referenceDistance">10</f32>
+				<f32 name="minScale">0.3</f32>
+				<f32 name="maxScale">2</f32>
+				<bool name="visible">true</bool>
+				<u8 name="scalerMode">1</u8>
+				<object name="referenceResolution">
+					<f32 name="x">1280</f32>
+					<f32 name="y">720</f32>
+				</object>
+			</object>
+		</object>
+		<object>
+			<string name="owner">21532a68-7328-51c2-b378-89121313c446</string>
+			<string name="type">gui.Billboard</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3567874187606549049</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<string name="document">7d35994e-059f-4907-af26-1ae6d5c70f5c</string>
+				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
+				<object name="offset">
+					<f32 name="x">0</f32>
+					<f32 name="y">1.55</f32>
+					<f32 name="z">0</f32>
+				</object>
+				<u8 name="orientation">1</u8>
+				<u8 name="scaleMode">0</u8>
+				<f32 name="referenceDistance">10</f32>
+				<f32 name="minScale">0.3</f32>
+				<f32 name="maxScale">2</f32>
+				<bool name="visible">true</bool>
+				<u8 name="scalerMode">1</u8>
+				<object name="referenceResolution">
+					<f32 name="x">1280</f32>
+					<f32 name="y">720</f32>
+				</object>
+			</object>
+		</object>
+		<object>
+			<string name="owner">826ec1b2-5a87-5b1d-826c-8abd34ab4372</string>
+			<string name="type">gui.Billboard</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3567874187606549049</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<string name="document">7d35994e-059f-4907-af26-1ae6d5c70f5c</string>
+				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
+				<object name="offset">
+					<f32 name="x">0</f32>
 					<f32 name="y">1.4</f32>
+					<f32 name="z">0</f32>
+				</object>
+				<u8 name="orientation">1</u8>
+				<u8 name="scaleMode">0</u8>
+				<f32 name="referenceDistance">10</f32>
+				<f32 name="minScale">0.3</f32>
+				<f32 name="maxScale">2</f32>
+				<bool name="visible">true</bool>
+				<u8 name="scalerMode">1</u8>
+				<object name="referenceResolution">
+					<f32 name="x">1280</f32>
+					<f32 name="y">720</f32>
+				</object>
+			</object>
+		</object>
+		<object>
+			<string name="owner">51d889ae-498e-5a88-9f63-37d7a9cceb23</string>
+			<string name="type">gui.Billboard</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3567874187606549049</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<string name="document">7d35994e-059f-4907-af26-1ae6d5c70f5c</string>
+				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
+				<object name="offset">
+					<f32 name="x">0</f32>
+					<f32 name="y">1.4</f32>
+					<f32 name="z">0</f32>
+				</object>
+				<u8 name="orientation">1</u8>
+				<u8 name="scaleMode">0</u8>
+				<f32 name="referenceDistance">10</f32>
+				<f32 name="minScale">0.3</f32>
+				<f32 name="maxScale">2</f32>
+				<bool name="visible">true</bool>
+				<u8 name="scalerMode">1</u8>
+				<object name="referenceResolution">
+					<f32 name="x">1280</f32>
+					<f32 name="y">720</f32>
+				</object>
+			</object>
+		</object>
+		<object>
+			<string name="owner">f1d19ab3-3260-592c-bc1c-60575222db78</string>
+			<string name="type">gui.Billboard</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3567874187606549049</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<string name="document">7d35994e-059f-4907-af26-1ae6d5c70f5c</string>
+				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
+				<object name="offset">
+					<f32 name="x">0</f32>
+					<f32 name="y">1.4</f32>
+					<f32 name="z">0</f32>
+				</object>
+				<u8 name="orientation">1</u8>
+				<u8 name="scaleMode">0</u8>
+				<f32 name="referenceDistance">10</f32>
+				<f32 name="minScale">0.3</f32>
+				<f32 name="maxScale">2</f32>
+				<bool name="visible">true</bool>
+				<u8 name="scalerMode">1</u8>
+				<object name="referenceResolution">
+					<f32 name="x">1280</f32>
+					<f32 name="y">720</f32>
+				</object>
+			</object>
+		</object>
+		<object>
+			<string name="owner">234b2bdd-10ac-50e7-b022-5f81f5f32ab6</string>
+			<string name="type">gui.Billboard</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3567874187606549049</u64>
+					<u32 name="version">2</u32>
+				</array>
+				<string name="document">7d35994e-059f-4907-af26-1ae6d5c70f5c</string>
+				<string name="sheet">00000000-0000-0000-0000-000000000000</string>
+				<object name="offset">
+					<f32 name="x">0</f32>
+					<f32 name="y">1.35</f32>
 					<f32 name="z">0</f32>
 				</object>
 				<u8 name="orientation">1</u8>
@@ -9642,7 +11334,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">6ecfa370-619f-50bb-8ad8-b3cde6b414fb</string>
+			<string name="owner">8a1d05dc-43cc-59bc-beb3-89c5526fc72e</string>
 			<string name="type">particle_effect</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -9661,7 +11353,7 @@
 			</object>
 		</object>
 		<object>
-			<string name="owner">6350f169-3c43-5532-9c13-02f736a5b6f4</string>
+			<string name="owner">f159b6fc-721c-5782-a42d-cff419434418</string>
 			<string name="type">particle_effect</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -9863,40 +11555,40 @@
 					<u64 name="type">3921341856680091309</u64>
 					<u32 name="version">1</u32>
 				</array>
+				<string name="bone">fx_cast</string>
+			</object>
+		</object>
+		<object>
+			<string name="owner">95915da9-0dbb-5d13-8228-840c5665fe50</string>
+			<string name="type">bone_attachment</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3921341856680091309</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="bone">fx_cast</string>
+			</object>
+		</object>
+		<object>
+			<string name="owner">2c08904d-3a60-5573-9f31-800a022112f7</string>
+			<string name="type">bone_attachment</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3921341856680091309</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="bone">fx_cast</string>
+			</object>
+		</object>
+		<object>
+			<string name="owner">5383a188-8118-58e2-9cc2-867f24c7a4ef</string>
+			<string name="type">bone_attachment</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3921341856680091309</u64>
+					<u32 name="version">1</u32>
+				</array>
 				<string name="bone">beam</string>
-			</object>
-		</object>
-		<object>
-			<string name="owner">903aa1a1-bc62-5b45-9760-35a760ef9663</string>
-			<string name="type">bone_attachment</string>
-			<object name="data">
-				<array name="dataVersions" count="1">
-					<u64 name="type">3921341856680091309</u64>
-					<u32 name="version">1</u32>
-				</array>
-				<string name="bone">fx_cast</string>
-			</object>
-		</object>
-		<object>
-			<string name="owner">a49ddca3-d467-565d-ab81-78dace023c08</string>
-			<string name="type">bone_attachment</string>
-			<object name="data">
-				<array name="dataVersions" count="1">
-					<u64 name="type">3921341856680091309</u64>
-					<u32 name="version">1</u32>
-				</array>
-				<string name="bone">fx_cast</string>
-			</object>
-		</object>
-		<object>
-			<string name="owner">f159b6fc-721c-5782-a42d-cff419434418</string>
-			<string name="type">bone_attachment</string>
-			<object name="data">
-				<array name="dataVersions" count="1">
-					<u64 name="type">3921341856680091309</u64>
-					<u32 name="version">1</u32>
-				</array>
-				<string name="bone">fx_cast</string>
 			</object>
 		</object>
 		<object>
@@ -10022,6 +11714,72 @@
 		</object>
 		<object>
 			<string name="owner">c95a0684-bf84-5185-86e4-7fbbc95ebe5f</string>
+			<string name="type">bone_attachment</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3921341856680091309</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="bone">fx_cast</string>
+			</object>
+		</object>
+		<object>
+			<string name="owner">5eb3b523-d863-5efb-b471-63d65f84a9a5</string>
+			<string name="type">bone_attachment</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3921341856680091309</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="bone">fx_cast</string>
+			</object>
+		</object>
+		<object>
+			<string name="owner">77fe14b3-4865-5405-8def-0a6971dafed0</string>
+			<string name="type">bone_attachment</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3921341856680091309</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="bone">fx_cast</string>
+			</object>
+		</object>
+		<object>
+			<string name="owner">e7ced1ab-62df-5293-9f48-c028b45a6740</string>
+			<string name="type">bone_attachment</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3921341856680091309</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="bone">fx_cast</string>
+			</object>
+		</object>
+		<object>
+			<string name="owner">a8426d02-77d3-58e9-82aa-94bce6786b51</string>
+			<string name="type">bone_attachment</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3921341856680091309</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="bone">fx_cast</string>
+			</object>
+		</object>
+		<object>
+			<string name="owner">d8629cc4-f1f4-569d-8f0a-1b6313a1ac34</string>
+			<string name="type">bone_attachment</string>
+			<object name="data">
+				<array name="dataVersions" count="1">
+					<u64 name="type">3921341856680091309</u64>
+					<u32 name="version">1</u32>
+				</array>
+				<string name="bone">fx_cast</string>
+			</object>
+		</object>
+		<object>
+			<string name="owner">5db2a67b-8f13-57bb-b12d-974bcf8484e9</string>
 			<string name="type">bone_attachment</string>
 			<object name="data">
 				<array name="dataVersions" count="1">
@@ -10158,7 +11916,7 @@
 		</object>
 	</array>
 	<u8 name="prefabMode">4</u8>
-	<array name="prefabInstances" count="35">
+	<array name="prefabInstances" count="41">
 		<string name="prefab">75f92469-7995-4ea7-94aa-accc168cb1b5</string>
 		<string name="parent">a5e10b53-b00f-5efc-ad15-176df190f742</string>
 		<object name="position">
@@ -11248,8 +13006,197 @@
 				</object>
 			</object>
 		</array>
-		<string name="prefab">2b8ec752-4a3a-495a-8f05-3dd4d2304f02</string>
+		<string name="prefab">3cdd46b6-8f3f-4a28-b468-d52a172fcf36</string>
 		<string name="parent">04c85e90-32d2-5dc8-ace8-1d5a59b5dca6</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0.70710677</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1.5</f32>
+			<f32 name="y">1.5</f32>
+			<f32 name="z">1.5</f32>
+		</object>
+		<string name="rootLive">ae7e9cd0-2eeb-56cd-b913-c14dcd9395a3</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="1">
+			<string name="src">4b0b76a7-dcca-4c35-aedc-9af30a0789e7</string>
+			<string name="live">ae7e9cd0-2eeb-56cd-b913-c14dcd9395a3</string>
+		</array>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="1">
+			<object>
+				<string name="src">4b0b76a7-dcca-4c35-aedc-9af30a0789e7</string>
+				<string name="type">behavior</string>
+				<u8 name="op">1</u8>
+				<u8 name="form">1</u8>
+				<object name="data">
+					<array name="dataVersions" count="1">
+						<u64 name="type">17472135722874785959</u64>
+						<u32 name="version">2</u32>
+					</array>
+					<array name="behaviors" count="2">
+						<object>
+							<string name="class">ClipRelay</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="0"/>
+						</object>
+						<object>
+							<string name="class">ModelVariant</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="1">
+								<object>
+									<u64 name="nameHash">3281776824220312678</u64>
+									<u8 name="kind">4</u8>
+									<string name="text"/>
+								</object>
+							</array>
+						</object>
+					</array>
+				</object>
+			</object>
+		</array>
+		<string name="prefab">036e4b4a-d825-4fc9-bcc8-4ad15462a501</string>
+		<string name="parent">52d6a572-b26a-5cf9-b8a4-2036a80a4164</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0.70710677</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1.5</f32>
+			<f32 name="y">1.5</f32>
+			<f32 name="z">1.5</f32>
+		</object>
+		<string name="rootLive">d795256e-21c7-5594-936b-092e80b3806d</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="1">
+			<string name="src">fb5523b8-7e37-4de5-b652-50d84ca2eb25</string>
+			<string name="live">d795256e-21c7-5594-936b-092e80b3806d</string>
+		</array>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="1">
+			<object>
+				<string name="src">fb5523b8-7e37-4de5-b652-50d84ca2eb25</string>
+				<string name="type">behavior</string>
+				<u8 name="op">1</u8>
+				<u8 name="form">1</u8>
+				<object name="data">
+					<array name="dataVersions" count="1">
+						<u64 name="type">17472135722874785959</u64>
+						<u32 name="version">2</u32>
+					</array>
+					<array name="behaviors" count="2">
+						<object>
+							<string name="class">ClipRelay</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="0"/>
+						</object>
+						<object>
+							<string name="class">ModelVariant</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="1">
+								<object>
+									<u64 name="nameHash">3281776824220312678</u64>
+									<u8 name="kind">4</u8>
+									<string name="text"/>
+								</object>
+							</array>
+						</object>
+					</array>
+				</object>
+			</object>
+		</array>
+		<string name="prefab">947f24cd-5b41-4a56-b86b-731f6eb6428e</string>
+		<string name="parent">d507c78c-da39-53dd-847b-b70d39844655</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">0.70710677</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1.5</f32>
+			<f32 name="y">1.5</f32>
+			<f32 name="z">1.5</f32>
+		</object>
+		<string name="rootLive">2e1daaef-20a0-532c-a36a-44aa6cc757a1</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="1">
+			<string name="src">7a4ee60b-8a07-4307-a282-eb3b99d64ca1</string>
+			<string name="live">2e1daaef-20a0-532c-a36a-44aa6cc757a1</string>
+		</array>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="1">
+			<object>
+				<string name="src">7a4ee60b-8a07-4307-a282-eb3b99d64ca1</string>
+				<string name="type">behavior</string>
+				<u8 name="op">1</u8>
+				<u8 name="form">1</u8>
+				<object name="data">
+					<array name="dataVersions" count="1">
+						<u64 name="type">17472135722874785959</u64>
+						<u32 name="version">2</u32>
+					</array>
+					<array name="behaviors" count="2">
+						<object>
+							<string name="class">ClipRelay</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="0"/>
+						</object>
+						<object>
+							<string name="class">ModelVariant</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="1">
+								<object>
+									<u64 name="nameHash">3281776824220312678</u64>
+									<u8 name="kind">4</u8>
+									<string name="text"/>
+								</object>
+							</array>
+						</object>
+					</array>
+				</object>
+			</object>
+		</array>
+		<string name="prefab">2b8ec752-4a3a-495a-8f05-3dd4d2304f02</string>
+		<string name="parent">adca4e36-144e-5e88-aae9-39b21bfbf420</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -11266,14 +13213,14 @@
 			<f32 name="y">1.5</f32>
 			<f32 name="z">1.5</f32>
 		</object>
-		<string name="rootLive">ae7e9cd0-2eeb-56cd-b913-c14dcd9395a3</string>
+		<string name="rootLive">6a390dc3-8e55-531b-9ad2-0c22b9410e0d</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">3820c5e3-0185-4be6-ad42-09fc1f010b53</string>
-			<string name="live">ae7e9cd0-2eeb-56cd-b913-c14dcd9395a3</string>
+			<string name="live">6a390dc3-8e55-531b-9ad2-0c22b9410e0d</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -11312,7 +13259,7 @@
 			</object>
 		</array>
 		<string name="prefab">7a0f46de-0751-4cf2-bc83-b0ab769665a4</string>
-		<string name="parent">95915da9-0dbb-5d13-8228-840c5665fe50</string>
+		<string name="parent">59b1bea0-1266-5630-ad04-e4d754b121dd</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -11329,14 +13276,14 @@
 			<f32 name="y">2</f32>
 			<f32 name="z">2</f32>
 		</object>
-		<string name="rootLive">0baa399b-a361-53c3-9629-2a105edaadbd</string>
+		<string name="rootLive">41597a7d-9605-59e7-ae87-be6c4e9cd5d8</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">0b5a086c-f0d8-4fc6-ac3b-8d42eab74be8</string>
-			<string name="live">0baa399b-a361-53c3-9629-2a105edaadbd</string>
+			<string name="live">41597a7d-9605-59e7-ae87-be6c4e9cd5d8</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -11375,7 +13322,7 @@
 			</object>
 		</array>
 		<string name="prefab">83fd4b4f-0057-40bb-a715-e13c1e9beb5d</string>
-		<string name="parent">2c08904d-3a60-5573-9f31-800a022112f7</string>
+		<string name="parent">51436f8d-f961-5039-98a3-97d6f7b897fb</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -11392,14 +13339,14 @@
 			<f32 name="y">2.6</f32>
 			<f32 name="z">2.6</f32>
 		</object>
-		<string name="rootLive">58ac391f-9780-5f93-bad0-63b284eef16b</string>
+		<string name="rootLive">01fee08d-1ac0-571c-ae1b-727b727ea7f0</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">b8c504f6-31cf-424e-8d62-1d829894cb7f</string>
-			<string name="live">58ac391f-9780-5f93-bad0-63b284eef16b</string>
+			<string name="live">01fee08d-1ac0-571c-ae1b-727b727ea7f0</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -11438,7 +13385,7 @@
 			</object>
 		</array>
 		<string name="prefab">76473306-38f7-48ed-8af8-dc52cfe70741</string>
-		<string name="parent">5383a188-8118-58e2-9cc2-867f24c7a4ef</string>
+		<string name="parent">2f665df7-ea9f-5c4a-a356-15b72241f081</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -11455,14 +13402,14 @@
 			<f32 name="y">1.4</f32>
 			<f32 name="z">1.4</f32>
 		</object>
-		<string name="rootLive">432acd27-ce35-5867-aab3-69d492e84240</string>
+		<string name="rootLive">e632ff27-2a27-5fb4-816e-dc37491cb01a</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">555c9dba-ab63-406c-80ac-b573a668a7b0</string>
-			<string name="live">432acd27-ce35-5867-aab3-69d492e84240</string>
+			<string name="live">e632ff27-2a27-5fb4-816e-dc37491cb01a</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -11501,7 +13448,7 @@
 			</object>
 		</array>
 		<string name="prefab">575db1fd-6c10-448a-b2db-4d72551145a7</string>
-		<string name="parent">59b1bea0-1266-5630-ad04-e4d754b121dd</string>
+		<string name="parent">c898a20e-e256-5fe2-a0b1-0e9517db3441</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -11518,14 +13465,14 @@
 			<f32 name="y">1.6</f32>
 			<f32 name="z">1.6</f32>
 		</object>
-		<string name="rootLive">41597a7d-9605-59e7-ae87-be6c4e9cd5d8</string>
+		<string name="rootLive">79f81f0b-1319-5e0a-b298-8dbe21c8452e</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">ebf323b1-0ef3-45db-b367-93f2a7dafe3c</string>
-			<string name="live">41597a7d-9605-59e7-ae87-be6c4e9cd5d8</string>
+			<string name="live">79f81f0b-1319-5e0a-b298-8dbe21c8452e</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -11564,7 +13511,7 @@
 			</object>
 		</array>
 		<string name="prefab">77ed8cf7-46ff-4122-992e-ee623ad3f86a</string>
-		<string name="parent">51436f8d-f961-5039-98a3-97d6f7b897fb</string>
+		<string name="parent">2a1f959b-c61e-5290-9262-43e24abf3294</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -11581,14 +13528,14 @@
 			<f32 name="y">1.5</f32>
 			<f32 name="z">1.5</f32>
 		</object>
-		<string name="rootLive">01fee08d-1ac0-571c-ae1b-727b727ea7f0</string>
+		<string name="rootLive">c9c94c78-a30d-548f-96bd-efd2f37e874a</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">2426a733-cf33-4d08-a31f-eedd35271515</string>
-			<string name="live">01fee08d-1ac0-571c-ae1b-727b727ea7f0</string>
+			<string name="live">c9c94c78-a30d-548f-96bd-efd2f37e874a</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -11627,7 +13574,7 @@
 			</object>
 		</array>
 		<string name="prefab">a662f87c-227e-41e5-953d-9d3aeae407cd</string>
-		<string name="parent">2f665df7-ea9f-5c4a-a356-15b72241f081</string>
+		<string name="parent">c6df2376-d2cb-5cb9-b48b-dbd62f7b9baf</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -11644,14 +13591,14 @@
 			<f32 name="y">1.5</f32>
 			<f32 name="z">1.5</f32>
 		</object>
-		<string name="rootLive">e632ff27-2a27-5fb4-816e-dc37491cb01a</string>
+		<string name="rootLive">68d0d189-44a5-55be-9e7b-df0bffd91dfa</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">acc1b53c-1753-42ae-8484-82383b0256ab</string>
-			<string name="live">e632ff27-2a27-5fb4-816e-dc37491cb01a</string>
+			<string name="live">68d0d189-44a5-55be-9e7b-df0bffd91dfa</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -11690,7 +13637,7 @@
 			</object>
 		</array>
 		<string name="prefab">dc5fe9fe-ee4b-40dd-acca-84fe07c9a35f</string>
-		<string name="parent">c898a20e-e256-5fe2-a0b1-0e9517db3441</string>
+		<string name="parent">c451b1a2-e948-560c-8248-c8b3975e2adb</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -11707,14 +13654,14 @@
 			<f32 name="y">1.5</f32>
 			<f32 name="z">1.5</f32>
 		</object>
-		<string name="rootLive">79f81f0b-1319-5e0a-b298-8dbe21c8452e</string>
+		<string name="rootLive">7671e638-f194-53b3-8bae-b78973bcd3af</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">60ff8aee-0935-4e6c-a005-c66031a26a4c</string>
-			<string name="live">79f81f0b-1319-5e0a-b298-8dbe21c8452e</string>
+			<string name="live">7671e638-f194-53b3-8bae-b78973bcd3af</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -11745,195 +13692,6 @@
 									<u64 name="nameHash">3281776824220312678</u64>
 									<u8 name="kind">4</u8>
 									<string name="text"/>
-								</object>
-							</array>
-						</object>
-					</array>
-				</object>
-			</object>
-		</array>
-		<string name="prefab">06c14d21-3fd3-4888-b024-3021d5bd829b</string>
-		<string name="parent">2a1f959b-c61e-5290-9262-43e24abf3294</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0</f32>
-			<f32 name="y">-0.70710677</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">0.70710677</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1.6</f32>
-			<f32 name="y">1.6</f32>
-			<f32 name="z">1.6</f32>
-		</object>
-		<string name="rootLive">c9c94c78-a30d-548f-96bd-efd2f37e874a</string>
-		<string name="owner">00000000-0000-0000-0000-000000000000</string>
-		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
-		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
-		<u8 name="placement">1</u8>
-		<array name="members" count="1">
-			<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
-			<string name="live">c9c94c78-a30d-548f-96bd-efd2f37e874a</string>
-		</array>
-		<array name="destroyed" count="0"/>
-		<array name="transformOverrides" count="0"/>
-		<array name="componentOps" count="1">
-			<object>
-				<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
-				<string name="type">behavior</string>
-				<u8 name="op">1</u8>
-				<u8 name="form">1</u8>
-				<object name="data">
-					<array name="dataVersions" count="1">
-						<u64 name="type">17472135722874785959</u64>
-						<u32 name="version">2</u32>
-					</array>
-					<array name="behaviors" count="2">
-						<object>
-							<string name="class">ClipRelay</string>
-							<bool name="enabled">true</bool>
-							<f32 name="updateInterval">0</f32>
-							<array name="overrides" count="0"/>
-						</object>
-						<object>
-							<string name="class">ModelVariant</string>
-							<bool name="enabled">true</bool>
-							<f32 name="updateInterval">0</f32>
-							<array name="overrides" count="1">
-								<object>
-									<u64 name="nameHash">3281776824220312678</u64>
-									<u8 name="kind">4</u8>
-									<string name="text">Fire</string>
-								</object>
-							</array>
-						</object>
-					</array>
-				</object>
-			</object>
-		</array>
-		<string name="prefab">06c14d21-3fd3-4888-b024-3021d5bd829b</string>
-		<string name="parent">c6df2376-d2cb-5cb9-b48b-dbd62f7b9baf</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0</f32>
-			<f32 name="y">-0.70710677</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">0.70710677</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1.6</f32>
-			<f32 name="y">1.6</f32>
-			<f32 name="z">1.6</f32>
-		</object>
-		<string name="rootLive">68d0d189-44a5-55be-9e7b-df0bffd91dfa</string>
-		<string name="owner">00000000-0000-0000-0000-000000000000</string>
-		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
-		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
-		<u8 name="placement">1</u8>
-		<array name="members" count="1">
-			<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
-			<string name="live">68d0d189-44a5-55be-9e7b-df0bffd91dfa</string>
-		</array>
-		<array name="destroyed" count="0"/>
-		<array name="transformOverrides" count="0"/>
-		<array name="componentOps" count="1">
-			<object>
-				<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
-				<string name="type">behavior</string>
-				<u8 name="op">1</u8>
-				<u8 name="form">1</u8>
-				<object name="data">
-					<array name="dataVersions" count="1">
-						<u64 name="type">17472135722874785959</u64>
-						<u32 name="version">2</u32>
-					</array>
-					<array name="behaviors" count="2">
-						<object>
-							<string name="class">ClipRelay</string>
-							<bool name="enabled">true</bool>
-							<f32 name="updateInterval">0</f32>
-							<array name="overrides" count="0"/>
-						</object>
-						<object>
-							<string name="class">ModelVariant</string>
-							<bool name="enabled">true</bool>
-							<f32 name="updateInterval">0</f32>
-							<array name="overrides" count="1">
-								<object>
-									<u64 name="nameHash">3281776824220312678</u64>
-									<u8 name="kind">4</u8>
-									<string name="text">Water</string>
-								</object>
-							</array>
-						</object>
-					</array>
-				</object>
-			</object>
-		</array>
-		<string name="prefab">06c14d21-3fd3-4888-b024-3021d5bd829b</string>
-		<string name="parent">c451b1a2-e948-560c-8248-c8b3975e2adb</string>
-		<object name="position">
-			<f32 name="x">0</f32>
-			<f32 name="y">0</f32>
-			<f32 name="z">0</f32>
-		</object>
-		<object name="rotation">
-			<f32 name="x">0</f32>
-			<f32 name="y">-0.70710677</f32>
-			<f32 name="z">0</f32>
-			<f32 name="w">0.70710677</f32>
-		</object>
-		<object name="scale">
-			<f32 name="x">1.6</f32>
-			<f32 name="y">1.6</f32>
-			<f32 name="z">1.6</f32>
-		</object>
-		<string name="rootLive">7671e638-f194-53b3-8bae-b78973bcd3af</string>
-		<string name="owner">00000000-0000-0000-0000-000000000000</string>
-		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
-		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
-		<u8 name="placement">1</u8>
-		<array name="members" count="1">
-			<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
-			<string name="live">7671e638-f194-53b3-8bae-b78973bcd3af</string>
-		</array>
-		<array name="destroyed" count="0"/>
-		<array name="transformOverrides" count="0"/>
-		<array name="componentOps" count="1">
-			<object>
-				<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
-				<string name="type">behavior</string>
-				<u8 name="op">1</u8>
-				<u8 name="form">1</u8>
-				<object name="data">
-					<array name="dataVersions" count="1">
-						<u64 name="type">17472135722874785959</u64>
-						<u32 name="version">2</u32>
-					</array>
-					<array name="behaviors" count="2">
-						<object>
-							<string name="class">ClipRelay</string>
-							<bool name="enabled">true</bool>
-							<f32 name="updateInterval">0</f32>
-							<array name="overrides" count="0"/>
-						</object>
-						<object>
-							<string name="class">ModelVariant</string>
-							<bool name="enabled">true</bool>
-							<f32 name="updateInterval">0</f32>
-							<array name="overrides" count="1">
-								<object>
-									<u64 name="nameHash">3281776824220312678</u64>
-									<u8 name="kind">4</u8>
-									<string name="text">Earth</string>
 								</object>
 							</array>
 						</object>
@@ -11996,6 +13754,195 @@
 								<object>
 									<u64 name="nameHash">3281776824220312678</u64>
 									<u8 name="kind">4</u8>
+									<string name="text">Fire</string>
+								</object>
+							</array>
+						</object>
+					</array>
+				</object>
+			</object>
+		</array>
+		<string name="prefab">06c14d21-3fd3-4888-b024-3021d5bd829b</string>
+		<string name="parent">033dd072-336c-5c5d-b3a0-5c09da6deec8</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">-0.70710677</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1.6</f32>
+			<f32 name="y">1.6</f32>
+			<f32 name="z">1.6</f32>
+		</object>
+		<string name="rootLive">9867d338-6e3d-5ba2-a2fe-4f1770992bd7</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="1">
+			<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
+			<string name="live">9867d338-6e3d-5ba2-a2fe-4f1770992bd7</string>
+		</array>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="1">
+			<object>
+				<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
+				<string name="type">behavior</string>
+				<u8 name="op">1</u8>
+				<u8 name="form">1</u8>
+				<object name="data">
+					<array name="dataVersions" count="1">
+						<u64 name="type">17472135722874785959</u64>
+						<u32 name="version">2</u32>
+					</array>
+					<array name="behaviors" count="2">
+						<object>
+							<string name="class">ClipRelay</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="0"/>
+						</object>
+						<object>
+							<string name="class">ModelVariant</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="1">
+								<object>
+									<u64 name="nameHash">3281776824220312678</u64>
+									<u8 name="kind">4</u8>
+									<string name="text">Water</string>
+								</object>
+							</array>
+						</object>
+					</array>
+				</object>
+			</object>
+		</array>
+		<string name="prefab">06c14d21-3fd3-4888-b024-3021d5bd829b</string>
+		<string name="parent">fd587041-756b-5e73-b17a-73b1b4d299b0</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">-0.70710677</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1.6</f32>
+			<f32 name="y">1.6</f32>
+			<f32 name="z">1.6</f32>
+		</object>
+		<string name="rootLive">85923326-66de-5f4c-8d8e-e5d30ef89107</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="1">
+			<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
+			<string name="live">85923326-66de-5f4c-8d8e-e5d30ef89107</string>
+		</array>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="1">
+			<object>
+				<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
+				<string name="type">behavior</string>
+				<u8 name="op">1</u8>
+				<u8 name="form">1</u8>
+				<object name="data">
+					<array name="dataVersions" count="1">
+						<u64 name="type">17472135722874785959</u64>
+						<u32 name="version">2</u32>
+					</array>
+					<array name="behaviors" count="2">
+						<object>
+							<string name="class">ClipRelay</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="0"/>
+						</object>
+						<object>
+							<string name="class">ModelVariant</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="1">
+								<object>
+									<u64 name="nameHash">3281776824220312678</u64>
+									<u8 name="kind">4</u8>
+									<string name="text">Earth</string>
+								</object>
+							</array>
+						</object>
+					</array>
+				</object>
+			</object>
+		</array>
+		<string name="prefab">06c14d21-3fd3-4888-b024-3021d5bd829b</string>
+		<string name="parent">1f82b255-449d-5932-872c-738a9d366947</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">-0.70710677</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1.6</f32>
+			<f32 name="y">1.6</f32>
+			<f32 name="z">1.6</f32>
+		</object>
+		<string name="rootLive">3a8f6ab8-8d8f-524a-a350-8495dd73f12c</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="1">
+			<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
+			<string name="live">3a8f6ab8-8d8f-524a-a350-8495dd73f12c</string>
+		</array>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="1">
+			<object>
+				<string name="src">32005bfb-d4ad-4b2b-bcb4-ad306a3587f7</string>
+				<string name="type">behavior</string>
+				<u8 name="op">1</u8>
+				<u8 name="form">1</u8>
+				<object name="data">
+					<array name="dataVersions" count="1">
+						<u64 name="type">17472135722874785959</u64>
+						<u32 name="version">2</u32>
+					</array>
+					<array name="behaviors" count="2">
+						<object>
+							<string name="class">ClipRelay</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="0"/>
+						</object>
+						<object>
+							<string name="class">ModelVariant</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="1">
+								<object>
+									<u64 name="nameHash">3281776824220312678</u64>
+									<u8 name="kind">4</u8>
 									<string name="text">Air</string>
 								</object>
 							</array>
@@ -12005,7 +13952,7 @@
 			</object>
 		</array>
 		<string name="prefab">b598e24f-12b8-49cf-9bf5-3e0a542660d7</string>
-		<string name="parent">033dd072-336c-5c5d-b3a0-5c09da6deec8</string>
+		<string name="parent">e4ec036a-2ef9-5cdc-9db5-a3ab2bc0ea08</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -12022,14 +13969,14 @@
 			<f32 name="y">1.5</f32>
 			<f32 name="z">1.5</f32>
 		</object>
-		<string name="rootLive">9867d338-6e3d-5ba2-a2fe-4f1770992bd7</string>
+		<string name="rootLive">22b3654b-0809-5c51-bfa6-1fc57838cf5e</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">49c80f2d-55d2-4357-ba82-04c65eb44f8a</string>
-			<string name="live">9867d338-6e3d-5ba2-a2fe-4f1770992bd7</string>
+			<string name="live">22b3654b-0809-5c51-bfa6-1fc57838cf5e</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -12068,7 +14015,7 @@
 			</object>
 		</array>
 		<string name="prefab">075fb5c8-eeb4-4690-aec9-d55fca5a89c1</string>
-		<string name="parent">fd587041-756b-5e73-b17a-73b1b4d299b0</string>
+		<string name="parent">a91346f8-bef9-5c0c-bdf6-09d94bb908ad</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -12085,14 +14032,14 @@
 			<f32 name="y">1.5</f32>
 			<f32 name="z">1.5</f32>
 		</object>
-		<string name="rootLive">85923326-66de-5f4c-8d8e-e5d30ef89107</string>
+		<string name="rootLive">a28f374d-724f-5779-88c3-df708cd03454</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">80e23d36-fe12-4aa4-9717-dbcc2df0a91f</string>
-			<string name="live">85923326-66de-5f4c-8d8e-e5d30ef89107</string>
+			<string name="live">a28f374d-724f-5779-88c3-df708cd03454</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -12131,7 +14078,7 @@
 			</object>
 		</array>
 		<string name="prefab">5a28a286-ebe4-4a7f-8f40-eea95902dbcc</string>
-		<string name="parent">1f82b255-449d-5932-872c-738a9d366947</string>
+		<string name="parent">d08af4d5-74bc-5916-a1d2-a09eb581cbb4</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -12148,14 +14095,14 @@
 			<f32 name="y">1.6</f32>
 			<f32 name="z">1.6</f32>
 		</object>
-		<string name="rootLive">3a8f6ab8-8d8f-524a-a350-8495dd73f12c</string>
+		<string name="rootLive">91ab6119-7723-56a8-a745-d57cc72063b5</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">ed2a487c-9c47-4a49-908a-48ed3691d0e1</string>
-			<string name="live">3a8f6ab8-8d8f-524a-a350-8495dd73f12c</string>
+			<string name="live">91ab6119-7723-56a8-a745-d57cc72063b5</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
@@ -12194,7 +14141,7 @@
 			</object>
 		</array>
 		<string name="prefab">29742529-b934-4f09-bb76-5e1bb5050af6</string>
-		<string name="parent">e4ec036a-2ef9-5cdc-9db5-a3ab2bc0ea08</string>
+		<string name="parent">682a08cd-ba1d-5810-a706-14ad04258adf</string>
 		<object name="position">
 			<f32 name="x">0</f32>
 			<f32 name="y">0</f32>
@@ -12211,20 +14158,209 @@
 			<f32 name="y">1.6</f32>
 			<f32 name="z">1.6</f32>
 		</object>
-		<string name="rootLive">22b3654b-0809-5c51-bfa6-1fc57838cf5e</string>
+		<string name="rootLive">6eb692c3-073c-5023-9152-8213ebd63e2a</string>
 		<string name="owner">00000000-0000-0000-0000-000000000000</string>
 		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
 		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
 		<u8 name="placement">1</u8>
 		<array name="members" count="1">
 			<string name="src">cf8c5841-e30e-40c3-9f13-427afef4a84e</string>
-			<string name="live">22b3654b-0809-5c51-bfa6-1fc57838cf5e</string>
+			<string name="live">6eb692c3-073c-5023-9152-8213ebd63e2a</string>
 		</array>
 		<array name="destroyed" count="0"/>
 		<array name="transformOverrides" count="0"/>
 		<array name="componentOps" count="1">
 			<object>
 				<string name="src">cf8c5841-e30e-40c3-9f13-427afef4a84e</string>
+				<string name="type">behavior</string>
+				<u8 name="op">1</u8>
+				<u8 name="form">1</u8>
+				<object name="data">
+					<array name="dataVersions" count="1">
+						<u64 name="type">17472135722874785959</u64>
+						<u32 name="version">2</u32>
+					</array>
+					<array name="behaviors" count="2">
+						<object>
+							<string name="class">ClipRelay</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="0"/>
+						</object>
+						<object>
+							<string name="class">ModelVariant</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="1">
+								<object>
+									<u64 name="nameHash">3281776824220312678</u64>
+									<u8 name="kind">4</u8>
+									<string name="text"/>
+								</object>
+							</array>
+						</object>
+					</array>
+				</object>
+			</object>
+		</array>
+		<string name="prefab">3cdd46b6-8f3f-4a28-b468-d52a172fcf36</string>
+		<string name="parent">ba9e7d07-cbf0-5163-82de-0aae6b94c799</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">-0.70710677</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1.5</f32>
+			<f32 name="y">1.5</f32>
+			<f32 name="z">1.5</f32>
+		</object>
+		<string name="rootLive">8eddde86-0d91-53e4-9248-73097929a3c7</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="1">
+			<string name="src">4b0b76a7-dcca-4c35-aedc-9af30a0789e7</string>
+			<string name="live">8eddde86-0d91-53e4-9248-73097929a3c7</string>
+		</array>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="1">
+			<object>
+				<string name="src">4b0b76a7-dcca-4c35-aedc-9af30a0789e7</string>
+				<string name="type">behavior</string>
+				<u8 name="op">1</u8>
+				<u8 name="form">1</u8>
+				<object name="data">
+					<array name="dataVersions" count="1">
+						<u64 name="type">17472135722874785959</u64>
+						<u32 name="version">2</u32>
+					</array>
+					<array name="behaviors" count="2">
+						<object>
+							<string name="class">ClipRelay</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="0"/>
+						</object>
+						<object>
+							<string name="class">ModelVariant</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="1">
+								<object>
+									<u64 name="nameHash">3281776824220312678</u64>
+									<u8 name="kind">4</u8>
+									<string name="text"/>
+								</object>
+							</array>
+						</object>
+					</array>
+				</object>
+			</object>
+		</array>
+		<string name="prefab">036e4b4a-d825-4fc9-bcc8-4ad15462a501</string>
+		<string name="parent">c7f47276-1d22-5ebf-a5ff-a98725770544</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">-0.70710677</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1.5</f32>
+			<f32 name="y">1.5</f32>
+			<f32 name="z">1.5</f32>
+		</object>
+		<string name="rootLive">c64fe359-a455-59fb-96e8-9b98a2d9177d</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="1">
+			<string name="src">fb5523b8-7e37-4de5-b652-50d84ca2eb25</string>
+			<string name="live">c64fe359-a455-59fb-96e8-9b98a2d9177d</string>
+		</array>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="1">
+			<object>
+				<string name="src">fb5523b8-7e37-4de5-b652-50d84ca2eb25</string>
+				<string name="type">behavior</string>
+				<u8 name="op">1</u8>
+				<u8 name="form">1</u8>
+				<object name="data">
+					<array name="dataVersions" count="1">
+						<u64 name="type">17472135722874785959</u64>
+						<u32 name="version">2</u32>
+					</array>
+					<array name="behaviors" count="2">
+						<object>
+							<string name="class">ClipRelay</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="0"/>
+						</object>
+						<object>
+							<string name="class">ModelVariant</string>
+							<bool name="enabled">true</bool>
+							<f32 name="updateInterval">0</f32>
+							<array name="overrides" count="1">
+								<object>
+									<u64 name="nameHash">3281776824220312678</u64>
+									<u8 name="kind">4</u8>
+									<string name="text"/>
+								</object>
+							</array>
+						</object>
+					</array>
+				</object>
+			</object>
+		</array>
+		<string name="prefab">947f24cd-5b41-4a56-b86b-731f6eb6428e</string>
+		<string name="parent">5cfb0727-0d5f-5ea5-ad57-5a8f4d109d05</string>
+		<object name="position">
+			<f32 name="x">0</f32>
+			<f32 name="y">0</f32>
+			<f32 name="z">0</f32>
+		</object>
+		<object name="rotation">
+			<f32 name="x">0</f32>
+			<f32 name="y">-0.70710677</f32>
+			<f32 name="z">0</f32>
+			<f32 name="w">0.70710677</f32>
+		</object>
+		<object name="scale">
+			<f32 name="x">1.5</f32>
+			<f32 name="y">1.5</f32>
+			<f32 name="z">1.5</f32>
+		</object>
+		<string name="rootLive">91ff43bc-c272-5a76-a022-61e770269654</string>
+		<string name="owner">00000000-0000-0000-0000-000000000000</string>
+		<string name="nestedSrcRoot">00000000-0000-0000-0000-000000000000</string>
+		<string name="nextSibling">00000000-0000-0000-0000-000000000000</string>
+		<u8 name="placement">1</u8>
+		<array name="members" count="1">
+			<string name="src">7a4ee60b-8a07-4307-a282-eb3b99d64ca1</string>
+			<string name="live">91ff43bc-c272-5a76-a022-61e770269654</string>
+		</array>
+		<array name="destroyed" count="0"/>
+		<array name="transformOverrides" count="0"/>
+		<array name="componentOps" count="1">
+			<object>
+				<string name="src">7a4ee60b-8a07-4307-a282-eb3b99d64ca1</string>
 				<string name="type">behavior</string>
 				<u8 name="op">1</u8>
 				<u8 name="form">1</u8>

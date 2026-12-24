@@ -37,6 +37,10 @@
           <Button id="mine-13" class="pick" text=""/>
           <Button id="mine-14" class="pick" text=""/>
           <Button id="mine-15" class="pick" text=""/>
+          <Button id="mine-16" class="pick" text=""/>
+          <Button id="mine-17" class="pick" text=""/>
+          <Button id="mine-18" class="pick" text=""/>
+          <Button id="mine-19" class="pick" text=""/>
       </Panel>
       <Label class="test-head" text="Target"/>
       <Panel class="test-list">
@@ -56,6 +60,10 @@
           <Button id="target-13" class="pick" text=""/>
           <Button id="target-14" class="pick" text=""/>
           <Button id="target-15" class="pick" text=""/>
+          <Button id="target-16" class="pick" text=""/>
+          <Button id="target-17" class="pick" text=""/>
+          <Button id="target-18" class="pick" text=""/>
+          <Button id="target-19" class="pick" text=""/>
       </Panel>
     </Panel>
     <Panel id="draft-panel" class="draft-panel">
@@ -88,6 +96,10 @@
           <Button id="draft-unit-13" class="draft-unit" text=""/>
           <Button id="draft-unit-14" class="draft-unit" text=""/>
           <Button id="draft-unit-15" class="draft-unit" text=""/>
+          <Button id="draft-unit-16" class="draft-unit" text=""/>
+          <Button id="draft-unit-17" class="draft-unit" text=""/>
+          <Button id="draft-unit-18" class="draft-unit" text=""/>
+          <Button id="draft-unit-19" class="draft-unit" text=""/>
         </Panel>
         <Panel class="draft-side">
           <Label id="draft-theirs-name" class="draft-side-name theirs" text="Opponent"/>

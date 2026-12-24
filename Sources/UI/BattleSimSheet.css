@@ -58,8 +58,8 @@ button.option:hover { background-color: rgba(52, 66, 100, 0.95); }
 button.option.on { background-color: rgba(138, 90, 18, 0.95); border: 3px solid #FFD866; }
 /* Back to the title: a small square button at the top left. */
 .hud-back { position: absolute; top: 14px; left: 16px; }
-/* The test scene's picker, under Back: your unit, then its target, two to a row. */
-.test-panel { position: absolute; top: 74px; left: 16px; width: 252px; flex-direction: column; gap: 4px; padding: 8px;
+/* The test scene's picker, under Back: your unit, then its target, five to a row. */
+.test-panel { position: absolute; top: 74px; left: 16px; width: 316px; flex-direction: column; gap: 4px; padding: 8px;
               background-color: rgba(14, 18, 32, 0.8); border-radius: 8px; }
 .test-head { font-size: 16px; color: #FFD866; }
 .test-list { flex-direction: row; flex-wrap: wrap; gap: 4px; }

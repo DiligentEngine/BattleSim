@@ -27,7 +27,8 @@ UNITS = {
     "FireElemental": ("Elemental", "Fire", "#8C5BD6"), "WaterElemental": ("Elemental", "Water", "#F0905A"),
     "EarthElemental": ("Elemental", "Earth", "#69C46D"), "AirElemental": ("Elemental", "Air", "#7E6BE0"),
     "Glimmer": ("Glimmer", "", "#F27BB0"), "Wisp": ("Wisp", "", "#6A7BE0"), "Thistle": ("Thistle", "", "#8FD16A"),
-    "Puffcap": ("Puffcap", "", "#F2C14E"),
+    "Puffcap": ("Puffcap", "", "#F2C14E"), "Salamite": ("Salamite", "", "#5BC8D6"),
+    "Axolittle": ("Axolittle", "", "#7FD6C2"), "Serpibloom": ("Serpibloom", "", "#B58CE0"),
 }
 
 

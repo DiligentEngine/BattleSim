@@ -31,7 +31,7 @@ public sealed partial class BattleManager
 
     private bool m_restart;
 
-    private const int PickSlots = 16;
+    private const int PickSlots = 20;
 
     /// Your unit and its target, the others turned off: false until every fighter has started.
     private bool GatherTest(Scene scene)

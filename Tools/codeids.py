@@ -72,6 +72,15 @@ IDS = {
         + [("Puffcap" + const, ("AnimationClipAsset", clip, "Models/Puffcap/Puffcap")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Bonk", "Bonk"), ("SnoozeSpores", "SnoozeSpores"), ("SporeCloud", "SporeCloud"))]
+        + [("Salamite" + const, ("AnimationClipAsset", clip, "Models/Salamite/Salamite")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
+            ("Walk", "MoveForward"), ("Nip", "Nip"), ("FlameSpit", "FlameSpit"), ("TailFlare", "TailFlare"))]
+        + [("Axolittle" + const, ("AnimationClipAsset", clip, "Models/Axolittle/Axolittle")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
+            ("Walk", "MoveForward"), ("TailSlap", "TailSlap"), ("BubbleShot", "BubbleShot"), ("HealingMist", "HealingMist"))]
+        + [("Serpibloom" + const, ("AnimationClipAsset", clip, "Models/Serpibloom/Serpibloom")) for const, clip in (
+            ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
+            ("Walk", "MoveForward"), ("VineSnap", "VineSnap"), ("Entangle", "Entangle"), ("PollenBurst", "PollenBurst"))]
         + [("Thistle" + const, ("AnimationClipAsset", clip, "Models/Thistle/Thistle")) for const, clip in (
             ("Idle", "Idle"), ("TakeHit", "TakeHit"), ("Die", "Die"), ("Celebrate", "Celebrate"), ("Arrive", "Arrive"),
             ("Walk", "MoveForward"), ("Roll", "Roll"), ("CurlUp", "CurlUp"), ("QuillBurst", "QuillBurst"))]
@@ -92,7 +101,7 @@ IDS = {
 # The unit portraits (portraits.py), one a card: Portrait<card name without spaces>, in Icons.cs.
 IDS["Icons.cs"].update({"Portrait" + n: ("TextureAsset", "Portrait" + n) for n in (
     "Pip", "Slime", "Golem", "Bat", "Bramble", "Fennel", "Ripple", "Ember", "FireElemental", "WaterElemental",
-    "EarthElemental", "AirElemental", "Glimmer", "Wisp", "Thistle", "Puffcap")})
+    "EarthElemental", "AirElemental", "Glimmer", "Wisp", "Thistle", "Puffcap", "Salamite", "Axolittle", "Serpibloom")})
 
 # An entry is (type, name) where the name is the project's alone, or (type, name, group) where it
 # is not. A name that matches more than one asset is NEVER guessed at: it is reported and left

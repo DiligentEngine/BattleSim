@@ -1,0 +1,121 @@
+<root>
+	<string name="guid">b99f8ac2-1326-4cd8-b28b-bb79de99b1cf</string>
+	<string name="typeName">Diligent.Materials.Pipeline.MaterialAsset</string>
+	<string name="source"/>
+	<array name="dataVersions" count="1">
+		<u64 name="type">16838745219832224092</u64>
+		<u32 name="version">0</u32>
+	</array>
+	<object name="payload">
+		<object>
+			<string name="fileName"/>
+			<array name="dataVersions" count="1">
+				<u64 name="type">17394344752076172663</u64>
+				<u32 name="version">4</u32>
+			</array>
+			<object>
+				<string name="name">Axolittle_Glint</string>
+				<string name="shaderId">00000000-0000-0000-0000-000000000000</string>
+				<string name="shaderName">unlit</string>
+				<u32 name="shaderFlags">0</u32>
+				<u8 name="blendMode">0</u8>
+				<u8 name="depthMode">1</u8>
+				<u8 name="cullMode">0</u8>
+				<u8 name="vertexLayout">4</u8>
+				<array name="propertyNames" count="3">
+					<string>BaseColor</string>
+					<string>AlbedoMap</string>
+					<string>MainSampler</string>
+				</array>
+				<array name="propertyTypes" count="3">
+					<u8>12</u8>
+					<u8>9</u8>
+					<u8>11</u8>
+				</array>
+				<array name="propertyBindings" count="3">
+					<u32>0</u32>
+					<u32>1</u32>
+					<u32>2</u32>
+				</array>
+				<array name="propertyOffsets" count="3">
+					<u32>0</u32>
+					<u32>0</u32>
+					<u32>0</u32>
+				</array>
+				<array name="propertySizes" count="3">
+					<u32>16</u32>
+					<u32>0</u32>
+					<u32>0</u32>
+				</array>
+				<array name="uniformDefaults" count="16">
+					<u8>0</u8>
+					<u8>0</u8>
+					<u8>128</u8>
+					<u8>63</u8>
+					<u8>0</u8>
+					<u8>0</u8>
+					<u8>128</u8>
+					<u8>63</u8>
+					<u8>0</u8>
+					<u8>0</u8>
+					<u8>128</u8>
+					<u8>63</u8>
+					<u8>0</u8>
+					<u8>0</u8>
+					<u8>128</u8>
+					<u8>63</u8>
+				</array>
+				<array name="textureSlots" count="0"/>
+				<array name="textureIds" count="0"/>
+				<u8 name="samplerU">0</u8>
+				<u8 name="samplerV">0</u8>
+				<array name="effects" count="1">
+					<object>
+						<string name="name">Wind</string>
+						<u32 name="flag">256</u32>
+						<u32 name="gateIndex">0</u32>
+						<u32 name="uniformSize">16</u32>
+						<array name="propertyNames" count="3">
+							<string>Strength</string>
+							<string>Speed</string>
+							<string>Height</string>
+						</array>
+						<array name="propertyTypes" count="3">
+							<u8>0</u8>
+							<u8>0</u8>
+							<u8>0</u8>
+						</array>
+						<array name="propertyOffsets" count="3">
+							<u32>0</u32>
+							<u32>4</u32>
+							<u32>8</u32>
+						</array>
+						<array name="propertySizes" count="3">
+							<u32>4</u32>
+							<u32>4</u32>
+							<u32>4</u32>
+						</array>
+						<array name="values" count="16">
+							<u8>0</u8>
+							<u8>0</u8>
+							<u8>0</u8>
+							<u8>0</u8>
+							<u8>0</u8>
+							<u8>0</u8>
+							<u8>128</u8>
+							<u8>63</u8>
+							<u8>0</u8>
+							<u8>0</u8>
+							<u8>128</u8>
+							<u8>63</u8>
+							<u8>0</u8>
+							<u8>0</u8>
+							<u8>0</u8>
+							<u8>0</u8>
+						</array>
+					</object>
+				</array>
+			</object>
+		</object>
+	</object>
+</root>

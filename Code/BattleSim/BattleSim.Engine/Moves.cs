@@ -119,6 +119,33 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static readonly Guid EmberFlick = new Guid("8282ba48-d62b-496d-9424-523c73f97086");
     private static readonly Guid EmberFireSpit = new Guid("8e89bc0f-0c6d-4052-895e-c782f49cfbb2");
     private static readonly Guid EmberFlare = new Guid("b8417956-6e17-4fce-a80e-c4539caf9901");
+    private static readonly Guid SalamiteIdle = new Guid("f14ce582-37cc-44c0-877d-8b6652b42ec9");
+    private static readonly Guid SalamiteTakeHit = new Guid("b10cf8b3-e1a1-451c-91ca-28220e60042f");
+    private static readonly Guid SalamiteDie = new Guid("5cc2acf4-c8d2-4831-adc9-68061c231fba");
+    private static readonly Guid SalamiteCelebrate = new Guid("b2c433d9-99ed-4f52-a348-cf4b937e2b66");
+    private static readonly Guid SalamiteArrive = new Guid("820980df-e6da-4da2-88ab-8f897e31e790");
+    private static readonly Guid SalamiteWalk = new Guid("8a72f9b2-fb8d-4de2-9eb2-fd175868e755");
+    private static readonly Guid SalamiteNip = new Guid("9b969283-fbe6-47fb-a880-d942b51ceaf8");
+    private static readonly Guid SalamiteFlameSpit = new Guid("eb71761d-bd22-4524-a06e-62601512ac21");
+    private static readonly Guid SalamiteTailFlare = new Guid("ecda8575-0170-4205-ba7a-7e8e93988cc8");
+    private static readonly Guid AxolittleIdle = new Guid("cb3d68c8-32df-427d-a510-e02b6d2be894");
+    private static readonly Guid AxolittleTakeHit = new Guid("3a1b9417-1fb7-4a7a-8877-6e3d849773d4");
+    private static readonly Guid AxolittleDie = new Guid("792e2a75-3709-430a-afd6-df025dc6ca3a");
+    private static readonly Guid AxolittleCelebrate = new Guid("c904fee5-c639-45aa-a00d-f28cab4cefcb");
+    private static readonly Guid AxolittleArrive = new Guid("0d60be7a-58de-42a7-9a9a-3c47fd30ebaf");
+    private static readonly Guid AxolittleWalk = new Guid("4213b215-0c02-4669-9266-d168cc6960e2");
+    private static readonly Guid AxolittleTailSlap = new Guid("d8f71d19-571d-4e69-95fe-e72942e00d6d");
+    private static readonly Guid AxolittleBubbleShot = new Guid("35c78669-5067-4f69-89c6-530e8592176f");
+    private static readonly Guid AxolittleHealingMist = new Guid("e66c4712-c087-4398-abd6-f55c19e2292f");
+    private static readonly Guid SerpibloomIdle = new Guid("6dc2f6f0-1f75-4d06-8c96-81e6613f77f9");
+    private static readonly Guid SerpibloomTakeHit = new Guid("00171668-c6a1-45de-939d-58aeb86e0fc4");
+    private static readonly Guid SerpibloomDie = new Guid("e9cb0a7d-739c-4d38-b7c3-282382aefbd3");
+    private static readonly Guid SerpibloomCelebrate = new Guid("af64cc0f-e38e-4ace-a0b0-7f97235e6169");
+    private static readonly Guid SerpibloomArrive = new Guid("cdc5e453-a348-4846-91bc-fdb2f4c83b18");
+    private static readonly Guid SerpibloomWalk = new Guid("d9122f76-f169-49b1-b4b0-f9d0cc0c3717");
+    private static readonly Guid SerpibloomVineSnap = new Guid("05e962d8-45bd-4e84-8f7e-8edc7b43ce14");
+    private static readonly Guid SerpibloomEntangle = new Guid("415fa93d-37e9-43af-805c-0d0ff22b09df");
+    private static readonly Guid SerpibloomPollenBurst = new Guid("867170bb-6b07-4172-90db-9f1cdafea106");
     private static readonly Guid FxEmberBolt = new Guid("cf84bf45-63c7-4945-9d78-6e8fac4e5436");
     private static readonly Guid FxFireball = new Guid("cc2188fe-9946-46ad-8771-f4a99f8d19e4");
     private static readonly Guid FxFireHit = new Guid("e7c2460b-6be3-4587-9664-45880ff043d8");
@@ -158,6 +185,9 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
     private static Moveset? s_fennel;
     private static Moveset? s_ripple;
     private static Moveset? s_ember;
+    private static Moveset? s_salamite;
+    private static Moveset? s_axolittle;
+    private static Moveset? s_serpibloom;
     private static Moveset? s_glimmer;
     private static Moveset? s_wisp;
     private static Moveset? s_thistle;
@@ -332,6 +362,33 @@ public sealed record Moveset(Guid Idle, Guid TakeHit, Guid Die, Guid Celebrate, 
                         new Move(EmberFireSpit, MoveKind.Projectile, FxBigFireball, FxFireBurst),
                         new Move(EmberFlare, MoveKind.Slam, FxFlare, Shake: 0.4f),
                     ], 0.42f, 0.22f, HeadHeight: 0.78f, Arrive: EmberArrive)) : null;
+
+            case "Salamite":
+                return Ready(SalamiteIdle) ? (s_salamite ??= new Moveset(SalamiteIdle, SalamiteTakeHit, SalamiteDie,
+                    SalamiteCelebrate, SalamiteWalk,
+                    [
+                        new Move(SalamiteNip, MoveKind.Melee, FxBite),
+                        new Move(SalamiteFlameSpit, MoveKind.Projectile, FxBigFireball, FxFireBurst),
+                        new Move(SalamiteTailFlare, MoveKind.Slam, FxFlare, Shake: 0.3f),
+                    ], 0.30f, 0.22f, HeadHeight: 0.74f, HeadForward: 0.35f, Arrive: SalamiteArrive)) : null;
+
+            case "Axolittle":
+                return Ready(AxolittleIdle) ? (s_axolittle ??= new Moveset(AxolittleIdle, AxolittleTakeHit, AxolittleDie,
+                    AxolittleCelebrate, AxolittleWalk,
+                    [
+                        new Move(AxolittleTailSlap, MoveKind.Melee, FxWaterSplash),
+                        new Move(AxolittleBubbleShot, MoveKind.Projectile, FxWaterBall, FxWaterSplash),
+                        new Move(AxolittleHealingMist, MoveKind.Guard, FxMend),
+                    ], 0.30f, 0.22f, HeadHeight: 0.74f, HeadForward: 0.35f, Arrive: AxolittleArrive)) : null;
+
+            case "Serpibloom":
+                return Ready(SerpibloomIdle) ? (s_serpibloom ??= new Moveset(SerpibloomIdle, SerpibloomTakeHit, SerpibloomDie,
+                    SerpibloomCelebrate, SerpibloomWalk,
+                    [
+                        new Move(SerpibloomVineSnap, MoveKind.Melee, FxLeafBurst),
+                        new Move(SerpibloomEntangle, MoveKind.Slam, FxLeafBurst, Shake: 0.0f),
+                        new Move(SerpibloomPollenBurst, MoveKind.Slam, FxPollen, Shake: 0.15f),
+                    ], 0.32f, 0.20f, HeadHeight: 0.72f, HeadForward: 0.25f, Arrive: SerpibloomArrive)) : null;
 
             case "Glimmer":
                 return Ready(GlimmerIdle) ? (s_glimmer ??= new Moveset(GlimmerIdle, GlimmerTakeHit, GlimmerDie,

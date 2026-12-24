@@ -13,7 +13,7 @@ using Diligent.GUI;
 /// the AI picks for you when it runs out). The panel goes once the server's start comes.
 public sealed partial class BattleManager
 {
-    private const int DraftUnits = 16;
+    private const int DraftUnits = 20;
     private NetMessage? m_draft;
     private float m_draftClock;
     private bool m_draftActed;
